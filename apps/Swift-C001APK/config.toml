@@ -1,0 +1,49 @@
+# altgen config for the Swift C001APK AltStore source.
+# Run: uvx altgen -c config.toml
+# Identity was read from the project's own AltStore source (apps.json):
+# app.asxw.s001.ios, 1.2.14, minOS 26.0.
+
+[github]
+repo = "AsrielXuwu/swift-c001apk"
+
+[source]
+name = "Swift C001APK"
+subtitle = "Swift C001APK AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for Swift C001APK"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/icon.png"
+website = "https://github.com/AsrielXuwu/swift-c001apk"
+tint_color = "#0FC060"
+
+[app]
+name = "Swift C001APK"
+bundle_identifier = "app.asxw.s001.ios"
+developer_name = "AsrielXuwu"
+subtitle = "原生 iOS SwiftUI 酷安客户端"
+description = "原生 Swift 6 + SwiftUI 打造的第三方酷安客户端，遵循 iOS 27 Liquid Glass 设计：无广告零追踪、120Hz 流畅滚动、分区与发现、数码品牌库、实况图片、私信与双轨收藏同步、关键词与正则过滤，并提供 iOS 27 液态玻璃与 TrollStore / 自签安装支持。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/home.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/partition.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/brand-library.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/feed-detail.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/second-hand.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/profile.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/favorites.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/chat.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/tab-custom.png",
+]
+tint_color = "#0FC060"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): releases ship one unsigned IPA.
+asset_pattern = "Swift-C001APK-.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/news.png"
+
+[output]
+path = "apps.json"

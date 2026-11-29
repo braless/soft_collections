@@ -1,0 +1,12 @@
+# render_news.py config: python templates/render_news.py --out apps/Swift-C001APK
+
+name = "Swift C001APK"
+tagline = "原生 SwiftUI 酷安第三方客户端"
+
+# Use the upstream brand green with a deep backdrop for readability.
+[colors]
+tint = "#0FC060"
+tint_alt = "#70E8A8"
+background = "#0B3A2A"
+text_color = "#FFFFFF"
+tagline_color = "#B8F0D0"
