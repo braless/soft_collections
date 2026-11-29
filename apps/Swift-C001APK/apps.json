@@ -1,0 +1,53 @@
+{
+  "name": "Swift C001APK",
+  "subtitle": "Swift C001APK AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for Swift C001APK",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/icon.png",
+  "website": "https://github.com/AsrielXuwu/swift-c001apk",
+  "tintColor": "#0FC060",
+  "apps": [
+    {
+      "name": "Swift C001APK",
+      "bundleIdentifier": "app.asxw.s001.ios",
+      "developerName": "AsrielXuwu",
+      "subtitle": "原生 iOS SwiftUI 酷安客户端",
+      "localizedDescription": "原生 Swift 6 + SwiftUI 打造的第三方酷安客户端，遵循 iOS 27 Liquid Glass 设计：无广告零追踪、120Hz 流畅滚动、分区与发现、数码品牌库、实况图片、私信与双轨收藏同步、关键词与正则过滤，并提供 iOS 27 液态玻璃与 TrollStore / 自签安装支持。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/home.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/partition.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/brand-library.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/feed-detail.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/second-hand.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/profile.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/favorites.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/chat.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/tab-custom.png"
+      ],
+      "tintColor": "#0FC060",
+      "versions": [
+        {
+          "version": "1.2.14",
+          "date": "2026-11-29T15:59:49Z",
+          "localizedDescription": "## Swift C001APK（S001）v1.2.14\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v1.2.14`\n- **Commit**：`c7bca50` — 修复跳转路由，我的界面分割线异常\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v1.2.14-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.14/Swift-C001APK-v1.2.14-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.14/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.14/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v1.2.13...v1.2.14",
+          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.14/Swift-C001APK-v1.2.14-unsigned.ipa",
+          "size": 9158003,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "app.asxw.s001.ios",
+      "title": "Swift C001APK 1.2.14 · 29 Nov 2026",
+      "identifier": "Swift C001APK-release-v1.2.14",
+      "caption": "Swift C001APK 1.2.14 is available.",
+      "date": "2026-11-29T15:59:49Z",
+      "tintColor": "#0FC060",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/news.png",
+      "notify": true,
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v1.2.14"
+    }
+  ]
+}
