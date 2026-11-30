@@ -389,11 +389,11 @@
       "tintColor": "#0FC060",
       "versions": [
         {
-          "version": "1.2.15",
-          "date": "2026-11-29T16:34:47Z",
-          "localizedDescription": "## Swift C001APK（S001）v1.2.15\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v1.2.15`\n- **Commit**：`e2b97a4` — 修复收藏夹详情页分类\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v1.2.15-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.15/Swift-C001APK-v1.2.15-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.15/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.15/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v1.2.14...v1.2.15",
-          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.15/Swift-C001APK-v1.2.15-unsigned.ipa",
-          "size": 9164631,
+          "version": "1.2.19",
+          "date": "2026-11-29T18:07:00Z",
+          "localizedDescription": "## Swift C001APK（S001）v1.2.19\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v1.2.19`\n- **Commit**：`1ec55c6` — 修复若干bug\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v1.2.19-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-v1.2.19-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v1.2.15...v1.2.19",
+          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-v1.2.19-unsigned.ipa",
+          "size": 9210043,
           "minOSVersion": "26.0"
         }
       ]
@@ -598,14 +598,14 @@
   "news": [
     {
       "appID": "app.asxw.s001.ios",
-      "title": "Swift C001APK 1.2.15 · 29 Nov 2026",
-      "identifier": "Swift C001APK-release-v1.2.15",
-      "caption": "Swift C001APK 1.2.15 is available.",
-      "date": "2026-11-29T16:34:47Z",
+      "title": "Swift C001APK 1.2.19 · 29 Nov 2026",
+      "identifier": "Swift C001APK-release-v1.2.19",
+      "caption": "Swift C001APK 1.2.19 is available.",
+      "date": "2026-11-29T18:07:00Z",
       "tintColor": "#0FC060",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/news.png",
       "notify": true,
-      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v1.2.15"
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v1.2.19"
     },
     {
       "appID": "com.suversal.wrappin",
