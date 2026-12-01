@@ -102,6 +102,9 @@ Custom PosterBoard animated wallpapers for iOS 17+ — browse and download commu
 ### <a href="https://github.com/AsrielXuwu/swift-c001apk"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Swift-C001APK/icon.png" alt="Swift C001APK icon" width="24" align="top"> Swift C001APK</a>
 原生 Swift 6 + SwiftUI 打造的第三方酷安客户端：iOS 27 液态玻璃界面、无广告零追踪、分区与发现、数码品牌库、私信与双轨收藏同步、内容过滤（iOS 26+）。
 
+### <a href="https://github.com/NeoFreeBird/app"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/NeoFreeBird/icon.png" alt="NeoFreeBird icon" width="24" align="top"> Twitter（NeoFreeBird）</a>
+把 Twitter 换回旧版小鸟品牌并集成 BHTwitter 的改版客户端：去广告与 Blue 推广、时间线净化、锁屏与密码保护、主题与图标自定义、视频下载（iOS 15+）。
+
 ### <a href="https://github.com/hseons/WQManager"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/WQManager/icon.png" alt="WQManager icon" width="24" align="top"> WQManager</a>
 面向 iOS 26+ 的开源 App 数据管理、备份与单应用缓存清理工具：支持带哈希校验和安全回滚的数据备份恢复，以及按目录清理缓存；发布包为 unsigned IPA，真机使用需以保留 App Group 权限的付费开发者证书签名。
 

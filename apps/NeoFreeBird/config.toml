@@ -1,0 +1,56 @@
+# altgen config for the NeoFreeBird AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# The project ships its own AltStore sources under resources/ (AltSource.json
+# for the Twitter branding, AltSource-X.json for the X branding); the app-level
+# fields below come from AltSource.json and were re-checked against the
+# sideloaded IPA's Payload/Twitter.app/Info.plist.
+#
+# Both brandings are the same app: bundle identifier com.atebits.Tweetie2,
+# MinimumOSVersion 15.0, and the IPA reports the underlying Twitter client
+# version 12.46.1. Only one of them can live in a single source, so this entry
+# is the Twitter-branded build, whose display name is "Twitter".
+#
+# Every release also ships an X-branded IPA, a TrollStore .tipa and two .deb
+# tweaks (arm / arm64), so the pattern is pinned to the Twitter-branded IPA.
+
+[github]
+repo = "NeoFreeBird/app"
+
+[source]
+name = "NeoFreeBird"
+subtitle = "NeoFreeBird AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for NeoFreeBird, a modified Twitter/X client"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/icon.png"
+website = "https://github.com/NeoFreeBird/app"
+tint_color = "#1DA1F2"
+
+[app]
+name = "Twitter"
+bundle_identifier = "com.atebits.Tweetie2"
+developer_name = "actuallyaridan, orionblur, nyaathea"
+subtitle = "NeoFreeBird 改版：小鸟品牌还原 + BHTwitter 增强"
+description = "在官方 Twitter 客户端基础上做的改版：还原旧版小鸟品牌，并集成 BHTwitter 等增强——去除广告与 Blue 推广、时间线净化、锁屏与密码保护、自定义主题与图标、视频下载等，其余功能与原客户端一致。发布包为未签名 IPA，源里的版本号沿用项目自己的 7.x 编号，应用内显示的 12.46.1 是底层 Twitter 客户端版本。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/timeline.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/settings.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/general.png",
+]
+tint_color = "#1DA1F2"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): match the Twitter-branded sideloaded
+# IPA only, not the X-branded IPA, the .tipa or the .deb tweaks.
+asset_pattern = "^NeoFreeBird-sideloaded-Twitter_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/news.png"
+
+[output]
+path = "apps.json"
