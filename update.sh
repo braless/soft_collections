@@ -41,7 +41,27 @@ for app_dir in apps/*/; do
       continue
     fi
     echo "==> Updating $name"
-    (cd "$app_dir" && uvx altgen -c config.toml)
+    # If the upstream repo deleted all matching IPA releases, altgen exits
+    # with an error (and may have already written an empty/partial source).
+    # Back up the last good source and restore it on failure so the build can
+    # continue without dropping or corrupting this app's entry.
+    backup=""
+    if [[ -f "$app_dir/apps.json" ]]; then
+      backup="$(mktemp)"
+      cp "$app_dir/apps.json" "$backup"
+    fi
+    if (cd "$app_dir" && uvx altgen -c config.toml); then
+      :
+    elif [[ -n "$backup" ]]; then
+      cp "$backup" "$app_dir/apps.json"
+      echo "==> Warning: failed to regenerate $name; restored its previous apps.json" >&2
+    else
+      echo "Error: failed to regenerate $name and no existing apps.json to keep" >&2
+      exit 1
+    fi
+    if [[ -n "$backup" ]]; then
+      rm -f "$backup"
+    fi
   fi
 done
 

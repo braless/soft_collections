@@ -76,6 +76,13 @@ altgen reads the GitHub Releases API; if rate-limited or the repo is private,
 pass a token (`--token` > `GITHUB_TOKEN` env > `[github].token` in
 config.toml).
 
+If an upstream repo deletes all matching IPA releases, altgen exits with an
+error. `./update.sh` treats that as a non-fatal per-app failure: it restores
+the app's previous `apps.json` (from a backup made just before the run) and
+continues with the remaining apps, so one deleted release cannot break the
+whole CI build. An app with no existing `apps.json` to fall back on is still a
+hard error — add one manually before removing its releases upstream.
+
 **Rule: after ANY `config.toml` change, regenerate — never leave the config,
 `apps.json`, `apps-proxy.json`, `all-apps.json`, and `all-apps-proxy.json` out
 of sync, and never hand-edit generated sources.**
