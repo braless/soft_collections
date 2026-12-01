@@ -92,11 +92,11 @@
       "tintColor": "#F5639D",
       "versions": [
         {
-          "version": "1.1.8",
-          "date": "2026-11-23T17:50:55Z",
-          "localizedDescription": "## v1.1.8 更新内容\n\n### ✨ 新增功能与正式转正\n- **大屏自适应布局正式转正（iPad / iPhone Duo）**：\n  - 宽屏、iPad、iPhone Duo 展开态及分屏窗口全面启用自适应多栏网格、自适应侧边/底部导航、双栏视频详情页与双栏直播间，并移除实验室开关固化为正式默认体验。\n  - 折叠态 iPhone Duo 适配左侧 9:16 主内容区与右侧竖向功能栏，弹窗严格限定在内容区内不遮挡侧边栏。\n- **动态页新增多栏布局与纯文本引用卡排版**：\n  - 支持**列表**、**瀑布流**、**16:9 等高网格**三种布局自由切换，可在动态页顶部菜单或设置页随时调整。\n  - 纯文本短动态按字数自动阶梯放大并居中排布，搭配极淡引号角标与柔和微渐变底纹，消除短句卡片留白空洞感。\n- **播放器长按滑动调速与上滑锁定**：\n  - 长按默认触发 `1.5x` 倍速，左右滑动可丝滑切换档位（`1.25x / 1.5x / 2.0x`），上滑锁定持续倍速播放；点按锁定胶囊即可恢复原速且不唤醒播放控件。\n- **内容过滤新增充电专属屏蔽**：\n  - 支持在过滤设置中按需开启屏蔽首页推荐与动态流中的充电专属及提前看视频（默认关闭）。\n- **搜索与「我的」页交互升级**：\n  - 搜索页支持原生 TabBar 形态切换与宽屏多栏发现/结果网格；「我的」页内嵌原生分组搜索栏。\n\n### 🎨 界面与交互优化\n- **视频详情页 UP 主关注角标优化**：移除头像外圈描边，改为右下角带背景镂空环的微角标（未关注为主题色 `+`，已关注平滑切换为克制的 `✓`）。\n- **卡片视觉更轻盈**：首页有边框自适应布局与动态页瀑布流/等高网格卡片统一去除厚重阴影，并调低描边不透明度（浅色 `0.06` / 深色 `0.10`）。\n- **根 TabBar 过渡与内嵌弹窗打磨**：\n  - 修复详情页返回时根 TabBar 闪现及搜索 Tab 对接异常。\n  - 展开态竖屏与双栏分屏下的分P、合集、分集与评论回复弹窗采用原生 Liquid Glass 内嵌卡片，弹窗弹出时自动隐藏底部工具栏并在关闭后即时恢复页面滚动。\n\n### 🐛 问题修复\n- 修复动态页下拉刷新偶发被取消或阻塞的问题。\n- 修复评论楼中楼回复取消加载后状态卡死、再次进入无法自动重试的问题。\n- 修复外部深链跳转用户主页路由、多账号切换及部分搜索筛选按钮在深浅模式下的文字反色问题。\n\n### 📦 未签名 IPA 信息\n- **Bundle ID**：`com.rayc.cilicili`\n- **版本**：`1.1.8 (233)`\n- **SHA-256**：`03109c17f6a16eee9d3ec175059ec917c78c4a14d7290bcd787f52de227f4434`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v1.1.8/bili-release-unsigned.ipa",
-          "size": 25470044,
+          "version": "2.0.0",
+          "date": "2026-11-30T18:44:55Z",
+          "localizedDescription": "## v2.0.0 更新说明\n\n### 界面与 Apple HIG 体验升级\n- **首页重构**：卡片字号、圆角、间距与原生顶栏动效对齐 Apple HIG，支持自适应多列网格，优化卡片排版与封面角标精简展示。\n- **动态页优化**：默认采用「等高网格」布局，统一经典列表、等高网格与瀑布流在各尺寸屏幕下的标准左右边距（iPhone 16pt / 20pt，平板 24 / 28 / 32pt），规范空白/错误态与卡片视觉层次。\n- **「我的」页与设置分组重构**：新增显式「账号管理与分流」入口、独立页尾退出区与柔和低饱和度图标徽章；将设置按功能域重组为「外观与显示」「首页、动态与搜索」「详情与评论」「播放设置」「内容过滤」「隐私」「缓存空间与清理」「开发者与诊断」，并移除应用内版本号后的构建号显示。\n- **视频详情与评论区**：优化竖屏进度条交互热区与视频简介排版，新增无评论空状态友好提示，修复评论输入框时间点按钮图标。\n\n### 性能优化\n- **首页推荐流**：提升上传时间（`pubdate`）流式分批补全并发与优先级，首屏卡片更快显示发布时间。\n- **动态页**：合并 `ScrollView` 双重几何监听，隔离列表/网格状态订阅，改为尾部第 4 条哨兵预分页，新增瀑布流布局 $O(1)$ 缓存并缩短翻页图片预取延迟。\n- **「我的」页**：隔离全局状态订阅避免播放期无效重绘，历史/收藏/稍后再看改为按需懒加载。\n\n### 产物校验\n- 未签名 Release IPA：`bili-release-unsigned.ipa`（Bundle ID: `com.rayc.cilicili`）\n- SHA-256：`4b79143ab0b0028c5cc51b1c610b7b1d717258cf710d0dfe15b50cb7df266761`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.0.0/bili-release-unsigned.ipa",
+          "size": 27322877,
           "minOSVersion": "26.1"
         }
       ]
@@ -389,11 +389,11 @@
       "tintColor": "#0FC060",
       "versions": [
         {
-          "version": "1.2.19",
-          "date": "2026-11-29T18:07:00Z",
-          "localizedDescription": "## Swift C001APK（S001）v1.2.19\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v1.2.19`\n- **Commit**：`1ec55c6` — 修复若干bug\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v1.2.19-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-v1.2.19-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v1.2.15...v1.2.19",
-          "downloadURL": "https://gh-proxy.com/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v1.2.19/Swift-C001APK-v1.2.19-unsigned.ipa",
-          "size": 9210043,
+          "version": "2.1.10",
+          "date": "2026-11-30T02:43:17Z",
+          "localizedDescription": "## Swift C001APK（S001）v2.1.10\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.1.10`\n- **Commit**：`bf14579` — 重构App\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.1.10-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-v2.1.10-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.0.0...v2.1.10",
+          "downloadURL": "https://gh-proxy.com/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-v2.1.10-unsigned.ipa",
+          "size": 9475246,
           "minOSVersion": "26.0"
         }
       ]
@@ -452,11 +452,11 @@
       "tintColor": "#1E8FC7",
       "versions": [
         {
-          "version": "0.9.31",
-          "date": "2026-11-28T15:25:42Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.31\n\nChange permissions in Get Info, Import as Backup works on iOS 27.2.1, and a clearer \"Backup was edited\" warning.\n\n## New\n\n- **Change permissions:** in the file browser, long-press an item → **Get Info** → tap **Permissions**. Turn **Read**, **Write** and **Execute** on or off for **Owner**, **Group** and **Everyone**, or tap the top row and type a value like `644` or `755`.\n  - Taking read or write away from the owner (or execute, for a folder) asks first: the app the item belongs to, and WQ Files itself, may no longer be able to use it.\n  - Only the owner of an item can change its permissions, so most system files can't be changed; WQ Files says so.\n  - Links, app containers, the folders above them, and WQ Files' backups are never changed. Where the file browser is read-only, the Permissions row is too.\n- **\"Backup was edited\" names the files:** new app backups keep a list of their files. When a backup no longer matches what was saved, the warning names up to three files per folder that were changed, removed or added, and the Log lists all of them with their sizes. Backups made with earlier versions have no list, so the warning says that instead.\n\n## Fixed\n\n- **Import as Backup on iOS 27.2.1** ([#72](https://github.com/kolbicz/WQFiles/issues/72)): every import of an Apps Manager backup (and of any ZIP holding an app's container metadata file) failed with \"Operation not permitted\", because iOS refuses to create a file with that name. WQ Files now unpacks it under another name and still uses it to check that the backup belongs to the app you tapped.\n- **No message after an import** ([#72](https://github.com/kolbicz/WQFiles/issues/72)): when an import finished while the Files sheet was still closing, its result (success or error) was never shown, so nothing seemed to happen. The message now appears once the sheet has closed.\n\n## Known issue\n\n- **Import as Backup → Folder** still doesn't return the picked folder on some devices ([#72](https://github.com/kolbicz/WQFiles/issues/72)). Picking a ZIP or `.adbk` file with **File** works.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to truongtv22 for tracking down the Import as Backup failure on device and for the first fix ([#79](https://github.com/kolbicz/WQFiles/pull/79)), and to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `ea22834e373c020305f639b6ca683ddf45a813963a9f47652096b5f517d48db8`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
-          "size": 2291693,
+          "version": "0.9.32",
+          "date": "2026-11-30T11:23:15Z",
+          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.32\n\nBack up an app's App Groups, release notes in the app, file actions that work while searching, and restore errors that name the file.\n\n## New\n\n- **Back up App Groups:** many apps keep most of their data in an App Group rather than in their own folder (WhatsApp keeps its chats and media there, see [#78](https://github.com/kolbicz/WQFiles/issues/78)). In **Apps**, tap an app → **App Groups… (n)** to see the groups it probably uses, with their sizes.\n  - Each group has **Back Up Data**, **Restore Backup**, **Share Latest Backup (AirDrop…)**, **Open Data Folder** and **Copy Identifier**. **Back Up All** backs up every group of the app at once.\n  - Group backups appear in **App Backups** under the group's identifier, with the same checks as app backups: a content hash, the file list, the \"Backup was edited\" warning, and a backup of the current data before every restore.\n  - Restoring a group asks first and names the installed apps that probably use it, since they all see the change. Close those apps before restoring.\n  - Group backups are separate from the app's own backup: back up both when you need everything.\n  - iOS doesn't record which app owns a group, so groups are matched by name: groups named after the app, and other groups from the same developer. A group named unlike its app isn't listed; open it from the App Groups folder instead.\n- **Release notes in the app:** **Settings** → **Release Notes** lists every version, newest first, and shows its notes without a connection ([#75](https://github.com/kolbicz/WQFiles/issues/75)). In the classic design the row is in the tools list on the start screen. The notes are in English.\n\n## Fixed\n\n- **Language in LiveContainer:** the language picked in **Settings** → **Language** had no effect when WQ Files ran inside LiveContainer, so the app could stay in a language you couldn't change ([#77](https://github.com/kolbicz/WQFiles/issues/77)). WQ Files now loads the picked language itself. Not yet confirmed in LiveContainer: if it still doesn't switch, please send the Log.\n  - **System Default** still follows the language iOS starts the app in. If that is the wrong one in LiveContainer, pick a language from the list.\n- **File actions while searching:** with the search field open in the file browser, **Share as ZIP**, **Share**, **Rename**, **Delete** and the other actions that open a sheet or ask first did nothing, and their messages weren't shown. They now work from search results, and closing a progress window no longer closes the search.\n- **\"Backup was edited\" for older backups:** backups made before 0.9.31 have no file list, so the warning now says plainly that it can't name the changed files, instead of listing nothing.\n\n## Changed\n\n- **Clearer restore errors:** when a restore stops because its copy of the backup doesn't match the backup (\"The copied tree could not be verified\"), the message now names the first file that differs, and the Log lists up to 20 differences with sizes and permissions. If the backup itself changed during the restore, it says that instead. Nothing is changed in either case. If you see this, please send the Log.\n\n## Known issue\n\n- **Import as Backup → Folder** does nothing when WQ Files was installed directly over USB with `ios-deploy` or `ideviceinstaller`: iOS then doesn't hand the picked folder back to the app ([#72](https://github.com/kolbicz/WQFiles/issues/72), found by truongtv22 on iOS 27.2.1). Install with AltStore, SideStore or another tool from [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) instead, or zip the folder and pick the ZIP with **File**. See [Troubleshooting](https://github.com/kolbicz/WQFiles#troubleshooting).\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who asked for App Group backups and sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `00a1f4dbae9adcd63c358d1ed0d3db5b4b5150dcfbd8fd3481e0f85a2801e3a6`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.32/WQFiles.ipa",
+          "size": 2368670,
           "minOSVersion": "26.0"
         }
       ]
@@ -502,11 +502,11 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.28",
-          "date": "2026-11-29T14:42:45Z",
-          "localizedDescription": "## WrapPin 1.0.28（Build 107）\n\n### 更新内容\n\n- 修复 iOS 26+ 返回与关闭按钮失效（#70）：修复自定义线路编辑器返回按钮、选点卡片及线路预览关闭按钮在 Liquid Glass 交互下无法触发的问题，并补齐图标按钮 44×44 点击热区。\n- 适配 iPhone Duo 与横屏双栏（#71）：支持 iPhone Duo 外屏、展开内屏及书本/桌面折痕避让，同时开放 iPhone 横屏双栏侧边栏与自定义线路宽屏分栏编辑。\n- 界面与安全区优化：修复精准选点控件贴入非对称安全区、较矮窗口弹窗截断及短屏底部面板碰撞问题。\n\n### What's New\n\n- Liquid Glass Back & Close Button Fixes (#70): Fixed back and close buttons failing to trigger in the custom route editor, location selection card, and route preview card on iOS 26+, and restored full 44×44 tap targets on icon buttons.\n- iPhone Duo & Landscape Split-Sidebar Adaptation (#71): Adapted layouts and orientations for iPhone Duo (outer display, unfolded inner display, and book/tabletop hinge postures) and enabled landscape sidebar layouts on iPhone, iPad, and custom route editing.\n- Safe-Area & Compact Viewport Polish: Kept precision selection controls clear of asymmetric safe areas, prevented modal card clipping on shorter screens, and avoided bottom-dock collisions on compact viewports.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `8921ecb36b825e95c6b406467f1ecbc61e0a601df215c913df2bbf06d7892ee8`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `5b3d3f3ba22a483b9906b02231ce921573c9529ed25b4abd8494c62d0c205423`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.28/WrapPin-Standard-1.0.28-build107-unsigned.ipa",
-          "size": 7290189,
+          "version": "1.0.29",
+          "date": "2026-11-30T13:16:28Z",
+          "localizedDescription": "## WrapPin 1.0.29（Build 108）\n\n### 更新内容\n\n- 自定义路线支持「直线连接 / 步行 / 驾车」道路规划（#74）：选择起终点时可生成最多 3 条备选道路路线，添加途经点（最多 25 个）时按顺序沿道路规划，收藏与历史会同时保留原始途经点与道路轨迹以便离线秒开与再次编辑。\n- 修复关闭自定义路线预览残留终点选点（#75）：在未开启模拟前关闭自定义路线预览，直接退回未选中状态，不再变成路线终点的单点选点卡片。\n- 优化自定义路线停止模拟体验：停止模拟并恢复真实位置后，自动回到自定义路线编辑页，保留刚才的途经点、规划方式、坐标模式与速度，无需重新选点。\n\n### What's New\n\n- Custom Route Road Planning (#74): Added a Straight line / Walking / Driving routing selector to the custom route editor, with up to 3 alternative routes for 2-point routes, sequential road routing for up to 25 waypoints, and offline-cached saved road routes.\n- Fix Custom Route Preview Close (#75): Closing a custom route preview now clears the temporary destination pin instead of leaving the destination selected on the map.\n- Reopen Custom Route Editor on Stop: Stopping a custom route simulation automatically returns to the custom route editor with your waypoints, routing style, coordinate mode, and speed preserved.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `4e50863757114cf4a3bc01fdca99affa11b523ada76c5e62b72fdad896753748`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `2b00230736444015236743df295fbc38e25e0549cca20e8975b2c8042fa5b689`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.29/WrapPin-Standard-1.0.29-build108-unsigned.ipa",
+          "size": 7310602,
           "minOSVersion": "27.0"
         }
       ]
@@ -597,26 +597,48 @@
   ],
   "news": [
     {
-      "appID": "app.asxw.s001.ios",
-      "title": "Swift C001APK 1.2.19 · 29 Nov 2026",
-      "identifier": "Swift C001APK-release-v1.2.19",
-      "caption": "Swift C001APK 1.2.19 is available.",
-      "date": "2026-11-29T18:07:00Z",
-      "tintColor": "#0FC060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/news.png",
+      "appID": "nsk-1695.v-team.cn",
+      "title": "CiliCili 2.0.0 · 30 Nov 2026",
+      "identifier": "CiliCili-release-v2.0.0",
+      "caption": "CiliCili 2.0.0 is available.",
+      "date": "2026-11-30T18:44:55Z",
+      "tintColor": "#F5639D",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
       "notify": true,
-      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v1.2.19"
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.0"
     },
     {
       "appID": "com.suversal.wrappin",
-      "title": "WrapPin 1.0.28 · 29 Nov 2026",
-      "identifier": "WrapPin-release-v1.0.28",
-      "caption": "WrapPin 1.0.28 is available.",
-      "date": "2026-11-29T14:42:45Z",
+      "title": "WrapPin 1.0.29 · 30 Nov 2026",
+      "identifier": "WrapPin-release-v1.0.29",
+      "caption": "WrapPin 1.0.29 is available.",
+      "date": "2026-11-30T13:16:28Z",
       "tintColor": "#1060F0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WrapPin/images/news.png",
       "notify": true,
-      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.28"
+      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.29"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.32 · 30 Nov 2026",
+      "identifier": "WQ Files-release-v0.9.32",
+      "caption": "WQ Files 0.9.32 is available.",
+      "date": "2026-11-30T11:23:15Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.32"
+    },
+    {
+      "appID": "app.asxw.s001.ios",
+      "title": "Swift C001APK 2.1.10 · 30 Nov 2026",
+      "identifier": "Swift C001APK-release-v2.1.10",
+      "caption": "Swift C001APK 2.1.10 is available.",
+      "date": "2026-11-30T02:43:17Z",
+      "tintColor": "#0FC060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Swift-C001APK/images/news.png",
+      "notify": true,
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.1.10"
     },
     {
       "appID": "dev.reloc.ios",
@@ -628,17 +650,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reloc/images/news.png",
       "notify": true,
       "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.7"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.31 · 28 Nov 2026",
-      "identifier": "WQ Files-release-v0.9.31",
-      "caption": "WQ Files 0.9.31 is available.",
-      "date": "2026-11-28T15:25:42Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.31"
     },
     {
       "appID": "mumu.pduola.WQManager",
@@ -661,17 +672,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Erosion-CN/images/news.png",
       "notify": true,
       "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.8"
-    },
-    {
-      "appID": "nsk-1695.v-team.cn",
-      "title": "CiliCili 1.1.8 · 23 Nov 2026",
-      "identifier": "CiliCili-release-v1.1.8",
-      "caption": "CiliCili 1.1.8 is available.",
-      "date": "2026-11-23T17:50:55Z",
-      "tintColor": "#F5639D",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v1.1.8"
     },
     {
       "appID": "app.local.iPadn",
