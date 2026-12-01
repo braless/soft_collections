@@ -72,6 +72,9 @@ SwiftUI 编写的第三方 B 站客户端：推荐、搜索、UP 主空间、动
 ### <a href="https://github.com/missuo/kumone"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Kumone/icon.png" alt="Kumone icon" width="24" align="top"> Kumone</a>
 原生 NetEase Cloud Music iOS 客户端（雲の音），直连网易云音乐真实 API，支持灰色歌曲解锁与歌词。
 
+### <a href="https://github.com/liuliuya2333/LiLite"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/LiLite/icon.png" alt="LiLite icon" width="24" align="top"> 轻哩 LiLite</a>
+SwiftUI 原生哔哩哔哩第三方客户端：mpv / AVPlayer 双内核播放、实时弹幕与 ASS 字幕、画中画与 DLNA 投屏、后台听视频与离线缓存（iOS 17+）。
+
 ### <a href="https://github.com/ResistanceTo/MiniWatts"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/MiniWatts/icon.png" alt="MiniWatts icon" width="24" align="top"> MiniWatts</a>
 An iPhone battery, charging and thermal instrument built on Apple's private iOS APIs — real charger watts, what reaches the cell, 30 temperature sensors and the USB-PD handshake.
 

@@ -1,0 +1,19 @@
+# render_news.py config: python3 templates/render_news.py --out apps/LiLite
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "轻哩 LiLite"
+tagline = "哔哩哔哩第三方客户端"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The badge uses a deeper blue than the app tint (#3F8DF5): the background
+# below it is a pale blue too, and the vivid one only reaches ~2.1:1 there.
+tint = "#1557C0"          # NEW UPDATE badge + top-left glow
+# tint_alt = "#3F8DF5"      # bottom-right glow (default: [source] tint_color)
+# background = "#E3F2FD"    # gradient base (derived from the icon's dominant color)
+# bg_mid = "#EFF8FE"        # gradient mid stop (derived from background)
+# bg_dark = "#CDE7FA"       # gradient end stop (derived from background)
+# text_color = "#111111"    # app name (auto white/black)
+# tagline_color = "#3F8DF5" # tagline text (derived from background)

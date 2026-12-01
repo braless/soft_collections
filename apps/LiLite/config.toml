@@ -1,0 +1,53 @@
+# altgen config for the LiLite AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# The project ships its own AltStore source as a release asset
+# (LiLite-source.json). The app-level fields below were taken from it and
+# re-checked against the released IPA's Payload/*.app/Info.plist: the bundle
+# identifier is com.liuliuya.PiliNative (the app bundle is still named
+# PiliNative), the display name is LiLite and the deployment target is 17.0.
+#
+# Every release ships one LiLite-<version>-unsigned.ipa plus the source JSON,
+# so the pattern is pinned to that file name to keep LiLite-source.json out.
+
+[github]
+repo = "liuliuya2333/LiLite"
+
+[source]
+name = "LiLite"
+subtitle = "LiLite AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for LiLite, a native third-party Bilibili client for iOS and iPadOS"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/icon.png"
+website = "https://github.com/liuliuya2333/LiLite"
+tint_color = "#3F8DF5"
+
+[app]
+name = "轻哩 LiLite"
+bundle_identifier = "com.liuliuya.PiliNative"
+developer_name = "liuliuya2333"
+subtitle = "哔哩哔哩第三方 iOS 客户端"
+description = "SwiftUI 原生编写的哔哩哔哩（B站）第三方客户端，支持 iOS / iPadOS 17+ 与 Liquid Glass：推荐、热门、排行、分区、番剧影视、直播、专栏与搜索，mpv / AVPlayer 双内核播放，实时弹幕与 ASS 字幕、评论私信、画中画与 DLNA 投屏、后台听视频、离线缓存与多账号。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/home.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/player.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/audio.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/live.png",
+]
+tint_color = "#3F8DF5"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): each release also carries
+# LiLite-source.json, so match the unsigned IPA only.
+asset_pattern = "^LiLite-.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png"
+
+[output]
+path = "apps.json"
