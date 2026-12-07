@@ -1,0 +1,54 @@
+# altgen config for the Regitela AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/Regitela.app/Info.plist (bundle id, display name,
+# version, MinimumOSVersion 17.0, iPhone + iPad). The tint is the app's own
+# AccentColor asset, which is the iOS system indigo.
+#
+# Every release ships one Regitela_<version>.ipa and nothing else.
+#
+# Note for users: Regitela needs its App Group entitlement (worse_query), and
+# only AltStore Classic / iLoader keep it when signing. Sideloadly and some
+# other signers strip it, which makes every feature fail, so the description
+# below says so.
+
+[github]
+repo = "ichitaso/Regitela"
+
+[source]
+name = "Regitela"
+subtitle = "Regitela AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for Regitela, a file explorer and tweak toolbox for iOS"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/icon.png"
+website = "https://github.com/ichitaso/Regitela"
+tint_color = "#5856D6"
+
+[app]
+name = "Regitela"
+bundle_identifier = "com.ichitaso.regitela"
+developer_name = "ichitaso"
+subtitle = "文件浏览器与系统微调工具箱（worse_query 逃逸）"
+description = "基于 worse_query 沙盒逃逸的 iOS 文件浏览器与系统微调工具箱：监督模式、地区码与销售地区改写、充电上限、熄屏显示与轻点唤醒，直接浏览 App Group 与系统容器并编辑文件，支持 IconTweak / Apps Manager 数据恢复。必须用保留 App Group 权限的工具签名安装（AltStore Classic 或 iLoader），Sideloadly 会让所有功能失效；支持的版本窗口较窄，详见项目 README。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/home.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/advanced.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/region.png",
+]
+tint_color = "#5856D6"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): each release ships Regitela_<version>.ipa
+asset_pattern = "^Regitela_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/news.png"
+
+[output]
+path = "apps.json"

@@ -1,0 +1,20 @@
+# render_news.py config: python3 templates/render_news.py --out apps/Regitela
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "Regitela"
+tagline = "文件浏览器与微调工具箱"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is deep teal with a gold laurel, but its dominant-colour sample is
+# the gold (#F0D080), so the auto background would be pale gold. The promo
+# instead keeps the icon's own deep teal ground and puts the laurel gold on it.
+tint = "#D9B25F"          # NEW UPDATE badge + top-left glow
+tint_alt = "#1F4E5F"      # bottom-right glow
+background = "#0C2229"    # gradient base
+bg_mid = "#123540"        # gradient mid stop
+bg_dark = "#071720"       # gradient end stop
+# text_color = "#FFFFFF"    # app name (auto white/black)
+# tagline_color = "#8FB9C4" # tagline text (derived from background)

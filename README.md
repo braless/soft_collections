@@ -81,6 +81,9 @@ An iPhone battery, charging and thermal instrument built on Apple's private iOS 
 ### <a href="https://github.com/verback2308/Opaline"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Opaline/icon.png" alt="Opaline icon" width="24" align="top"> Opaline</a>
 A lightweight, native YouTube client for iOS 12+ — no ads, no tracking, no dependencies.
 
+### <a href="https://github.com/ichitaso/Regitela"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Regitela/icon.png" alt="Regitela icon" width="24" align="top"> Regitela</a>
+基于 worse_query 沙盒逃逸的文件浏览器与系统微调工具箱：监督模式、地区码改写、充电上限、熄屏显示与轻点唤醒，直读 App Group 与系统容器并编辑文件，需用保留 App Group 权限的工具签名（iOS 17+）。
+
 ### <a href="https://github.com/Reukix/Reloc"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Reloc/icon.png" alt="Reloc icon" width="24" align="top"> Reloc</a>
 面向 iPhone 的外设级定位模拟工具，通过本机回环注入 iAP2 / MFi-v3 / NMEA 报文实现系统级 GPS 定位模拟；支持地图选点、纠偏、后台保活与本机配对（iOS 17+，仅 iPhone）。
 
