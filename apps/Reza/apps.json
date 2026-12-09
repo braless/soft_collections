@@ -1,0 +1,42 @@
+{
+  "name": "Reza",
+  "subtitle": "Reza AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for Reza",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/icon.png",
+  "website": "https://github.com/RegramDev/Regram-ios",
+  "tintColor": "#F59E0B",
+  "apps": [
+    {
+      "name": "Reza",
+      "bundleIdentifier": "app.swiftgram.ios",
+      "developerName": "RegramDev",
+      "subtitle": "基于 Telegram iOS 源码维护的第三方客户端",
+      "localizedDescription": "基于 Telegram iOS 13.5 源码维护的开源第三方客户端，集成 ReSieve 端侧广告识别、隐私防撤回、多引擎 AI 翻译与语音识别、深度外观定制以及应用内更新；支持 TrollStore、AltStore、SideStore、LiveContainer 等自签安装（iOS 15+）。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/icon.png",
+      "tintColor": "#F59E0B",
+      "versions": [
+        {
+          "version": "13.5-b34670",
+          "date": "2026-12-05T02:35:25Z",
+          "localizedDescription": "## 更新内容\n\n### ReSieve 1.5.0\n- **广告识别模型更新到 ReSieve 1.5.0**。升级后已缓存的判定会自动按新模型重新计算。\n- **ReSieve 记录可以删除**：可以逐条删除，也可以一次删除某个聊天的全部记录。\n\n### 问题修复\n- **刷新后保持最新消息**：停在最新消息时，断线重连或补齐历史后，列表会跟到最新消息，不再停在新进来的消息上方。如果刷新后的窗口没有到达最新消息，会自动加载到末尾。\n- **以下开关改了以后立即生效**，不用退出聊天重新进入；从备份恢复设置后也一样：\n  - 显示消息 ID、消息时间显示秒、隐藏回应、显示转发原始日期、频道宽消息\n  - 贴纸大小、贴纸时间戳、快捷翻译按钮\n- **「全部对话」标题长度**：修改后文件夹标签栏立即刷新。\n- **「转发到快拍」开关重新生效**：13.5 换了新的分享面板，这个开关在新面板里失效了，现在关掉后分享面板里不再显示快拍入口。\n\n## 从旧版升级\n\n- **b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34670.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34670.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建；Reza 功能离线自检、设置运行时检查、retention / branding / story-flags 检查全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID 和全部 entitlements 与 `b34669` 一致。\n- 源码提交：`bef464bdf2509dc40858b60a87f5a72bb273abe9`（PR #43）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34670.ipa` | 133424354 | `fe7db29b3be9211c61e284f8e0ce6993d28d7bb63ae0122aba23c35a2a42609c` |",
+          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34670/Reza-13.5-b34670.ipa",
+          "size": 133424354,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5-b34670 · 05 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34670",
+      "caption": "Reza 13.5-b34670 is available.",
+      "date": "2026-12-05T02:35:25Z",
+      "tintColor": "#F59E0B",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34670"
+    }
+  ]
+}
