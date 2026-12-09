@@ -1,0 +1,12 @@
+# render_news.py config: python templates/render_news.py --out apps/Reza
+
+name = "Reza"
+tagline = "基于 Telegram iOS 的第三方客户端"
+
+# Warm amber from the release badge with a deep teal backdrop for contrast.
+[colors]
+tint = "#F59E0B"
+tint_alt = "#26A5E4"
+background = "#102D2B"
+text_color = "#FFFFFF"
+tagline_color = "#BDE8DF"

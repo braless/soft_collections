@@ -1,0 +1,38 @@
+# altgen config for the Reza AltStore source.
+# Run: uvx altgen -c config.toml
+# Identity was read from the released IPA (Payload/Reza.app/Info.plist):
+# app.swiftgram.ios, 13.5, build 34670, MinimumOSVersion 15.0.
+
+[github]
+repo = "RegramDev/Regram-ios"
+
+[source]
+name = "Reza"
+subtitle = "Reza AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for Reza"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/icon.png"
+website = "https://github.com/RegramDev/Regram-ios"
+tint_color = "#F59E0B"
+
+[app]
+name = "Reza"
+bundle_identifier = "app.swiftgram.ios"
+developer_name = "RegramDev"
+subtitle = "基于 Telegram iOS 源码维护的第三方客户端"
+description = "基于 Telegram iOS 13.5 源码维护的开源第三方客户端，集成 ReSieve 端侧广告识别、隐私防撤回、多引擎 AI 翻译与语音识别、深度外观定制以及应用内更新；支持 TrollStore、AltStore、SideStore、LiveContainer 等自签安装（iOS 15+）。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/icon.png"
+tint_color = "#F59E0B"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): releases ship one unsigned IPA.
+asset_pattern = "^Reza-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png"
+
+[output]
+path = "apps.json"
