@@ -92,11 +92,11 @@
       "tintColor": "#F5639D",
       "versions": [
         {
-          "version": "2.0.3",
-          "date": "2026-12-07T17:12:34Z",
-          "localizedDescription": "## v2.0.3 更新说明（Build 569）\n\n本版本在 `v2.0.2`（Build `503`）基础上累计推进 31 个提交，带来了 **iPad 与 iPhone Duo 横屏三区双栏视频播放页重构与局部原生液态玻璃弹窗体系、视频详情页可选「显示操作按钮数量」等宽胶囊样式、全形态统一 Apple HIG 评论与回复输入舱、应用内 GitHub Releases 自动/手动更新检测、动态页可选布局样式显隐管理、播放器底部防误触与旋转隐藏控件原生动画** 等核心新特性与稳定性修复。\n\n---\n\n### 一、iPad 与 iPhone Duo 横屏三区双栏播放页与局部液态玻璃弹窗\n\n- **三区同屏响应式双栏布局**：\n  - 横屏双栏下左栏（占 `63%–69%` 宽度）采用 **顶部固定吸顶播放器 + 下方独立滚动简介与推荐** 布局（播放器舞台受 `min(60% 屏高, 可用高 - 240pt)` 约束，9:16 竖屏视频按原始比例居中且不将简介挤出首屏；左栏宽度 `≥ 660pt` 时相关推荐自动切换 2 列网格，窄分屏与系统无障碍大字号自动回退 1 列）。\n  - 右栏（`320–420pt`）全高独立承载评论区，常驻固定「评论 + 实时条数 + 排序切换」顶栏与 UIKit 评论列表，两栏以 `1px` 系统语义分割线分隔。\n  - 移除双栏模式下冗余的「简介 | 评论」切换器，横屏底栏/右侧竖栏精简为单组 Regular Liquid Glass「返回（支持长按导航历史）+ 加入评论大军悬浮胶囊 + 发弹幕」控件。\n- **右栏专属「评论回复 / 查看对话」原生液态玻璃弹窗**：\n  - 采用原生 SwiftUI `.sheet` + iOS 27 `.presentationPlacement(.trailing)` 实现模态导航栈隔离，左侧视频与简介保持不压暗且可直接交互，彻底修复唤起评论弹窗导致详情页退栈及再次点击视频 `comparisonTypeMismatch` 闪退的问题。\n  - 自动抵消 Duo 右侧 `76pt` 竖栏安全区使评论正文满宽排版；新增分栏中心水平对齐策略（`splitColumnSheetCenterX`），修复 iPadOS 26/27 系统默认 `25pt` 外边距导致评论弹窗整体向左偏移压住视频画面及右侧漏出底层评论文字的问题。\n- **左栏视频下方自适应双档「分P / 合集 / 分集」弹窗**：\n  - 在双栏左栏使用 `.presentationPlacement(.leading)` 弹出自适应双档液态玻璃 Sheet（少量分P紧凑贴底零留白，多集默认停靠于视频正下方 0% 遮挡画面，支持上拉展开第二档至 `82%` 屏高），内置双列 `16:9` 封面紧凑卡片网格、播放中动态波形标识及打开/切换正倒序自动滚动居中定位当前播放集，并锁定左栏水平中心不越过分栏分割线。\n- **评论加载骨架屏窄分栏自适应**：\n  - 重构主评论区 `CommentsSkeletonContent` 与分栏回复弹窗 `CommentLoadingSkeletonRow` 为按可用列宽比例收敛的自适应骨架布局，修复 Duo 横屏窄评论栏下骨架圆形头像与右上角点赞占位色块被左右裁切遮挡的问题。\n\n---\n\n### 二、视频详情页操作按钮计数胶囊、相关推荐与竖屏/外屏限高弹窗\n\n- **新增「显示操作按钮数量」可选开关**：\n  - 在「我的 → 界面与外观 → 视频详情页」的「操作按钮样式」下方新增 **「显示操作按钮数量」** 开关（默认关闭，支持设置脱敏 JSON 备份与恢复）。\n  - 开启后点赞、投币、收藏切换为 **`78×44pt` 固定等宽胶囊**（与首尾 `44×44pt` UP 主头像及「更多」圆钮严格等高，全行五项四段间距严格相等排布；零值或加载中保持等宽胶囊轮廓仅居中显示图标，消除数值变化引发的位移）。\n  - 支持等宽数字翻滚过渡动画、已赞/已收藏实心图标回弹动效，以及点赞/投币/收藏即时乐观 `+1/-1` 更新与 CDN 延迟防回跳对账。\n  - 深度适配双材质语义配色：将 `.biliGlassEffect` 直接挂载于前景胶囊容器避免毛玻璃反压模糊；未选中态在「普通」样式下采用系统 `.secondary` 柔和次级灰（与评论区「热度」按钮一致）、在「液态玻璃」样式下采用系统 `.primary` 清晰主色，免疫浅色播放页白色状态栏 `.dark` 窗口覆盖引发的反白问题。\n- **相关推荐数量扩展为 6 个**：\n  - 视频播放页相关推荐条数由 `5` 条调整为 `6` 条，在单列与宽屏双列网格中均保持整齐双数排布。\n- **竖屏与折叠外屏弹窗严格限制在顶部 16:9 视频下方**：\n  - 为 Duo 折叠外屏、Duo 内屏竖屏与 iPad 竖屏（`.compactStacked`）非竖屏视频下方的分P、评论、评论回复及「查看对话」二级 push 页面统一注入跨 `NavigationStack` 继承的双档贴底限高（`applyManagedStackedBelowVideoDetents`），并在竖向 Duo 折叠外屏覆盖弹窗宿主 `verticalSizeClass = .regular` 及顶栏紧凑关闭/返回按钮，解决外屏评论/对话弹窗可被展开至覆盖全屏以及右侧 `76pt` 竖栏挤压正文宽度的问题。\n\n---\n\n### 三、全形态统一 Apple HIG 液态玻璃评论与回复输入弹窗\n\n- **跨入口、跨屏幕形态统一输入舱尺寸**：\n  - 统一「发主评论 / 主页点评论回复 / 查看回复或对话 Sheet 内点回复 / 动态与专栏评论」全部入口共用同一套键盘正上方居中可读宽度输入舱（普通 iPhone 竖屏 `12pt` 对称边距、Duo 折叠外屏抵消竖栏安全区后全宽对称居中、Duo 展开横屏与 iPad 竖屏 `560pt`、iPad 横屏 `600pt`，6 枚工具按钮完整平铺免横滑），解决原先 Duo 右栏输入框仅 `227pt` 过小及写评论与回复评论弹窗尺寸不一致的问题。\n- **固定上下文顶栏、3 行编辑槽与 `AutoFill` 遮挡抑制**：\n  - 新增固定 `28pt` 上下文顶栏（展示 `发表评论` 或 `回复 @用户名` + 单行原评论引用摘要 + 一键收起按钮）；编辑区升级为 `72pt`（约 3 行）起步至 `144pt` 自动增高凹陷编辑槽（支持中文拼音输入首键即隐动态占位提示）；过滤空焦点时自动弹出的系统 `AutoFill` 气泡遮挡，同时完整保留剪贴板「粘贴」等正常菜单操作。\n\n---\n\n### 四、应用内 GitHub Releases 自动与手动更新检测\n\n- **GitHub Releases 版本检测服务**：\n  - 新增针对 `Rone89/cilicili` 官方仓库的语义化版本比对与更新检测服务，内置 6 小时自动检测冷却与 `If-None-Match`（`ETag` `304`）缓存复用，自动过滤草稿/预发布版本并提取 `.ipa` 附件直链与体积，支持忽略指定版本并在本地升级后自动清理旧标记。\n- **原生更新说明弹窗与「关于」常驻入口**：\n  - 首页首屏稳定后自动静默检查更新；在「我的 → 关于」新增新版胶囊徽标、「检查更新」手动检测行与「启动时自动检查更新」开关。发现新版本时弹出原生液态玻璃更新说明 Sheet，支持浏览更新内容、跳转 GitHub Release、直接下载 `.ipa`、复制链接与忽略当前版本。\n\n---\n\n### 五、播放器手势防误触、旋转隐藏控件动画与动态/全局界面优化\n\n- **底部上滑返回桌面防误触亮度/音量与自动回滚**：\n  - 捕获真实落指起手点 `touchBegan` 消除识别前上漂误差，加宽播放器底部系统手势保护区并在底部 Home 条居中区域阶梯加高（横屏约 `81pt`、竖屏约 `94pt`，同步覆盖非全屏贴底、双栏与直播画面）；当手势被系统接管取消或应用切入后台时，自动将亮度/音量回滚至起手前初值。\n- **横竖屏旋转默认隐藏播放控件与 iOS 原生显隐动画**：\n  - 物理旋转、点击全屏/退出全屏按钮及 180° 翻转过程中与转场完成后均保持播放控件隐藏，不再自动唤醒遮挡画面；修复 SwiftUI 动画事务覆盖问题，为顶部/底部液态玻璃播放控件接入平滑淡入淡出与边缘轻柔位移过渡动画（遵循系统「减弱动态效果」）。\n- **动态页布局样式支持按需隐藏**：\n  - 支持在动态页右上角布局菜单内直接显示/隐藏不需要的样式，或在「我的 → 首页、动态与搜索 → 动态页可选样式」中集中管理（纳入设置备份，至少保留 1 种可见样式）；当仅保留 1 种样式（如仅保留「经典列表」）时自动隐藏动态页右上角样式切换按钮。\n- **全站顶部 Toolbar 按钮统一中性主色**：\n  - 将全站各页面顶部导航栏按钮（历史、稍后再看、收藏夹、消息、私信、动态、直播、UP 主空间、设置编辑、诊断及评论菜单等）统一为 `.primary` 中性主色，消除被全局主题色过度染色的问题（保留语义化红色破坏性按钮）。\n\n---\n\n### 六、导航与稳定性关键修复\n\n- **修复进入直播间立即自动返回 & Duo 折展切换进入视频详情自动退回/右侧栏消失**：\n  - 移除视频详情与直播间 `.appAdaptiveVideoSheet` 在 `NavigationStack` 推入页面上引入 `UISplitViewController` 列宿主的原生 `.inspector(isPresented:)`，统一替换为无 `UISplitViewController` 的右侧抽屉 overlay，并彻底清零详情推入/退出期间的 `Publishing changes from within view updates` 与 `NavigationRequestObserver` 警告；加固根 `TabBar` 多 Tab 隔离与折展自愈恢复。\n- **修复隐藏底部「搜索」Tab 后搜索页大标题与搜索框重叠**：\n  - 当搜索页顶部挂载独立搜索栏抽屉时，自动将浮层「搜索」标题抬升至导航栏首行与右上角按钮平齐，并在激活输入态时自动隐藏浮层标题。\n\n---\n\n### 七、发布产物与校验信息\n\n- **Git 提交**：`16b153d0`（`main` 分支）\n- **应用版本**：`2.0.3`（Build `569`）\n- **最低系统要求**：iOS 26.1+\n- **未签名 IPA**：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **SHA-256 校验值**：\n  ```text\n  302ab98b7c2f1582d0778e6517b24b1f2dd2cde39c4ff7585aae189a18e67481  bili-release-unsigned.ipa\n  ```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.0.3/bili-release-unsigned.ipa",
-          "size": 27994435,
+          "version": "2.1",
+          "date": "2026-12-10T10:05:42Z",
+          "localizedDescription": "## v2.1 更新说明（Build 797）\n\n本版本在 `v2.0.3`（Build `569`）基础上累计推进 85 个提交，带来 **全应用 17 阶段深度性能与功耗优化**、**Apple HIG 全页面视觉与原生液态玻璃精修（Part 1–21）**、**竖屏视频默认 16:9 窗口与评论体验升级**，以及 **iPhone Duo 内外屏状态栏与多形态适配修复**。\n\n---\n\n### 一、全应用性能与功耗深度优化（Phase 1–17）\n\n- **图片加载与内存缓存管线升级**：\n  - 统一内存解码缓存与跨尺寸图片复用、引入并发降采样解码池与 `mmap` 快速磁盘缓存（含 `fileKey` 有界记忆化）、单主机收敛与 `AVIF` 优先回退，实现卡片滑动出图零主线程 `Task` 延迟。\n  - 全链路移除图片 URL、缓存键与 CDN 容灾候选的正则及 `URLComponents` 解析开销，`sourcePixelSizes` 去除 `NSValue` 装箱。\n- **冷启动与网络请求加速**：\n  - Keychain 凭据合并读取、零 `MainActor` 请求快照、内存解码对象缓存与磁盘 SWR、冷启动封面预取及 HTTP/3 预连接。\n  - API 请求拼接、Cookie 提取、PlayURL 过期检测与 WBI 缓存键全面切换零 `URLComponents` 快路径，GET 请求合并键改为流式增量 `SHA-256`，全仓共享 `JSONDecoder` / `JSONEncoder`。\n- **视频起播、弹幕渲染与智能防挡降耗**：\n  - 新增热内存 Range 缓存与跨 CDN HLS 片段复用，零拷贝解析 `SIDX` / `fMP4` / `M3U8` 代理流；字幕查找切换 `O(1)` 游标，隔离播放器与直播间状态广播，显著降低持续播放时的 CPU 占用与发热。\n  - 弹幕智能防挡：SVG 路径升级为流式零分配字节扫描器；移动端位图遮罩（`.mobMaskBitmap`）升级为 8-bit A8 256 项查表解包，**遮罩内存与显存纹理占用直降 4 倍**。\n  - 弹幕 XML 解析升级为流式 UTF-8 字节扫描（异常格式自动回退 Foundation `XMLParser`），本地 SponsorBlock 重构为单遍扫描，直播 WebSocket 升级为零数组拆包与 `Substring` 命令切片。\n- **评论、动态与文本渲染加速**：\n  - 评论 gRPC 解码全面切换零拷贝指针 `BiliProtoReader.withPinnedData`，配合 UIKit 评论表预估行高缓存与预加载大幅提升热门评论区滑动流畅度。\n  - 全应用 167 处 `String.trimmedNil` 切换零 Foundation 桥接快路径；评论时间戳、链接、富文本与 `BiliContentFilter`（商品/抽奖/动态广告过滤）改为零分配 UTF-8 扫描与单遍 64 槽桶查表；`DynamicJSONValue` 改为频率优先预分配解码。\n\n---\n\n### 二、视频详情页、竖屏播放与评论区体验升级\n\n- **新增「竖屏视频默认 16:9 窗口」开关（默认开启）**：\n  - 进入竖屏视频默认停靠顶部 16:9 播放窗口，下拉可平滑放大至完整竖屏画面，上拉最小收缩回顶部 16:9 区域（可在「我的 → 详情与评论」按需关闭）。\n- **评论弹窗与树状回复体验优化**：\n  - 评论弹窗默认启用限高（转为内置默认能力并清理旧配置项）；修复竖屏视频缩至最小画面时评论、分P、播放设置弹窗顶部与视频下缘存在缝隙的问题，并在紧凑 iPhone 上统一单档贴合视频下缘。\n  - 收敛评论回复弹窗头栏控件，支持树状视图点击回复直跳定位；评论总数并入顶部输入胶囊，移除二级评论弹窗冗余底部回复栏。\n  - 修复评论区在激活、回复补拉与快速滚动时偶发的行高裁切与内容错位问题。\n- **视频简介与操作栏精修**：\n  - 移除展开简介区中的 BV 号胶囊、UP 主粉丝数胶囊与底部圆角卡片容器，让简介正文直接自然呈现（「更多 `...`」菜单仍保留「复制 BV 号」功能）。\n  - 液态玻璃操作按钮数量角标置顶显示且未选中图标还原中性配色；默认开启竖屏弹幕显示（`hidesInPortrait` 默认关闭）。\n\n---\n\n### 三、Apple HIG 全页面精修与稳定性修复\n\n- **导航栏、首页与标题排版**：\n  - 首页右上角升级为同心液态玻璃头像与原生 `UIBarButtonItem.badge` 未读红点（点击直达消息中心），统一 44pt 左上标题滚动切换器与 `.automatic` 原生顶部边缘。\n  - 修复首页连续多次下拉刷新时无法拉取新内容的问题。\n  - 将 `StableVideoTitleText` 迁移至 TextKit 1 并结合字节级 CJK 检测，彻底修复中文视频标题提前换行与整词挤出问题；开启视频封面时长显示时隐藏动态视频封面重叠播放图标。\n- **视觉主题与全模块 HIG 一致性**：\n  - 浅色主题采用 WCAG AA 达标的强调色（`#E54B78`），统一明暗模式对比度、浅色弹窗外观同步与全屏看图器安全区避让；系统性打磨搜索、动态、直播、UP 主空间、私信消息、个人片库与设置子页的排版层次、触控热区、无障碍播报与破坏性操作二次确认。\n- **播放器崩溃修复（#76 / #77）**：\n  - 确保全屏舞台挂载始终在同一 `UIWindow` 内完成，避免跨窗口容器迁移触发 `UIViewControllerHierarchyInconsistency` 闪退。\n\n---\n\n### 四、iPhone Duo 内外屏与 iPad 适配完善\n\n- **Duo 外屏默认隐藏状态栏**：修复 iPhone Duo 外屏未默认隐藏顶部时间与信号信息的问题，内屏与外屏浏览页、视频详情页及动态详情页均统一默认隐藏状态栏（普通非 Duo 机型保持显示）。\n- **外屏与横屏分栏细节优化**：统一 Duo 导航栏方向设置并支持隐藏右侧竖栏发弹幕按钮；优化外屏评论区右侧 78pt 避让与仅点赞按钮偏移、外屏设置页居中边距与宽屏评论多图宽度上限；修复退出全屏后外屏播放设置弹窗遮挡视频或控制器异常游离的问题。\n\n---\n\n### 五、产物校验信息\n\n- 对应提交：`110e687c`（`main` 分支）\n- 应用版本：`2.1`（Build `797`）\n- 最低系统要求：`iOS 26.1+`\n- 未签名 IPA：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- SHA-256 校验值：\n  ```\n  0975e70e5a57a6d30d0a5896ec4cf99cb02346b0575eebd7fa119dc351f20e18  bili-release-unsigned.ipa\n  ```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.1/bili-release-unsigned.ipa",
+          "size": 29586153,
           "minOSVersion": "26.1"
         }
       ]
@@ -225,11 +225,11 @@
       "tintColor": "#F0D060",
       "versions": [
         {
-          "version": "0.3.38",
-          "date": "2026-11-22T15:28:06Z",
-          "localizedDescription": "### Added\n\n- **macOS**: an Add to Playlist button next to the heart in the player bar saves the playing song to one of your playlists in one click (#232, thanks @WillowBranch127).\n- **iOS**: a Swipe Left from Lyrics for Comments switch in Settings turns the swipe off for anyone who triggers it by accident; View Comments stays in the now-playing menu (#225).\n\n### Fixed\n\n- **iOS**: skipping to another song now stops the previous one straight away, instead of letting it play on for a few seconds under the new song's title and lyrics (#221).\n- **Now playing**: after a relaunch, the restored song's lyrics load right away instead of spinning until you press play (#219).\n- **macOS 26**: with Liquid Glass, the page no longer covers part of the floating sidebar; a gap now runs between them, also with the window inactive (#229).\n- **macOS**: opening Roam with a song loaded no longer pushes the sidebar up under the window buttons (#227).\n- **macOS**: dragging the desktop lyrics no longer brings a minimized or hidden main window back to the front (#187).\n- **Comments**: shared comment pictures no longer have a thin white line along the bottom.\n\n---\n\n### 新增\n\n- **macOS**：播放条爱心旁新增「收藏到歌单」按钮，一键把正在播放的歌收藏到歌单（#232，感谢 @WillowBranch127）。\n- **iOS**：设置中新增「左滑歌词查看评论」开关，容易误触的话可以关掉；关掉后播放页菜单中的「查看评论」仍然可用（#225）。\n\n### 修复\n\n- **iOS**：切歌时会立刻停掉上一首，不会再在新歌的歌名和歌词下继续播放上一首几秒（#221）。\n- **播放页**：重新打开应用后，恢复的歌曲会直接加载歌词，不用等按下播放才出来（#219）。\n- **macOS 26**：开启液态玻璃时，主界面不会再盖住悬浮侧边栏的一部分，两者之间留出间距，窗口失去焦点时也一样（#229）。\n- **macOS**：有歌曲时打开「漫游」，侧边栏不会再被顶到窗口按钮下面（#227）。\n- **macOS**：拖动桌面歌词时，不会再把已最小化或隐藏的主窗口带回前台（#187）。\n- **评论**：分享的评论图片底部不会再有一条细白线。",
-          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.3.38/Kumone-iOS-0.3.38.ipa",
-          "size": 4420454,
+          "version": "0.4.0",
+          "date": "2026-12-10T16:18:47Z",
+          "localizedDescription": "### Added\n\n- **App**: the whole interface is rebuilt in native AppKit on macOS and UIKit on iOS/iPadOS, with Liquid Glass on macOS 26 / iOS 26 and the previous look on earlier systems; scrolling, page transitions and Now Playing are smoother (#248).\n- **Podcasts**: a Podcasts page with your subscribed shows plus featured and popular ones, podcast pages with subscribe, play all, oldest/newest order and paged episodes, and a Podcasts tab in search (#133).\n- **Custom sources**: import LX Music–style custom source scripts from a file, link or pasted text; they join the built-in sources in one ordered list and are only asked when NetEase refuses a song or offers a trial (#82).\n- **Siri and Shortcuts**: play daily recommendations, liked songs, Personal FM, a playlist by name or a song, and pause, resume, skip or like, by voice or from the Shortcuts app (#194).\n- **iOS**: AutoMix smart transitions, with gapless and beat-matched crossfades and loudness matching, using the same engine as macOS (#222).\n- **macOS**: an opt-in Spatial Audio switch plays through the system player so AirPods Spatial Audio works while AutoMix is off (#179, thanks @Ouyang-Yu).\n- **macOS**: the Song Cache switch is back; with it off, played songs are not kept and temporary files are cleaned up (#158).\n- **Search**: suggestions while you type, and pasting a NetEase share link or share text opens the playlist, album, artist or song directly (#238, #160).\n- **Sharing**: share or copy links for playlists, albums and songs, and kumone:// links open Kumone (#160).\n- **Artist**: an All Songs page next to Popular Songs, sorted by popular or latest (#208).\n- **Settings**: Show Hot Searches (#101), a lyrics font size slider (#187), and on iOS which tabs to show and whether Search is its own tab (#110).\n- **Cloud drive**: songs you uploaded show the lyrics embedded in the file when NetEase has none (#209).\n- **Comments**: open sorted by Hot; in Now Playing a single sort button replaces the segment bar.\n\n### Fixed\n\n- **Playback**: songs no longer fail with “Your network environment is at risk” (-460) (#221, #224, #220, #245, thanks @hoshino-rn).\n- **iOS**: Now Playing can be pulled down from anywhere, including over the lyrics and the large artwork, and a swipe in from the left edge closes it (#215).\n- **macOS**: a stalled audio device no longer freezes the app when playback starts or changes track (#246).\n\n---\n\n### 新增\n\n- **应用**：界面整体用原生 AppKit（macOS）和 UIKit（iOS/iPadOS）重写，macOS 26 / iOS 26 上使用液态玻璃，旧系统保持原来的样式；滚动、页面切换和播放页更流畅（#248）。\n- **播客**：新增「播客」页面，包含订阅的播客、精选和热门播客；播客详情页支持订阅、播放全部、正序/倒序和分页加载节目，搜索也新增「播客」分类（#133）。\n- **自定义音源**：可以从文件、链接或粘贴文本导入洛雪音乐格式的自定义音源脚本，和内置音源在同一个列表里排序；只在网易云拒绝播放或只给试听时才会使用（#82）。\n- **Siri 和快捷指令**：可以用语音或「快捷指令」播放每日推荐、我喜欢的音乐、私人漫游、指定歌单或歌曲，以及暂停、继续、切歌和收藏（#194）。\n- **iOS**：支持 AutoMix 智能过渡，和 macOS 使用同一套引擎，提供无缝衔接、卡拍交叉淡化和响度均衡（#222）。\n- **macOS**：新增「空间音频」开关（默认关闭），AutoMix 关闭时改用系统播放器，AirPods 空间音频可以生效（#179，感谢 @Ouyang-Yu）。\n- **macOS**：恢复「歌曲缓存」开关；关闭后不再保留播放过的歌曲，临时文件会自动清理（#158）。\n- **搜索**：输入时显示联想；粘贴网易云分享链接或分享文字会直接打开对应的歌单、专辑、歌手或歌曲（#238、#160）。\n- **分享**：歌单、专辑和歌曲可以分享或复制链接，kumone:// 链接可以直接打开 Kumone（#160）。\n- **歌手**：「热门单曲」旁新增「全部歌曲」，可按热门或最新排序（#208）。\n- **设置**：新增「显示热搜」（#101）、歌词字号调节（#187），iOS 可以设置显示哪些标签、搜索是否单独占一个标签（#110）。\n- **云盘**：自己上传的歌如果网易云没有歌词，会显示文件里内嵌的歌词（#209）。\n- **评论**：默认按「最热」排序；播放页里改为一个排序按钮，代替原来的切换条。\n\n### 修复\n\n- **播放**：不会再因为「检测到您的网络环境存在风险」(-460) 而无法播放（#221、#224、#220、#245，感谢 @hoshino-rn）。\n- **iOS**：播放页可以从任意位置下拉关闭，包括歌词和大封面区域，也可以从左边缘右滑关闭（#215）。\n- **macOS**：音频设备卡住时，开始播放或切歌不会再让应用卡死（#246）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.0/Kumone-iOS-0.4.0.ipa",
+          "size": 4738627,
           "minOSVersion": "16.0"
         }
       ]
@@ -402,11 +402,11 @@
       "tintColor": "#F59E0B",
       "versions": [
         {
-          "version": "13.5-b34670",
-          "date": "2026-12-05T02:35:25Z",
-          "localizedDescription": "## 更新内容\n\n### ReSieve 1.5.0\n- **广告识别模型更新到 ReSieve 1.5.0**。升级后已缓存的判定会自动按新模型重新计算。\n- **ReSieve 记录可以删除**：可以逐条删除，也可以一次删除某个聊天的全部记录。\n\n### 问题修复\n- **刷新后保持最新消息**：停在最新消息时，断线重连或补齐历史后，列表会跟到最新消息，不再停在新进来的消息上方。如果刷新后的窗口没有到达最新消息，会自动加载到末尾。\n- **以下开关改了以后立即生效**，不用退出聊天重新进入；从备份恢复设置后也一样：\n  - 显示消息 ID、消息时间显示秒、隐藏回应、显示转发原始日期、频道宽消息\n  - 贴纸大小、贴纸时间戳、快捷翻译按钮\n- **「全部对话」标题长度**：修改后文件夹标签栏立即刷新。\n- **「转发到快拍」开关重新生效**：13.5 换了新的分享面板，这个开关在新面板里失效了，现在关掉后分享面板里不再显示快拍入口。\n\n## 从旧版升级\n\n- **b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34670.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34670.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建；Reza 功能离线自检、设置运行时检查、retention / branding / story-flags 检查全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID 和全部 entitlements 与 `b34669` 一致。\n- 源码提交：`bef464bdf2509dc40858b60a87f5a72bb273abe9`（PR #43）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34670.ipa` | 133424354 | `fe7db29b3be9211c61e284f8e0ce6993d28d7bb63ae0122aba23c35a2a42609c` |",
-          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34670/Reza-13.5-b34670.ipa",
-          "size": 133424354,
+          "version": "13.5-b34671",
+          "date": "2026-12-10T16:56:41Z",
+          "localizedDescription": "## 更新内容\n\n### 问题修复\n- **拷贝图片与媒体保存**：\n  - 修复聊天长按菜单、相册单图、阅后即焚替代菜单、快捷回复与大图预览页拷贝图片失效的问题，优先取已缓存的最高分辨率规格（高清 `w` / 展示 `y`）并支持未压缩图片文件。\n  - 修复大图预览中同消息元数据刷新打断拷贝、后台写剪贴板线程异常及强制 JPEG UTI 导致失败的问题。\n  - 修复 iOS PhotoKit 拒绝保存原始 WebP 的问题（保存前自动转码为 PNG）；保存或权限失败时正确提示失败，不再误报「已保存」；补齐受保护私聊消息的处理逻辑。\n- **聊天文件夹同步（#46）**：\n  - 修复与官方客户端同账号登录时聊天文件夹缺少会话的问题：三路合并与实时推送比较时忽略本地文件夹标签颜色叠加，非真 Premium 账号上传时自动剥离 `color` 并跳过无效的标签开关请求。\n  - 新增持久化迁移版本，从 `b34667–b34670` 升级后首次拉取将安全自愈恢复服务端完整的文件夹会话（不覆盖服务端数据）；同时将缺失会话补拉扩展到 `includePeers` 并对齐 Saved Messages 归类。\n- **并发与健壮性修复**：修复 `AppDelegate` 和媒体转换清理中的并发竞态、加固 `RGUpdateSigner` 解压路径遍历检查，并修复本地礼物外观解码、加群文件夹选择器、设置/过滤规则备份导入、书签滑动删除及多语言缺失键。\n\n### 120Hz ProMotion 与流畅度优化\n- 为 `CoreList` 交互拖动、弹簧与尺寸过渡、旧版 `ListView`、导航转场关键帧、Header 动画、`MediaGrid`、`SparseItemGrid`、`MessageWidget` 及多选拖拽自动滚动（含 `dt` 步长缩放）统一接入自适应 `80..maxFps` ProMotion 帧率范围；渲染服务端惯性飞行期间将主线程采样控制在 `30..60Hz`，避免主线程过载掉帧。\n- 消除聊天记录滚动时每帧的 `O(K^2)` 坐标查找，将 `CoreVirtualListView` 优化为 `O(1)` 窗口索引与 `O(N)` diff，扩大聊天预加载带，减少 `ChatListV2` 无关重绘与重复计算。\n\n### 13.5 新版界面功能补齐\n- **新版首页（ChatListV2）**：补齐底部浮动文件夹栏、默认文件夹图标、隐藏顶部搜索栏折叠对齐、仅隐藏顶部动态时保留相机按钮、左滑操作期间固定行防跳动、新会话置顶可见性、加入论坛群后弹出文件夹选择器及多项设置实时刷新。\n- **新版资料页与设置页（Profile v2 / Settings v2）**：补齐 Reza 身份徽章与点击提示、设置页显示与复制个人 ID、隐藏 News 实时同步 Contacts、群管理自定义直达行、群成员入群时间、频道「近期操作」与管理快捷入口、简介/私密群外部链接、群备注与自定义字体。\n- **新版 News 动态流**：补齐屏蔽全部广告实时生效、ReSieve 与关键词/发送者过滤、自动展开防剧透、接收端盘古之白与群备注标题。\n- **富文本、发图与分享界面**：富文本发送/编辑与附件发图补齐盘古之白、默认发送格式和禁用链接预览；新版发图补齐 2560px 高清大图选项；输入栏补齐隐藏「以……身份发送」/录音按钮及回车发送；文本编辑菜单补齐平铺样式项；新版分享页与聊天标题补齐群备注；富文本与资料媒体网格补齐自定义字体与动态防剧透。\n\n## 从旧版升级\n\n- **b34670 / b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34671.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34671.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.2（`27B52`）已完成 `//Telegram:Reza` 的 `arm64 Release` 构建（含 13 份匹配 dSYM）；`run-folder-tags-checks.py`（25/25）、`run-placement-checks.py`（32/32）、`test_versioning.py`（5/5）、`check-reza-branding.py`、`ICUImportCheck.py` 及 `package.py` 全量校验通过，`check-reza-features.py` 离线/模拟器用例全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes 和全部 entitlements 与 `b34670` 逐项一致。\n- 源码提交：`3ffacdbd3d0928edcec38e1d123654491c525ba6`（PR #47，Closes #46）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34671.ipa` | 133464338 | `c5b25ef24760a15b7e07ab4ce44cc94d5d0e40951f1eee42d134f3205fac365d` |",
+          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34671/Reza-13.5-b34671.ipa",
+          "size": 133464338,
           "minOSVersion": "15.0"
         }
       ]
@@ -499,11 +499,11 @@
       "tintColor": "#1E8FC7",
       "versions": [
         {
-          "version": "0.9.50",
-          "date": "2026-12-07T19:05:23Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.50\n\nFolder sizes are back where 0.9.40 showed \"size unavailable\", 30 new languages, a separate switch for Shortcuts that read files, and restores that go through when you chose Restore Anyway.\n\n> [!IMPORTANT]\n> **Shortcuts that read files stop working until you turn on a new switch.** List Folder, Get File and List App Backups now need **Allow Shortcuts to Read Files** in Settings, which is off. Copy and Move need it too, together with **Allow Shortcuts to Change Files**. Shortcuts that only clean caches, back up or restore are not affected.\n\n## New\n\n- **30 new languages:** Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Latvian, Lithuanian, Malay, Norwegian, Persian, Romanian, Serbian, Slovak, Slovenian, Swedish, Tamil, Ukrainian and Urdu, by Mr3242-Scripter ([#84](https://github.com/kolbicz/WQFiles/pull/84)). WQ Files now comes in 44 languages; pick one in **Settings → Language**.\n- **Shortcuts actions in your language:** the names, descriptions and summaries of WQ Files' actions in the Shortcuts app are translated now. Before, they were always in English.\n- **Allow Shortcuts to Read Files:** a new switch in Settings, off by default ([#85](https://github.com/kolbicz/WQFiles/issues/85)). Up to 0.9.40, any shortcut could list folders and get files from any app's data without asking. A shortcut that can read files can also send them anywhere, so turn it on only if you run shortcuts you trust.\n- **Guide: clean caches with Shortcuts:** a [step-by-step guide](https://github.com/kolbicz/WQFiles/blob/main/docs/clean-caches-with-shortcuts.md) to a shortcut that cleans the caches of the apps you choose, with one tap or every night.\n\n## Fixed\n\n- **\"Size unavailable\" for some apps:** since 0.9.40, some apps (reported for Alipay) and folders showed no size. The faster way of measuring from 0.9.40 fails on some folders; WQ Files now measures those the old way instead of giving up.\n- **Folder sizes after a change:** after deleting, moving or saving in a folder, a measurement that was still running could put the old size back.\n- **Restore Anyway could still fail:** if the app kept writing to a folder during the restore, the restore stopped even after you chose **Restore Anyway**. It now goes through, and so does putting your data back if the restore fails. The folder list is read again for each attempt, so a folder the app creates in the meantime no longer fails them all.\n- **Compare with Current Data** missed folders that the backup doesn't have and the restore empties. They are listed as new now.\n- **Shortcuts could change WQ Files' own files:** changing actions now work only in WQ Files' Documents, not in its other folders. A file moved into its `tmp` was removed at the next start, even with **Allow Deleting** off.\n- **Unsaved changes:** tapping the selected tab while an editor had unsaved changes left without asking. It asks now.\n- **Media playback** could close an unrelated file after a video or audio file failed to open.\n- **Wi-Fi Sharing** pages use the language picked in WQ Files and are laid out right to left in Arabic, Hebrew, Persian and Urdu.\n- **Delete backups:** the message when deleting several backups reads correctly for any number, in every language.\n\n## Changed\n\n- **README:** the Tools section has an overview table and a part for each tool.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who reported the missing sizes. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `76ac1bd659c9f110207a5be352b7e670d579fd4b721c80a40dc9d182782e7b69`",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa",
-          "size": 3618141,
+          "version": "0.9.51",
+          "date": "2026-12-10T17:56:22Z",
+          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.51\n\nPick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App Store icons from your language's store, and a round of fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.\n\n## New\n\n- **Choose Icon:** long-press an app in **Apps** → **Choose Icon…**, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. **Reset Icon** goes back. Works with **App Store Icons** off too; nothing is sent until you tap **Search**, and then only the search text.\n- **Wi-Fi Sharing: Replace Existing Files.** With **Allow Uploads** on, a second switch lets an upload replace the file with the same name instead of saving it as \"name 2\". The old file is kept in **File Backups**. It's off by default and remembered once you turn it on; it only acts while **Allow Uploads** is on, which still starts off each time. Folders are never replaced. ([#90](https://github.com/kolbicz/WQFiles/issues/90))\n\n## Fixed\n\n- **App Store Icons:** apps sold only in another country's store (for example China-only apps on a US device) kept the placeholder; WQ Files now also asks the store of your device language. A Wi-Fi login page or other bad answer no longer marks apps as \"not in the App Store\" for a week.\n- **SQLite databases:**\n  - Restoring a database with its `-wal` over one with an empty `-wal` left out the changes in the `-wal`.\n  - Moving or renaming a database away from a `-wal` that still holds changes is refused now. Select the database and its `-wal` together to move them.\n  - After an edit or delete in a table with triggers, the list showed old values for other rows.\n- **Unsaved edits and New Design:** switching **New Design** threw away unsaved changes in another tab. It asks first now.\n- **Large text files opened as hex** when the 4 MB preview cut fell inside a character (common in Chinese, Japanese or emoji text).\n- **ZIP extraction** kept no permissions: scripts lost their executable bit and private files became readable to all.\n- **Import** could overwrite a file that changed after you confirmed replacing it.\n- **Hex viewer:** a search started before saving could jump to a match in the old bytes.\n- **Wi-Fi Sharing:** **Stop** now ends downloads already running; a folder ZIP that had to skip unreadable files says so in its name; and what it sends is checked to still be inside the shared folder.\n- **Cache Cleaner** empties only the folder it scanned, never one put in its place since.\n- **Custom inspectors:** a value that throws could crash WQ Files; a name starting with \" .\" installed hidden; names differing only by `/` or `:` replaced each other.\n- **Simplified Chinese:** the messages after an interrupted restore said it had completed; they now say the data was put back.\n\n## Changed\n\n- **Faster and lighter:** the folder count before a delete, the SQLite table list, Wi-Fi uploads, opening files and App Store downloads all use less memory, disk or main-thread time.\n- **App Store Icons** footer in Settings says what goes to Apple and points to **Choose Icon**.\n- **Translations:** new messages in all 44 languages; clearer German wording. The README lists all 44 languages.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Replace Existing Files idea: nftcworks. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to the user who reported the missing App Store icons. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `59de5f197f64d1722a728ae3a9de118f4d3f5822a3d872f33889e28f5e2b9d59`",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.51/WQFiles.ipa",
+          "size": 3678660,
           "minOSVersion": "26.0"
         }
       ]
@@ -669,6 +669,50 @@
   ],
   "news": [
     {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.51 · 10 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.51",
+      "caption": "WQ Files 0.9.51 is available.",
+      "date": "2026-12-10T17:56:22Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.51"
+    },
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5-b34671 · 10 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34671",
+      "caption": "Reza 13.5-b34671 is available.",
+      "date": "2026-12-10T16:56:41Z",
+      "tintColor": "#F59E0B",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34671"
+    },
+    {
+      "appID": "sb.moe.kumone-ios",
+      "title": "Kumone 0.4.0 · 10 Dec 2026",
+      "identifier": "Kumone-release-v0.4.0",
+      "caption": "Kumone 0.4.0 is available.",
+      "date": "2026-12-10T16:18:47Z",
+      "tintColor": "#F0D060",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Kumone/images/news.png",
+      "notify": true,
+      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.0"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "CiliCili 2.1 · 10 Dec 2026",
+      "identifier": "CiliCili-release-v2.1",
+      "caption": "CiliCili 2.1 is available.",
+      "date": "2026-12-10T10:05:42Z",
+      "tintColor": "#F5639D",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.1"
+    },
+    {
       "appID": "com.atebits.Tweetie2",
       "title": "Twitter 6.11.1 · 10 Dec 2026",
       "identifier": "Twitter-release-v6.11.1",
@@ -689,28 +733,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
       "notify": true,
       "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.70"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.50 · 07 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.50",
-      "caption": "WQ Files 0.9.50 is available.",
-      "date": "2026-12-07T19:05:23Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.50"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "CiliCili 2.0.3 · 07 Dec 2026",
-      "identifier": "CiliCili-release-v2.0.3",
-      "caption": "CiliCili 2.0.3 is available.",
-      "date": "2026-12-07T17:12:34Z",
-      "tintColor": "#F5639D",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.3"
     },
     {
       "appID": "com.ichitaso.regitela",
@@ -744,17 +766,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MiniWatts/images/news.png",
       "notify": true,
       "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1"
-    },
-    {
-      "appID": "app.swiftgram.ios",
-      "title": "Reza 13.5-b34670 · 05 Dec 2026",
-      "identifier": "Reza-release-v13.5-b34670",
-      "caption": "Reza 13.5-b34670 is available.",
-      "date": "2026-12-05T02:35:25Z",
-      "tintColor": "#F59E0B",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
-      "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34670"
     },
     {
       "appID": "com.suversal.wrappin",
@@ -810,17 +821,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iPadn/images/news.png",
       "notify": true,
       "url": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5"
-    },
-    {
-      "appID": "sb.moe.kumone-ios",
-      "title": "Kumone 0.3.38 · 22 Nov 2026",
-      "identifier": "Kumone-release-v0.3.38",
-      "caption": "Kumone 0.3.38 is available.",
-      "date": "2026-11-22T15:28:06Z",
-      "tintColor": "#F0D060",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Kumone/images/news.png",
-      "notify": true,
-      "url": "https://github.com/missuo/kumone/releases/tag/v0.3.38"
     },
     {
       "appID": "com.kianuni.Camlo",

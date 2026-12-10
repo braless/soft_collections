@@ -16,11 +16,11 @@
       "tintColor": "#F59E0B",
       "versions": [
         {
-          "version": "13.5-b34670",
-          "date": "2026-12-05T02:35:25Z",
-          "localizedDescription": "## 更新内容\n\n### ReSieve 1.5.0\n- **广告识别模型更新到 ReSieve 1.5.0**。升级后已缓存的判定会自动按新模型重新计算。\n- **ReSieve 记录可以删除**：可以逐条删除，也可以一次删除某个聊天的全部记录。\n\n### 问题修复\n- **刷新后保持最新消息**：停在最新消息时，断线重连或补齐历史后，列表会跟到最新消息，不再停在新进来的消息上方。如果刷新后的窗口没有到达最新消息，会自动加载到末尾。\n- **以下开关改了以后立即生效**，不用退出聊天重新进入；从备份恢复设置后也一样：\n  - 显示消息 ID、消息时间显示秒、隐藏回应、显示转发原始日期、频道宽消息\n  - 贴纸大小、贴纸时间戳、快捷翻译按钮\n- **「全部对话」标题长度**：修改后文件夹标签栏立即刷新。\n- **「转发到快拍」开关重新生效**：13.5 换了新的分享面板，这个开关在新面板里失效了，现在关掉后分享面板里不再显示快拍入口。\n\n## 从旧版升级\n\n- **b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34670.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34670.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.1 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建；Reza 功能离线自检、设置运行时检查、retention / branding / story-flags 检查全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID 和全部 entitlements 与 `b34669` 一致。\n- 源码提交：`bef464bdf2509dc40858b60a87f5a72bb273abe9`（PR #43）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34670.ipa` | 133424354 | `fe7db29b3be9211c61e284f8e0ce6993d28d7bb63ae0122aba23c35a2a42609c` |",
-          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34670/Reza-13.5-b34670.ipa",
-          "size": 133424354,
+          "version": "13.5-b34671",
+          "date": "2026-12-10T16:56:41Z",
+          "localizedDescription": "## 更新内容\n\n### 问题修复\n- **拷贝图片与媒体保存**：\n  - 修复聊天长按菜单、相册单图、阅后即焚替代菜单、快捷回复与大图预览页拷贝图片失效的问题，优先取已缓存的最高分辨率规格（高清 `w` / 展示 `y`）并支持未压缩图片文件。\n  - 修复大图预览中同消息元数据刷新打断拷贝、后台写剪贴板线程异常及强制 JPEG UTI 导致失败的问题。\n  - 修复 iOS PhotoKit 拒绝保存原始 WebP 的问题（保存前自动转码为 PNG）；保存或权限失败时正确提示失败，不再误报「已保存」；补齐受保护私聊消息的处理逻辑。\n- **聊天文件夹同步（#46）**：\n  - 修复与官方客户端同账号登录时聊天文件夹缺少会话的问题：三路合并与实时推送比较时忽略本地文件夹标签颜色叠加，非真 Premium 账号上传时自动剥离 `color` 并跳过无效的标签开关请求。\n  - 新增持久化迁移版本，从 `b34667–b34670` 升级后首次拉取将安全自愈恢复服务端完整的文件夹会话（不覆盖服务端数据）；同时将缺失会话补拉扩展到 `includePeers` 并对齐 Saved Messages 归类。\n- **并发与健壮性修复**：修复 `AppDelegate` 和媒体转换清理中的并发竞态、加固 `RGUpdateSigner` 解压路径遍历检查，并修复本地礼物外观解码、加群文件夹选择器、设置/过滤规则备份导入、书签滑动删除及多语言缺失键。\n\n### 120Hz ProMotion 与流畅度优化\n- 为 `CoreList` 交互拖动、弹簧与尺寸过渡、旧版 `ListView`、导航转场关键帧、Header 动画、`MediaGrid`、`SparseItemGrid`、`MessageWidget` 及多选拖拽自动滚动（含 `dt` 步长缩放）统一接入自适应 `80..maxFps` ProMotion 帧率范围；渲染服务端惯性飞行期间将主线程采样控制在 `30..60Hz`，避免主线程过载掉帧。\n- 消除聊天记录滚动时每帧的 `O(K^2)` 坐标查找，将 `CoreVirtualListView` 优化为 `O(1)` 窗口索引与 `O(N)` diff，扩大聊天预加载带，减少 `ChatListV2` 无关重绘与重复计算。\n\n### 13.5 新版界面功能补齐\n- **新版首页（ChatListV2）**：补齐底部浮动文件夹栏、默认文件夹图标、隐藏顶部搜索栏折叠对齐、仅隐藏顶部动态时保留相机按钮、左滑操作期间固定行防跳动、新会话置顶可见性、加入论坛群后弹出文件夹选择器及多项设置实时刷新。\n- **新版资料页与设置页（Profile v2 / Settings v2）**：补齐 Reza 身份徽章与点击提示、设置页显示与复制个人 ID、隐藏 News 实时同步 Contacts、群管理自定义直达行、群成员入群时间、频道「近期操作」与管理快捷入口、简介/私密群外部链接、群备注与自定义字体。\n- **新版 News 动态流**：补齐屏蔽全部广告实时生效、ReSieve 与关键词/发送者过滤、自动展开防剧透、接收端盘古之白与群备注标题。\n- **富文本、发图与分享界面**：富文本发送/编辑与附件发图补齐盘古之白、默认发送格式和禁用链接预览；新版发图补齐 2560px 高清大图选项；输入栏补齐隐藏「以……身份发送」/录音按钮及回车发送；文本编辑菜单补齐平铺样式项；新版分享页与聊天标题补齐群备注；富文本与资料媒体网格补齐自定义字体与动态防剧透。\n\n## 从旧版升级\n\n- **b34670 / b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34671.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34671.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.2（`27B52`）已完成 `//Telegram:Reza` 的 `arm64 Release` 构建（含 13 份匹配 dSYM）；`run-folder-tags-checks.py`（25/25）、`run-placement-checks.py`（32/32）、`test_versioning.py`（5/5）、`check-reza-branding.py`、`ICUImportCheck.py` 及 `package.py` 全量校验通过，`check-reza-features.py` 离线/模拟器用例全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes 和全部 entitlements 与 `b34670` 逐项一致。\n- 源码提交：`3ffacdbd3d0928edcec38e1d123654491c525ba6`（PR #47，Closes #46）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34671.ipa` | 133464338 | `c5b25ef24760a15b7e07ab4ce44cc94d5d0e40951f1eee42d134f3205fac365d` |",
+          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34671/Reza-13.5-b34671.ipa",
+          "size": 133464338,
           "minOSVersion": "15.0"
         }
       ]
@@ -29,14 +29,14 @@
   "news": [
     {
       "appID": "app.swiftgram.ios",
-      "title": "Reza 13.5-b34670 · 05 Dec 2026",
-      "identifier": "Reza-release-v13.5-b34670",
-      "caption": "Reza 13.5-b34670 is available.",
-      "date": "2026-12-05T02:35:25Z",
+      "title": "Reza 13.5-b34671 · 10 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34671",
+      "caption": "Reza 13.5-b34671 is available.",
+      "date": "2026-12-10T16:56:41Z",
       "tintColor": "#F59E0B",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
       "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34670"
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34671"
     }
   ]
 }
