@@ -207,6 +207,28 @@
       ]
     },
     {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "本机虚拟外设定位（Reloc 维护版）",
+      "localizedDescription": "在本机创建 CoreAccessories 虚拟外设与 iAP2 端点，完成 iAP2 同步和 MFi-v3 鉴权后按 NMEA-0183 报文下发坐标，让系统以标准外设 GPS 身份接收 —— 不需要实体外设、电脑、配对文件或 VPN。支持地图选点与坐标输入、贴路规划与手绘轨迹、GPX 导入导出、中段起跑、360° 摇杆与锁定航向巡航、多源地图（Apple / Esri / OSM / 卫星）与大陆 GCJ-02 双向纠偏、画中画刷新定位服务、快捷指令和 ireloc:// URL Scheme，内置 6 种语言。基于已停更的 Reukix/Reloc 二次开发，修复了原包 MFi 凭据明文泄露并替换为加密内嵌，支持 iOS 16 及以上的 iPhone / iPad。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/icon.png",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/home.jpg"
+      ],
+      "tintColor": "#0069EE",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10T12:20:10Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "KMusic",
       "bundleIdentifier": "com.macxk.KMusic",
       "developerName": "Mac-XK",
@@ -653,11 +675,11 @@
       "tintColor": "#3F8DF5",
       "versions": [
         {
-          "version": "1.0.71",
-          "date": "2026-12-11T01:26:00Z",
-          "localizedDescription": "### 新功能\n\n- 主题商店的预览改成展示主题的「我的」页：\n  - 卡片上能看到这个主题的「我的」页头图。\n  - 详情页把「我的」页和首页并排摆出来。\n  - 没有「我的」页头图的主题照旧显示首页。\n- 主题可以给「我的」页头部放一段循环视频：\n  - 视频没有声音，叠在同一位置的头图上播放。\n  - 开了「减弱动态效果」或低电量模式、离开「我的」页、App 退到后台时，显示静态图。\n  - 和头图一样只在 iPhone 上显示。\n- 字幕样式可以调文字颜色、字重、背景颜色、背景不透明度和描边（#33）：\n  - 在设置 › 播放器 › 字幕样式里调。\n  - 竖屏的字幕面板和全屏 ⋯ › 字幕里也能边看边调。\n- 「我的」加了大会员入口：\n  - 显示到期日、会员卡片、开通或续费、自动续费管理、我的钱包（B 币余额）、领取大会员经验。\n  - 开通、续费、充值都打开官方网页，付款不经过轻哩。\n\n### 改进\n\n- 主题商店更快了：\n  - 主题列表压缩后再传，没有变化时不再整份重新下载。\n  - 预览图会缓存，翻回来不用重新加载。\n  - 卡片不再画看不见的阴影和图标。\n  - 主题装扮页的已安装列表、搜索和预览也更流畅。\n- iPhone Duo 展开竖着拿时，首页和动态的顶栏升到状态栏那一行，卡片往上多出约 107 pt。\n- iPad 和 iPhone Duo 上，主题不再画首页顶区图和「我的」页头图（这两张图是照手机画的）。主题的颜色、图标、底栏和壁纸照常生效。\n- 观看历史、我的订阅等列表左滑删除时，确认框从被滑的那一行弹出，不再出现在页面顶上（#36）。\n\n### 修复\n\n- 打开「首页推荐不显示竖屏视频」后，有的账号整页推荐都被当成竖屏滤掉，只剩「这一页没有可显示的视频」：\n  - 现在只按画面宽高判断是不是竖屏。\n  - 第一页被滤空时会继续往下加载。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.71/LiLite-1.0.71-unsigned.ipa",
-          "size": 37794235,
+          "version": "1.0.72",
+          "date": "2026-12-11T14:49:54Z",
+          "localizedDescription": "### 新功能\n\n- CarPlay 可以听视频（#34）：\n  - 车机上有稍后再看、观看历史、我的收藏、离线缓存四个标签，点开就用听视频播放，支持上一首、下一首和待播列表。\n  - 离线缓存在车上没网也能听，进度会记回缓存。\n  - 签名用的证书要带 CarPlay 音频权限，车机上才会出现轻哩；多数自签证书没有这项权限。还没在真车上测过。\n- 离线缓存可以无损导出为 MP4 或 MOV（#40）：\n  - 已缓存的视频在行内「…」菜单、长按菜单和离线播放器的「更多」里选「无损导出」。\n  - 只换封装、不重新编码，画质不变；有进度、可取消。\n  - 可以存到相册，也可以分享或存到「文件」。\n- 视频页返回键旁加了「回首页」按钮：\n  - 连着点进好几个视频，或从搜索、空间进来时出现，一下回到首页。\n  - 从首页直接点开的视频不显示。\n- 内置「哔哩哔哩」应用图标，带深色和着色版本。\n- 主题可以声明适配 iPad 和 iPhone Duo：声明后宽屏上也显示首页和「我的」页头图，可以单独给宽屏图。\n- 主题商店：\n  - 官方装扮移植的主题作者显示为「哔哩哔哩官方」，仅大会员可下载，卡片上有「大会员」标记。\n  - 旧版本不认这个限制。\n\n### 改进\n\n- 进度条拖动改成官方手感：\n  - 按手指移动的距离拖，按下时进度不会跳到手指处。\n  - 半屏和全屏可以点按跳转。\n  - 竖屏视频的进度条更高，点按不跳转，长按拖动会吸附章节。\n- 后台画中画更省电：\n  - 小窗限 30 帧，后台暂停直播聊天、弹幕排布等高频刷新。\n  - 能拿到硬解画面时直接交给小窗，不再经过软件缩放。\n- 首页单列模式在「外观与布局 › 布局与交互」里也能开关，设置搜索「单排」也能找到（#41）。\n- 视频线路测速：边缘节点和 bcache 地址也能换到各家镜像，不再全是「样片不提供」（#38）。\n- 空降助手：和内置备用地址相同的服务器显示为备用，打开页面时只同步一次（#39）。\n- 直播间的关注按钮改用直播间样式。\n- 听视频开始或继续时，会暂停正在播放的视频、直播和画中画，避免两路声音同时响。\n\n### 修复\n\n- 评论区的 GIF 图片会动了。\n- 从搜索结果进视频，右滑会回到搜索结果，不再回到首页。\n- 弱网下启动检查不再一直转圈、重试不停。\n- iPhone Duo 横放时，视频页的标签胶囊避开了屏幕圆角；放大界面后，首页和动态的页头也会避开状态栏。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.72/LiLite-1.0.72-unsigned.ipa",
+          "size": 38264595,
           "minOSVersion": "17.0"
         }
       ]
@@ -689,6 +711,17 @@
   ],
   "news": [
     {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "轻哩 LiLite 1.0.72 · 11 Dec 2026",
+      "identifier": "轻哩 LiLite-release-v1.0.72",
+      "caption": "轻哩 LiLite 1.0.72 is available.",
+      "date": "2026-12-11T14:49:54Z",
+      "tintColor": "#3F8DF5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.72"
+    },
+    {
       "appID": "sb.moe.kumone-ios",
       "title": "Kumone 0.4.1 · 11 Dec 2026",
       "identifier": "Kumone-release-v0.4.1",
@@ -698,17 +731,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Kumone/images/news.png",
       "notify": true,
       "url": "https://github.com/missuo/kumone/releases/tag/v0.4.1"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "轻哩 LiLite 1.0.71 · 11 Dec 2026",
-      "identifier": "轻哩 LiLite-release-v1.0.71",
-      "caption": "轻哩 LiLite 1.0.71 is available.",
-      "date": "2026-12-11T01:26:00Z",
-      "tintColor": "#3F8DF5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.71"
     },
     {
       "appID": "com.atebits.Tweetie2",
@@ -742,6 +764,17 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
       "notify": true,
       "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34671"
+    },
+    {
+      "appID": "com.ireloc.ios",
+      "title": "iReloc 1.1.0 · 10 Dec 2026",
+      "identifier": "iReloc-release-1.1.0",
+      "caption": "iReloc 1.1.0 is available.",
+      "date": "2026-12-10T12:20:10Z",
+      "tintColor": "#0069EE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/news.png",
+      "notify": true,
+      "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0"
     },
     {
       "appID": "com.rayc.cilicili",

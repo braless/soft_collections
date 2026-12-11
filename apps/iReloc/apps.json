@@ -1,0 +1,45 @@
+{
+  "name": "iReloc",
+  "subtitle": "iReloc AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for iReloc, an on-device virtual-accessory location simulator for iPhone and iPad",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/icon.png",
+  "website": "https://github.com/copymuse/iReloc",
+  "tintColor": "#0069EE",
+  "apps": [
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "本机虚拟外设定位（Reloc 维护版）",
+      "localizedDescription": "在本机创建 CoreAccessories 虚拟外设与 iAP2 端点，完成 iAP2 同步和 MFi-v3 鉴权后按 NMEA-0183 报文下发坐标，让系统以标准外设 GPS 身份接收 —— 不需要实体外设、电脑、配对文件或 VPN。支持地图选点与坐标输入、贴路规划与手绘轨迹、GPX 导入导出、中段起跑、360° 摇杆与锁定航向巡航、多源地图（Apple / Esri / OSM / 卫星）与大陆 GCJ-02 双向纠偏、画中画刷新定位服务、快捷指令和 ireloc:// URL Scheme，内置 6 种语言。基于已停更的 Reukix/Reloc 二次开发，修复了原包 MFi 凭据明文泄露并替换为加密内嵌，支持 iOS 16 及以上的 iPhone / iPad。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/home.jpg"
+      ],
+      "tintColor": "#0069EE",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10T12:20:10Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.ireloc.ios",
+      "title": "iReloc 1.1.0 · 10 Dec 2026",
+      "identifier": "iReloc-release-1.1.0",
+      "caption": "iReloc 1.1.0 is available.",
+      "date": "2026-12-10T12:20:10Z",
+      "tintColor": "#0069EE",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/news.png",
+      "notify": true,
+      "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0"
+    }
+  ]
+}
