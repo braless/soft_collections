@@ -1,0 +1,20 @@
+# render_news.py config: python3 templates/render_news.py --out apps/CatLoc
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "CatLoc"
+tagline = "外设 · 虚拟 · 隧道 三合一"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is deep teal (#02424E) with a mint cat-shield, so the auto
+# background would be a very dark teal — the promo keeps that ground and
+# puts the icon's mint on it as the accent.
+tint = "#8CEBD8"          # NEW UPDATE badge + top-left glow
+tint_alt = "#0F7C79"      # bottom-right glow
+background = "#03252E"    # gradient base
+bg_mid = "#07404A"        # gradient mid stop
+bg_dark = "#021A22"       # gradient end stop
+# text_color = "#FFFFFF"    # app name (auto white/black)
+# tagline_color = "#9FD8CE" # tagline text (derived from background)

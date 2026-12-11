@@ -1,0 +1,64 @@
+# altgen config for the CatLoc AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/CatLoc.app/Info.plist (bundle id dev.catloc.ios,
+# display name CatLoc, 1.0 build 7, MinimumOSVersion 18.0, iPhone + iPad).
+# The bundle id is the one the project documents as its default; the tunnel
+# extension is dev.catloc.ios.CatLocTunnel and ships inside the same IPA.
+#
+# Tint: the icon is a deep teal field (#02424E) with a mint cat-shield glyph.
+# The sampler picks the mint glyph, which is far too pale for badges, so the
+# tint below is a slightly lifted version of the icon's own teal ground.
+#
+# Releases are tagged v1.0.0-build.N while the bundle reports 1.0 (build N),
+# and both published releases carry the same short version, so the version is
+# clamped to MAJOR.MINOR.PATCH from the tag and the build number is read from
+# the asset filename (CatLoc-1.0-7-unsigned.ipa -> build 7).
+#
+# Note for users: the IPA is unsigned, and the optional virtual-location mode
+# only works if the bundled CatLocTunnel app extension survives signing with
+# its Packet Tunnel Provider entitlement. Signers that drop extensions leave
+# peripheral (Reloc) mode working but break the built-in tunnel.
+
+[github]
+repo = "iiranlin/CatLoc"
+
+[source]
+name = "CatLoc"
+subtitle = "CatLoc AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for CatLoc, a local location toolkit that merges peripheral, virtual and tunnelled location on iPhone"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/icon.png"
+website = "https://github.com/iiranlin/CatLoc"
+tint_color = "#0B5C5C"
+
+[app]
+name = "CatLoc"
+bundle_identifier = "dev.catloc.ios"
+developer_name = "iiranlin"
+subtitle = "外设定位 + 虚拟定位 + 内置隧道三合一"
+description = "把 Reloc 外设定位、Locus 虚拟定位和 LocalDevVPN 内置回环隧道整合进一个 App：外设模式通过 iAP2 / MFi-v3 / NMEA 本机直连注入坐标，让系统按标准外设 GPS 接收；虚拟模式用 RPPairing 与 idevice FFI 建立开发者会话、调用 Apple DVT 位置模拟，默认隧道地址 10.7.0.1。两种模式共用地图选点、摇杆、道路规划、GPX 导入导出与收藏，需要 iOS 18 及以上的 iPhone / iPad。压缩包内为未签名 IPA，虚拟定位依赖随包安装的 CatLocTunnel 扩展，签名时须保留该扩展及其 Packet Tunnel Provider 权限，否则只有外设模式可用。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/icon.png"
+tint_color = "#0B5C5C"
+min_os_version = "18.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# Tags look like v1.0.0-build.7 while the bundle reports 1.0, so the tag alone
+# would yield "1.0.0-build.7" (a semver prerelease string, bad for update
+# comparison). Take the version from the asset filename instead:
+# CatLoc-1.0-7-unsigned.ipa -> 1.0.
+version_source = "filename"
+version_pattern = "-(\\d+(?:\\.\\d+)*)-\\d+-unsigned\\.ipa$"
+# asset_pattern is a regex (not glob): each release ships CatLoc-<ver>-<build>-unsigned.ipa
+asset_pattern = "^CatLoc-.*-unsigned\\.ipa$"
+build_version_pattern = "-(\\d+)-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/images/news.png"
+
+[output]
+path = "apps.json"
