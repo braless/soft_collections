@@ -1,0 +1,43 @@
+{
+  "name": "CatLoc",
+  "subtitle": "CatLoc AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for CatLoc, a local location toolkit that merges peripheral, virtual and tunnelled location on iPhone",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/icon.png",
+  "website": "https://github.com/iiranlin/CatLoc",
+  "tintColor": "#0B5C5C",
+  "apps": [
+    {
+      "name": "CatLoc",
+      "bundleIdentifier": "dev.catloc.ios",
+      "developerName": "iiranlin",
+      "subtitle": "外设定位 + 虚拟定位 + 内置隧道三合一",
+      "localizedDescription": "把 Reloc 外设定位、Locus 虚拟定位和 LocalDevVPN 内置回环隧道整合进一个 App：外设模式通过 iAP2 / MFi-v3 / NMEA 本机直连注入坐标，让系统按标准外设 GPS 接收；虚拟模式用 RPPairing 与 idevice FFI 建立开发者会话、调用 Apple DVT 位置模拟，默认隧道地址 10.7.0.1。两种模式共用地图选点、摇杆、道路规划、GPX 导入导出与收藏，需要 iOS 18 及以上的 iPhone / iPad。压缩包内为未签名 IPA，虚拟定位依赖随包安装的 CatLocTunnel 扩展，签名时须保留该扩展及其 Packet Tunnel Provider 权限，否则只有外设模式可用。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/icon.png",
+      "tintColor": "#0B5C5C",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "7",
+          "date": "2026-12-02T03:48:31Z",
+          "localizedDescription": "CatLoc 1.0（Build 7），最低支持 iOS 18.0。\n\n- 支持外设直连和虚拟定位。\n- 新增首页「关于」入口，可再次打开使用说明并访问 GitHub 项目。\n- 主应用和隧道扩展的版本号及构建号已统一。\n\n附件为未签名 IPA，包含外设直连所需的 MFi 资源。安装前需要签名。",
+          "downloadURL": "https://github.com/iiranlin/CatLoc/releases/download/v1.0.0-build.7/CatLoc-1.0-7-unsigned.ipa",
+          "size": 3606183,
+          "minOSVersion": "18.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "dev.catloc.ios",
+      "title": "CatLoc 1.0 · 02 Dec 2026",
+      "identifier": "CatLoc-release-v1.0.0-build.7",
+      "caption": "CatLoc 1.0 is available.",
+      "date": "2026-12-02T03:48:31Z",
+      "tintColor": "#0B5C5C",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/CatLoc/images/news.png",
+      "notify": true,
+      "url": "https://github.com/iiranlin/CatLoc/releases/tag/v1.0.0-build.7"
+    }
+  ]
+}
