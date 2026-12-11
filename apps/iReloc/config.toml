@@ -1,0 +1,53 @@
+# altgen config for the iReloc AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/iReloc.app/Info.plist (com.ireloc.ios, 1.1.0 build
+# 10, MinimumOSVersion 16.0, iPhone + iPad, ireloc:// URL scheme). The bundle
+# id does not clash with apps/Reloc (dev.reloc.ios) or apps/CatLoc — iReloc is
+# the maintained fork of Reloc, packaged under its own identifier.
+#
+# Tint: the icon is a pale blue gradient whose sampler returns #D0E0F0 (too
+# pale for badges), so the tint is the compass's own vivid blue (#0069EE).
+#
+# The release asset is iReloc-v1.1.0.ipa, i.e. the version lives in the tag
+# and the filename; no build number is published in the name, so entries carry
+# no buildVersion. The site ireloc.com is listed as the project's homepage.
+
+[github]
+repo = "copymuse/iReloc"
+
+[source]
+name = "iReloc"
+subtitle = "iReloc AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for iReloc, an on-device virtual-accessory location simulator for iPhone and iPad"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/icon.png"
+website = "https://github.com/copymuse/iReloc"
+tint_color = "#0069EE"
+
+[app]
+name = "iReloc"
+bundle_identifier = "com.ireloc.ios"
+developer_name = "copymuse"
+subtitle = "本机虚拟外设定位（Reloc 维护版）"
+description = "在本机创建 CoreAccessories 虚拟外设与 iAP2 端点，完成 iAP2 同步和 MFi-v3 鉴权后按 NMEA-0183 报文下发坐标，让系统以标准外设 GPS 身份接收 —— 不需要实体外设、电脑、配对文件或 VPN。支持地图选点与坐标输入、贴路规划与手绘轨迹、GPX 导入导出、中段起跑、360° 摇杆与锁定航向巡航、多源地图（Apple / Esri / OSM / 卫星）与大陆 GCJ-02 双向纠偏、画中画刷新定位服务、快捷指令和 ireloc:// URL Scheme，内置 6 种语言。基于已停更的 Reukix/Reloc 二次开发，修复了原包 MFi 凭据明文泄露并替换为加密内嵌，支持 iOS 16 及以上的 iPhone / iPad。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/home.jpg",
+]
+tint_color = "#0069EE"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): each release ships iReloc-v<version>.ipa
+asset_pattern = "^iReloc-v.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/iReloc/images/news.png"
+
+[output]
+path = "apps.json"

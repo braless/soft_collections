@@ -1,0 +1,20 @@
+# render_news.py config: python3 templates/render_news.py --out apps/iReloc
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "iReloc"
+tagline = "本机虚拟外设定位"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is a pale blue field (#D0E0F0) with a vivid blue compass, so the
+# auto background is already the right pale blue; the accent is simply the
+# compass blue from config.toml.
+tint = "#0069EE"          # NEW UPDATE badge + top-left glow
+# tint_alt = "#0069EE"      # bottom-right glow (default: [source] tint_color)
+# background = "#EAF3FF"    # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F4F9FF"        # gradient mid stop (derived from background)
+# bg_dark = "#D7E8FB"       # gradient end stop (derived from background)
+# text_color = "#111111"    # app name (auto white/black)
+tagline_color = "#3D78B8" # tagline text (derived from background)
