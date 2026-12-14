@@ -16,11 +16,11 @@
       "tintColor": "#0057D9",
       "versions": [
         {
-          "version": "3.0.6",
-          "date": "2026-12-14T01:34:10Z",
-          "localizedDescription": "### English / Changed\n- **System requirement raised to iOS/iPadOS 26.0.** Supported range is now\n  iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.\n  Versions below 26.0 cannot install or run the app. The hotd0g\n  vulnerability cannot access `/private/var/mobile/Library` on iOS 18;\n  on iOS 18.1–18.7, use the old airlift-based\n  [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2) instead.\n\n---\n\n### 中文 / 变更\n- **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为\n  iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。\n  低于 26.0 的版本无法安装或运行。hotd0g 漏洞在 iOS 18 上不支持\n  访问 `/private/var/mobile/Library`；iOS 18.1–18.7 推荐使用旧漏洞\n  airlift 的 [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.6/airbeep-v3.0.6-unsigned.ipa",
-          "size": 255855,
+          "version": "3.0.7",
+          "date": "2026-12-14T07:24:35Z",
+          "localizedDescription": "## [3.0.7] - 2026-12-14\r\n\r\n### English / Added\r\n- **Signature warning.** If the signed application-identifier does not match\r\n  the app's bundle id, a one-time alert says the two disagree and the app may\r\n  not work.\r\n\r\n### English / Fixed\r\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\r\n  not be built, every operation failed. It now falls back to the app's own\r\n  container as the carrier, so iCloud Drive is no longer required.\r\n\r\n### English / Removed\r\n- The iCloud Drive hints on the home screen and in the notes below the\r\n  switches, which are no longer needed.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\r\n  不一致时，启动后会弹窗提示可能无法使用。\r\n\r\n### 中文 / 修复\r\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\r\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\r\n  不再需要开启 iCloud 云盘。\r\n\r\n### 中文 / 移除\r\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\r\n\r\n---\r\n\r\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
+          "size": 256987,
           "minOSVersion": "27.0"
         }
       ]
@@ -155,11 +155,11 @@
       "tintColor": "#2DD4A8",
       "versions": [
         {
-          "version": "0.2.1",
-          "date": "2026-12-14T05:15:38Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.1/CHANGELOG_ZH-CN.md)\n\n### Fixed\n\n- Connecting to a self-hosted / plain-HTTP (`http://…`) AI endpoint was blocked by App Transport Security — added an ATS exception to allow non-HTTPS endpoints.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.1/Facet_0.2.1.ipa",
-          "size": 1544181,
+          "version": "0.2.3",
+          "date": "2026-12-14T12:46:40Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.3/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **iPhone Duo & iPad adaptive display support**: supports full-screen resizing on unfolded inner displays and all orientations without triggering the unadapted compatibility prompt.\n- **Expanded Camera switches** (automatically filtered by device model and iOS version):\n  - Always-on top indicators: live physical lens aperture, manual focus position, and Dual Capture front PIP indicator.\n  - Practical switches: single shot on self-timer (disables 10-photo burst), preserve all Camera settings, night starburst mitigation, C2PA provenance capture, orientation guide overlay, mute video recording audio, and alternate Camera UI layout.\n  - Advanced overrides: Personal Photographer mode (iOS 27+), plus Smart Framing, Cinematic audio mixing, TrueVideo, and Ultra Wide/Telephoto Night mode on older models.\n- **Four new System Tweaks groups** (all with in-place backups and one-tap restore):\n  - **Display**: high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.\n  - **Safari**: unlimited tabs (removes the 500-tab limit) and built-in automatic dark mode for web pages (iOS 27+).\n  - **Clipboard**: disable Universal Clipboard while keeping Handoff, announce all silent background pastes, and play a sound on paste.\n  - **Accessibility**: hide the Back Tap confirmation banner, enhanced percussion/vocals in Music Haptics, and AssistiveTouch bubble mode.\n\n### Fixed\n\n- Fixed Call Tones silencing failing on iOS 27 devices where `StopDisclosure.caf` is absent or replaced by a directory.\n- Fixed preference backup permission errors when saving System Tweaks or Camera switches on some systems.\n- Fixed \"Dual front & rear video\" resetting after a force restart.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
+          "size": 1597951,
           "minOSVersion": "16.0"
         }
       ]
@@ -468,11 +468,11 @@
       "tintColor": "#F59E0B",
       "versions": [
         {
-          "version": "13.5-b34671",
-          "date": "2026-12-10T16:56:41Z",
-          "localizedDescription": "## 更新内容\n\n### 问题修复\n- **拷贝图片与媒体保存**：\n  - 修复聊天长按菜单、相册单图、阅后即焚替代菜单、快捷回复与大图预览页拷贝图片失效的问题，优先取已缓存的最高分辨率规格（高清 `w` / 展示 `y`）并支持未压缩图片文件。\n  - 修复大图预览中同消息元数据刷新打断拷贝、后台写剪贴板线程异常及强制 JPEG UTI 导致失败的问题。\n  - 修复 iOS PhotoKit 拒绝保存原始 WebP 的问题（保存前自动转码为 PNG）；保存或权限失败时正确提示失败，不再误报「已保存」；补齐受保护私聊消息的处理逻辑。\n- **聊天文件夹同步（#46）**：\n  - 修复与官方客户端同账号登录时聊天文件夹缺少会话的问题：三路合并与实时推送比较时忽略本地文件夹标签颜色叠加，非真 Premium 账号上传时自动剥离 `color` 并跳过无效的标签开关请求。\n  - 新增持久化迁移版本，从 `b34667–b34670` 升级后首次拉取将安全自愈恢复服务端完整的文件夹会话（不覆盖服务端数据）；同时将缺失会话补拉扩展到 `includePeers` 并对齐 Saved Messages 归类。\n- **并发与健壮性修复**：修复 `AppDelegate` 和媒体转换清理中的并发竞态、加固 `RGUpdateSigner` 解压路径遍历检查，并修复本地礼物外观解码、加群文件夹选择器、设置/过滤规则备份导入、书签滑动删除及多语言缺失键。\n\n### 120Hz ProMotion 与流畅度优化\n- 为 `CoreList` 交互拖动、弹簧与尺寸过渡、旧版 `ListView`、导航转场关键帧、Header 动画、`MediaGrid`、`SparseItemGrid`、`MessageWidget` 及多选拖拽自动滚动（含 `dt` 步长缩放）统一接入自适应 `80..maxFps` ProMotion 帧率范围；渲染服务端惯性飞行期间将主线程采样控制在 `30..60Hz`，避免主线程过载掉帧。\n- 消除聊天记录滚动时每帧的 `O(K^2)` 坐标查找，将 `CoreVirtualListView` 优化为 `O(1)` 窗口索引与 `O(N)` diff，扩大聊天预加载带，减少 `ChatListV2` 无关重绘与重复计算。\n\n### 13.5 新版界面功能补齐\n- **新版首页（ChatListV2）**：补齐底部浮动文件夹栏、默认文件夹图标、隐藏顶部搜索栏折叠对齐、仅隐藏顶部动态时保留相机按钮、左滑操作期间固定行防跳动、新会话置顶可见性、加入论坛群后弹出文件夹选择器及多项设置实时刷新。\n- **新版资料页与设置页（Profile v2 / Settings v2）**：补齐 Reza 身份徽章与点击提示、设置页显示与复制个人 ID、隐藏 News 实时同步 Contacts、群管理自定义直达行、群成员入群时间、频道「近期操作」与管理快捷入口、简介/私密群外部链接、群备注与自定义字体。\n- **新版 News 动态流**：补齐屏蔽全部广告实时生效、ReSieve 与关键词/发送者过滤、自动展开防剧透、接收端盘古之白与群备注标题。\n- **富文本、发图与分享界面**：富文本发送/编辑与附件发图补齐盘古之白、默认发送格式和禁用链接预览；新版发图补齐 2560px 高清大图选项；输入栏补齐隐藏「以……身份发送」/录音按钮及回车发送；文本编辑菜单补齐平铺样式项；新版分享页与聊天标题补齐群备注；富文本与资料媒体网格补齐自定义字体与动态防剧透。\n\n## 从旧版升级\n\n- **b34670 / b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34671.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34671.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.2（`27B52`）已完成 `//Telegram:Reza` 的 `arm64 Release` 构建（含 13 份匹配 dSYM）；`run-folder-tags-checks.py`（25/25）、`run-placement-checks.py`（32/32）、`test_versioning.py`（5/5）、`check-reza-branding.py`、`ICUImportCheck.py` 及 `package.py` 全量校验通过，`check-reza-features.py` 离线/模拟器用例全部通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes 和全部 entitlements 与 `b34670` 逐项一致。\n- 源码提交：`3ffacdbd3d0928edcec38e1d123654491c525ba6`（PR #47，Closes #46）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34671.ipa` | 133464338 | `c5b25ef24760a15b7e07ab4ce44cc94d5d0e40951f1eee42d134f3205fac365d` |",
-          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34671/Reza-13.5-b34671.ipa",
-          "size": 133464338,
+          "version": "13.5-b34672",
+          "date": "2026-12-14T11:45:29Z",
+          "localizedDescription": "## 更新内容\n\n### 问题修复\n- **重签 / 企业签包启动闪退**：\n  - 放宽 iOS 侧 `PasscodeEnvironment.configure` 对已授权 App Group 标识符的校验（允许不带 `\"group.\"` 前缀的非空已授权标识），并在 `RGAppGroupIdentifier` 中过滤空 Bundle ID 与空授权候选，修复重签/企业签包冷启动即触发 `invalidAppGroupIdentifier` 崩溃的问题。\n- **频道开启 ReSieve 向上翻页卡死（#48）**：\n  - 使用显式过滤刷新标记与 `beforeNext` 追踪的 overlay 版本替代竞态刷新 token，收紧纯过滤刷新的跳过条件（核对 `locationInput`、`isLoading`、`earlierId`、`laterId`、`holeEarlier`、`holeLater`、`anchorIndex` 及过滤统计），防止 `listView.opaqueTransactionState` 停滞。\n  - `.FillHole` 补洞期间不再挂载异步过滤刷新与 ReSieve 预处理，修复补洞 location ID 冲突并保留有界窗口扩张；限制双向导航窗口扩张上限并将 ReSieve `.historyView` 缓存容量提升至 `1024`。\n  - 修复高卡片同时触达上下边缘及 `laterId == nil` 时向上翻页被拉回最新端或死锁的问题，支持边缘再次拖动时重新触发分页。\n- **ReSieve 10,000 条上限死锁、去重与卡顿修复（#48、#49）**：\n  - 达到 10,000 条样本上限时（自动收集或手动纠错保存），自动按时间轮换清理最早的「待确认」记录，**绝不自动删除已确认纠错**；仅当全部 10,000 条均为已确认记录时才提示容量已满。\n  - 同一会话内重复命中的相同文本/按钮自动合并去重并递增命中次数（列表展示 `×N`），不再重复生成大量文件。\n  - 过滤记录页改为内存增量更新（保存、删除、左滑确认、批量确认及开关切换均不再全量重载磁盘 10,000 条文件），消除点击确认时的明显卡顿。\n\n### 功能改进\n- **ReSieve 批量管理、纠错范围与按会话记录控制（#48、#49）**：\n  - 记录管理区固定在记录列表上方，新增「全部 / 待确认 / 已确认」实时计数筛选、「一键清理全部待确认（保留已确认）」、左滑快速确认/删除，以及编辑模式下的「全选 / 取消全选」、「批量确认所选待确认」与「删除所选」。\n  - 纠错编辑页新增「纠错生效范围」选择：**仅此消息 / 当前会话 / 全局相似**（局部优先于全局，修改范围或删除记录立即撤销）。\n  - 单会话设置新增独立的「记录 ReSieve 样本」开关（关闭后保持正常过滤但不再保存待确认记录）及「完全豁免此会话（不过滤不记录）」一键开关。\n- **关键词 / 正则过滤规则管理（#48）**：\n  - 新增可选规则「名称 / 备注」（支持添加、列表展示与独立双字段编辑）。\n  - 菜单新增带二次确认的「清空全部规则」；导入规则时若本地已有规则，弹出选择「合并到现有规则」或「覆盖全部现有规则」。\n- **用户资料页双向联系人标识（#50）**：\n  - 基于 `mutualContact` 状态在其他普通用户资料页展示双向联系人标识（排除本人、机器人、已注销账号与官方支持号）：Profile v2 头部名称旁展示紧凑双向箭头徽标与点击说明提示，Profile v2 信息卡与旧版资料页均展示「双向联系人」条目。\n  - **设置 → 资料页**新增「显示双向联系人标识」开关（默认开启，支持全局设置搜索与备份恢复）。\n- **资料页 Reza Pro 一级菜单整合（#51）**：\n  - 将群聊/频道/用户资料页的本地备注、隐藏成员消息、成员发言特别提醒、隐藏此发送者、完全豁免此会话、关键词过滤、ReSieve、记录 ReSieve 样本、ReSieve 过滤记录与单会话防撤回收拢为单个一级入口 **「Reza Pro」**（右侧显示备注或已设置项数量摘要），点击进入原生二级设置页。\n\n## 从旧版升级\n\n- **b34671 / b34670 / b34669 / b34668 / b34667 / b34666** 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，也可下载下方 `Reza-13.5-b34672.ipa`，沿用原安装方式覆盖安装。\n- **b34665 及更早版本**请下载下方 `Reza-13.5-b34672.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.2（`27B52`）+ Bazel 9.2.0 已完成 `//Telegram:Reza` 的 `arm64 Release` 构建（含 13 份匹配 dSYM）；`RGAdFilterTests`（91/91）、`MessageFilterTests`、`SettingsCatalogTests`、`PasscodeCore` App Group 校验及 `run-settings-runtime-checks.py`、`run-bridge-checks.py`、`run-chat-list-checks.py`、`run-restart-checks.py`、`run-store-latency-checks.py`、`run-anti-revoke-checks.py`、`run-group-remark-search-checks.py`、`run-profile-navigation-color-checks.py`、`run-group-member-ui-checks.py`、`run-phone-display-checks.py`、`test_versioning.py` 与 `package.py` 全量校验通过。本版**尚未做实机覆盖安装测试**。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes 和全部 entitlements 与 `b34671` 逐项一致。\n- 源码提交：`4b33797c38f6d18a12801824caa86d0bd943e08b`（PR #52，Closes #48, #49, #50, #51）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34672.ipa` | 133504751 | `537b8314d0ed72589c93dcc8cb11ccdfaa715ba88e6430aea6d1186acf4d7f13` |",
+          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34672/Reza-13.5-b34672.ipa",
+          "size": 133504751,
           "minOSVersion": "15.0"
         }
       ]
@@ -565,11 +565,11 @@
       "tintColor": "#1E8FC7",
       "versions": [
         {
-          "version": "0.9.71",
-          "date": "2026-12-13T16:35:50Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n\nFixes hotd0g on iOS 15, which 0.9.70 broke.\n\n## Fixed\n\n- **iOS 15:** every folder was refused (\"Other apps' folders\" failed in the startup check), sideloaded and with TrollStore alike. iOS 15 answers hotd0g's requests without two fields that later versions send, and WQ Files discarded the answer when they were missing. Tested on iPadOS 15.8.8, sideloaded and with TrollStore.\n- **Access note:** it no longer says hotd0g reaches Library on iOS 18 and earlier; folders there are refused (#98).\n\nEverything else is as in [0.9.70](https://github.com/kolbicz/WQFiles/releases/tag/v0.9.70): no more worn-out Siri Shortcuts service, a TrollStore build (WQFiles-trollstore.tipa), app names on iOS 16.4 to 18, the Spectrum theme, Favorites and Exclude by long press.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.71/WQFiles.ipa",
-          "size": 3893984,
+          "version": "0.9.72",
+          "date": "2026-12-14T12:59:46Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n\nThe Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths, Exclude takes effect on the first tap, and many dialogs that stayed in English are now translated. New installations start with Flow.\n\n## New\n\n- **Home on every folder:** the house button is on every folder screen and goes to the Home start screen in one tap, also from the Apps, Clean and Backups tabs. On iPhone the tab bar is hidden while browsing, so this is the quick way out. On the Home tab's first folder, where Back led to the start screen too, Home replaces Back; swiping back still works.\n- **Go to Path history:** Go to Path is now a sheet. Under the path field it lists the last 20 paths you opened there, newest first: tap one to open it again; remove one with its ×, a swipe or a long press.\n- **Go to Path locations:** the same sheet lists the roots the sandbox escapes reach, to jump straight there: `/private/var/mobile/Containers`, `Media` and `Library` (Library on iOS 26 and later).\n\n## Changed\n\n- **New installations start with Flow:** the Flow Home layout, Favorites at the top and Reopen Last Folder off. Updates keep the settings you have.\n- **Favorites in Flow:** they are cards that match Flow's Tools buttons, with a star and the folder name. VoiceOver reads their names.\n\n## Fixed\n\n- **iOS 15: Cache Cleaner and other changes failed (#102).** iOS 15 refuses the step-by-step folder walk WQ Files uses to rule out symbolic links, so cleaning, deleting and saving ended in \"Operation not permitted\". WQ Files now opens the folder in one call and checks that its real path is exactly the one requested. Tested on iPadOS 15.8.8: the Cache Cleaner freed 3.98 GB. iPadOS 27.0.1 is unchanged.\n- **Exclude:** excluding an app sometimes seemed to do nothing until you tapped it a second time; Apps and the Cache Cleaner redrew with the old list. Now it takes effect at once.\n- **Cache Cleaner:**\n  - Including an excluded app again no longer re-selects caches you had unchecked by hand, so the next Clean can't delete what you kept.\n  - Long-pressing a row restored from a damaged or older scan could crash the app; that row's menu is now refused, as cleaning already was.\n  - A folder or file you added no longer shows as \"(null)\" when its app can't be identified.\n- **Apps:** a pending **Restore Now** could be skipped when a backup refresh finished after a new scan had started.\n- **Favorites:** a damaged saved favorite could crash the start screen; it's now skipped.\n- **Themes:** exporting a theme with a long name containing emoji could produce a name that can't be saved.\n- **Crash reports:** recording a crash could itself hang the app. The report now takes the registers straight from the crash instead of building a backtrace.\n\n## Translations\n\n- Now translated in every language:\n  - the hotd0g **Access Route** and **Local Setup** dialogs\n  - the Troubleshooting footer in Settings\n  - restore failures\n  - the playback failure reasons under \"Cannot play\"\n  - the \"iOS not supported\" screen\n  - the Home layout names **Flow** and **Minimal**\n  - the new Go to Path **Locations** section\n- File names and paths in dialogs are no longer translated by mistake. For example, a file called \"Data\" showed as \"Dati\" in Italian.\n\n## Docs\n\n- [How to sideload WQ Files](https://github.com/kolbicz/WQFiles/blob/main/docs/sideloading.md) properly.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
+          "size": 3983302,
           "minOSVersion": "26.0"
         }
       ]
@@ -735,15 +735,48 @@
   ],
   "news": [
     {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.72 · 14 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.72",
+      "caption": "WQ Files 0.9.72 is available.",
+      "date": "2026-12-14T12:59:46Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.72"
+    },
+    {
       "appID": "com.huami.facet",
-      "title": "Facet 0.2.1 · 14 Dec 2026",
-      "identifier": "Facet-release-v0.2.1",
-      "caption": "Facet 0.2.1 is available.",
-      "date": "2026-12-14T05:15:38Z",
+      "title": "Facet 0.2.3 · 14 Dec 2026",
+      "identifier": "Facet-release-v0.2.3",
+      "caption": "Facet 0.2.3 is available.",
+      "date": "2026-12-14T12:46:40Z",
       "tintColor": "#2DD4A8",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/news.png",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.1"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.3"
+    },
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5-b34672 · 14 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34672",
+      "caption": "Reza 13.5-b34672 is available.",
+      "date": "2026-12-14T11:45:29Z",
+      "tintColor": "#F59E0B",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34672"
+    },
+    {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.7 · 14 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.7",
+      "caption": "AirBeep 3.0.7 is available.",
+      "date": "2026-12-14T07:24:35Z",
+      "tintColor": "#0057D9",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/AirBeep/images/news.png",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.7"
     },
     {
       "appID": "com.liuliuya.PiliNative",
@@ -757,17 +790,6 @@
       "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.77"
     },
     {
-      "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.6 · 14 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.6",
-      "caption": "AirBeep 3.0.6 is available.",
-      "date": "2026-12-14T01:34:10Z",
-      "tintColor": "#0057D9",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/AirBeep/images/news.png",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.6"
-    },
-    {
       "appID": "com.ichitaso.regitela",
       "title": "Regitela 1.1.0 · 13 Dec 2026",
       "identifier": "Regitela-release-v1.1.0",
@@ -777,17 +799,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/news.png",
       "notify": true,
       "url": "https://github.com/ichitaso/Regitela/releases/tag/v1.1.0"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.71 · 13 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.71",
-      "caption": "WQ Files 0.9.71 is available.",
-      "date": "2026-12-13T16:35:50Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.71"
     },
     {
       "appID": "com.kianuni.Camlo",
@@ -854,17 +865,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/news.png",
       "notify": true,
       "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.2"
-    },
-    {
-      "appID": "app.swiftgram.ios",
-      "title": "Reza 13.5-b34671 · 10 Dec 2026",
-      "identifier": "Reza-release-v13.5-b34671",
-      "caption": "Reza 13.5-b34671 is available.",
-      "date": "2026-12-10T16:56:41Z",
-      "tintColor": "#F59E0B",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
-      "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34671"
     },
     {
       "appID": "com.ireloc.ios",
