@@ -21,11 +21,11 @@
       "tintColor": "#5856D6",
       "versions": [
         {
-          "version": "1.0.9",
-          "date": "2026-12-06T20:19:06Z",
-          "localizedDescription": "## What's New\r\n\r\n- **Restore**: shows a warning when the backup has keychain data, which isn't restored. Some apps may ask you to log in again.\r\n- If an app doesn't look right after restoring over it, delete and reinstall the app, then restore again.\r\n\r\n## Installation\r\n\r\nInstall the IPA with [iLoader](https://github.com/nab138/iloader) or [AltStore Classic](https://altstore.io). Impactor is no longer developed. Sideloadly still doesn't work, because it removes the App Group.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ichitaso/Regitela/releases/download/v1.0.9/Regitela_1.0.9.ipa",
-          "size": 3863425,
+          "version": "1.1.0",
+          "date": "2026-12-13T21:39:13Z",
+          "localizedDescription": "## What's New in 1.1.0\r\n\r\n- **Call Recording Tone**: a new tweak that replaces the tones iOS plays when call recording starts and stops with silence of the same length. It works sideloaded on iOS 26 and 27 through the hotd0g sandbox escape, and on jailbroken devices (call recording itself needs iOS 18.1). iOS 27 sideloaded and jailbreak are tested; iOS 26 sideloaded is not tested yet. The silenced tones are locked so iOS can't rebuild them on a restart; the originals are backed up and can be restored. Some places require everyone on a call to be told it is recorded - use this only where that's allowed.\r\n- **Browse the mobile home**: sideloaded on iOS 26 and 27 you can open /var/mobile's Containers, Media and Library, reached read-write through the hotd0g sandbox escape, even when iCloud Drive is off. App containers are listed by name in the Containers section. iOS 27 is tested; iOS 26 sideloaded is not tested yet.\r\n- **File viewers**: files open in a viewer that fits them - text editor, hex, property list editor, read-only SQLite browser or Quick Look - and the overflow menu switches the viewer and shows a file's info.\r\n- Localized into 17 languages.\r\n\r\nInstall the IPA with iLoader or AltStore Classic.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ichitaso/Regitela/releases/download/v1.1.0/Regitela_1.1.0.ipa",
+          "size": 4098466,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.ichitaso.regitela",
-      "title": "Regitela 1.0.9 · 06 Dec 2026",
-      "identifier": "Regitela-release-v1.0.9",
-      "caption": "Regitela 1.0.9 is available.",
-      "date": "2026-12-06T20:19:06Z",
+      "title": "Regitela 1.1.0 · 13 Dec 2026",
+      "identifier": "Regitela-release-v1.1.0",
+      "caption": "Regitela 1.1.0 is available.",
+      "date": "2026-12-13T21:39:13Z",
       "tintColor": "#5856D6",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/news.png",
       "notify": true,
-      "url": "https://github.com/ichitaso/Regitela/releases/tag/v1.0.9"
+      "url": "https://github.com/ichitaso/Regitela/releases/tag/v1.1.0"
     }
   ]
 }
