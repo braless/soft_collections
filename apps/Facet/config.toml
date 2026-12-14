@@ -1,0 +1,58 @@
+# altgen config for the Facet AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/Facet.app/Info.plist (com.huami.facet, 0.2.1 build 1,
+# MinimumOSVersion 16.0, iPhone + iPad, with a FacetWidgets.appex for the
+# Control Center widget). The project documents iOS 16.0–27.3 RC support.
+#
+# Tint: the app's own AccentColor is the mint #2DD4A8 used by the buttons in
+# the screenshots; on the promo's pale background it only reaches ~1.5:1, so
+# the badge uses a deeper shade of the same hue and the mint stays as a glow.
+#
+# Release assets: recent releases ship exactly one Facet_<version>.ipa (0.1.9
+# and 0.1.10 additionally shipped a Facet_<version>_unsigned.ipa, which
+# contains the same app — the plain asset is unsigned too). The pattern below
+# takes the plain one, so a release that ships both still resolves to a single
+# deterministic download.
+
+[github]
+repo = "huami1314/Facet"
+
+[source]
+name = "Facet"
+subtitle = "Facet AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for Facet, an on-device Wallet card face, status bar and SpringBoard customization toolkit for iOS"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/icon.png"
+website = "https://github.com/huami1314/Facet"
+tint_color = "#2DD4A8"
+
+[app]
+name = "Facet"
+bundle_identifier = "com.huami.facet"
+developer_name = "huami1314"
+subtitle = "钱包卡面、状态栏与系统自定义工具箱"
+description = "本机直接改写的系统自定义工具箱：更换钱包卡片面图（拖拽缩放裁剪、自动备份与一键还原）、替换桌面应用图标并隐藏原应用、自定义任意 App 的角标数字、覆盖状态栏的运营商名 / 网络制式 / 信号与 Wi-Fi 格数 / 电量百分比 / 时钟文字并隐藏系统图标，另有原生相机隐藏开关、系统时间显示秒数、通话录音提示音静音、快捷指令动作与 iOS 18+ 控制中心小组件。基于 hotd0g / blobswap / NeoSpring 实现，越狱与电脑都不需要，也不需要 App Group 或配对文件；支持 iOS 16.0–27.3 RC，状态栏在 iOS 16–26 与 iOS 27+ 上自动切换两套写入结构。自签名时请让 Bundle ID 与描述文件的 App ID 一致（或使用通配描述文件），也可直接用 AltStore / SideStore / LiveContainer 安装。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/tools.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/cards.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/statusbar.png",
+]
+tint_color = "#2DD4A8"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): prefer Facet_<version>.ipa and skip the
+# legacy Facet_<version>_unsigned.ipa duplicate when a release ships both.
+asset_pattern = "^Facet_(?!.*_unsigned).*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/news.png"
+
+[output]
+path = "apps.json"

@@ -63,6 +63,9 @@ SwiftUI 编写的第三方 B 站客户端：推荐、搜索、UP 主空间、动
 ### <a href="https://github.com/Kianuni/Erosion-CN"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Erosion-CN/icon.png" alt="Erosion-CN icon" width="24" align="top"> Erosion-CN</a>
 简体中文 iOS/iPadOS 系统配置与 MobileGestalt 研究工具箱：写入前差异预览、备份校验、写后读回与自动回滚，一键恢复原厂参数（iOS/iPadOS 27 完整支持，26.x 部分支持）。
 
+### <a href="https://github.com/huami1314/Facet"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Facet/icon.png" alt="Facet icon" width="24" align="top"> Facet</a>
+钱包卡面、应用图标与角标、状态栏覆盖一站式的系统自定义工具箱：本机直写、免越狱免电脑，另含相机隐藏开关与 iOS 18+ 控制中心小组件（iOS 16–27.3 RC）。
+
 ### <a href="https://github.com/mengangs/ipadn"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/iPadn/icon.png" alt="iPadn icon" width="24" align="top"> iPadn</a>
 在 iPhone 和 iPad 上搜索、下载并安装你已拥有的 App，支持历史版本、已下架应用、多地区比价与已购项目（iOS/iPadOS 17+）。
 

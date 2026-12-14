@@ -1,0 +1,22 @@
+# render_news.py config: python3 templates/render_news.py --out apps/Facet
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "Facet"
+tagline = "钱包卡面 · 状态栏 · 图标"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is a cream tile with a near-black card glyph, so the auto-derived
+# background is a pale cream that the tile barely separates from. The promo
+# goes dark instead — matching the app's dark UI — so the cream tile reads as
+# a card and the app's own AccentColor (#2DD4A8) can carry the badge at
+# ~7:1 contrast.
+tint = "#2DD4A8"          # NEW UPDATE badge + top-left glow
+tint_alt = "#12705C"      # bottom-right glow
+background = "#0D1512"    # gradient base
+bg_mid = "#152C26"        # gradient mid stop
+bg_dark = "#080D0B"       # gradient end stop
+# text_color = "#FFFFFF"    # app name (auto white/black)
+tagline_color = "#8FD8C4" # tagline text
