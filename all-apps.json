@@ -16,11 +16,11 @@
       "tintColor": "#0057D9",
       "versions": [
         {
-          "version": "3.0.7",
-          "date": "2026-12-14T07:24:35Z",
-          "localizedDescription": "## [3.0.7] - 2026-12-14\r\n\r\n### English / Added\r\n- **Signature warning.** If the signed application-identifier does not match\r\n  the app's bundle id, a one-time alert says the two disagree and the app may\r\n  not work.\r\n\r\n### English / Fixed\r\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\r\n  not be built, every operation failed. It now falls back to the app's own\r\n  container as the carrier, so iCloud Drive is no longer required.\r\n\r\n### English / Removed\r\n- The iCloud Drive hints on the home screen and in the notes below the\r\n  switches, which are no longer needed.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\r\n  不一致时，启动后会弹窗提示可能无法使用。\r\n\r\n### 中文 / 修复\r\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\r\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\r\n  不再需要开启 iCloud 云盘。\r\n\r\n### 中文 / 移除\r\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\r\n\r\n---\r\n\r\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。",
-          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
-          "size": 256987,
+          "version": "3.0.8",
+          "date": "2026-12-15T01:37:36Z",
+          "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
+          "size": 255858,
           "minOSVersion": "27.0"
         }
       ]
@@ -112,11 +112,11 @@
       "tintColor": "#F5639D",
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-11T18:24:12Z",
-          "localizedDescription": "## v2.1.1 更新说明（Build 823）\n\n本版本在 `v2.1`（Build `797`）基础上累计推进 **25** 个提交，带来 **投屏与画面显示控制**、**视频页暂停态 120Hz 滑动流畅度与原生 `.hard` 边缘效果恢复**、**四套自动深浅/着色应用图标家族与空间优化瘦身**，以及 **「我的 → 关于」Apple Design 图标精修**。\n\n---\n\n### 一、投屏与画面显示控制\n- **全屏沉浸式投屏控制台（AirPlay / DLNA）**：\n  - 全新设计 `overFullScreen` 独立投屏控制页，支持自适应纯色浅/深色表面与层次过渡阴影，进入投屏自动暂停本地播放并在原位展示 16:9 投屏占位卡片，退出投屏页面自动停止 DLNA 或回收 AirPlay 视频并带侧滑误触防护。\n  - 默认启用 AirPlay 直连流传输，支持全路径清晰度切换、DLNA 单集循环、无障碍对比度增强与 iPad 弹窗适配，并在锁屏状态下提供 AirPlay 状态保护。\n- **播放器画面比例、镜像与全屏锁屏**：\n  - 新增画幅填充/适应模式切换、水平镜像翻转与全屏方向锁屏开关；横屏进入投屏支持平滑返回竖屏并优化投屏按钮圆形锐度与图标光学居中。\n\n---\n\n### 二、视频页暂停态 120Hz 滑动流畅度与原生 `.hard` 恢复\n- **无缝嵌套滚动接力与 120Hz 零掉帧**：\n  - 重构视频详情页暂停收起态的嵌套滚动接力逻辑，改用纯 UIKit 透明折叠顶栏与弹性吸附（spring snap），消除暂停收起滚动时的帧率抖动。\n- **恢复原生 `.hard` 顶部滚动边缘效果与外观隔离**：\n  - 精确恢复暂停收起态顶部 `topEdgeEffect.style = .hard`，并保持浅/深色外观与系统状态栏文字严格隔离，透明玻璃按钮与标题在明暗模式下均清晰无黑块。\n\n---\n\n### 三、四套自动深浅/着色应用图标家族与空间优化瘦身\n- **四套全自动适配图标家族**：\n  - 完整内置 4 套自动跟随系统浅色、深色与主屏着色（Tinted）模式切换的应用图标：**经典精修（默认）**、**液态播放**、**灵动萌颜** 与 **怀旧原版**，支持自动兼容迁移旧版图标偏好。\n  - 在「我的 → 显示与界面 → 应用图标」提供简洁的四格圆角实时预览选择器（无冗余文字标题，随明暗模式实时切换缩略图，完整保留无障碍标签、选中态语义与 44pt+ 触控热区）。\n- **方案 A 图标瘦身与 `actool --optimization space` 空间优化**：\n  - 对 4 套共 12 张 1024×1024 应用图标 PNG 执行保边去噪与自适应最优调色板量化（保持 sRGB、无 Alpha、平均 PSNR `40.90 dB`、渐变顺滑无色带），并在 Debug/Release 构建中启用 `ASSETCATALOG_COMPILER_OPTIMIZATION = space;`。\n  - `Assets.car` 由 `22.15 MiB` 压至 **`4.10 MiB`**（zip 压缩后 `3.95 MiB`），未签名 Release IPA 整包体积由 `39.75 MiB` 降至 **`21.80 MiB`**（较 `v2.1` 的 `28.21 MiB` 再减 `6.41 MiB`）。\n\n---\n\n### 四、「我的 → 关于」Apple Design 图标精修\n- 抽离并全页统一 `28×28 pt` 连续圆角图标徽章组件（`SettingsRowIconBadge`），使「关于」区域 4 项与上方设置分组标题左缘精确对齐。\n- 按克制语义配色升级 4 项图标：**版本**（`info.circle.fill` · `.secondary`，有更新态保持色彩稳定）、**检查更新**（`arrow.down.circle.fill` · `.blue`）、**启动时自动检查更新**（`arrow.clockwise.circle.fill` · `.indigo`，替换原 `sparkles`）、**项目地址**（`chevron.left.forwardslash.chevron.right` · `.secondary`，消除重复外链箭头，保留单击打开与长按复制反馈）。\n\n---\n\n### 五、产物校验信息\n- **对应提交**：`f9a76e51`（`main` 分支，`v2.1..HEAD` 共 `25` 个提交）\n- **应用版本**：`2.1.1`（Build `823`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（**`21.80 MiB`** / `22,859,361` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.1.1-source.zip`（**`17.67 MiB`** / `18,530,169` bytes；基于标签 `v2.1.1` / `f9a76e51` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n```text\nffcdabf5d3b1b0b319f343ffffb97dc4761e33d617c6059bf49e883f8aed34ec  bili-release-unsigned.ipa\n19d15d5b2e9d7c765f52980883775908a0b8da48365f1d6a523d4661277aca45  cilicili-v2.1.1-source.zip\n```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.1.1/bili-release-unsigned.ipa",
-          "size": 22859361,
+          "version": "2.2",
+          "date": "2026-12-14T22:20:41Z",
+          "localizedDescription": "## v2.2 更新说明（Build 986）\n\n本版本在 `v2.1.1`（Build `823`）基础上全面升级 **竖屏连续刷视频流**、**全播放器纯清透液态玻璃视觉体系**、**iPhone Duo 折叠屏横竖屏与竖栏深度适配**、**视频流横屏全可视区弹幕** 以及 **灵动岛后台播放策略收口**，带来更流畅、通透且克制的原生播放体验。\n\n---\n\n### 一、全新竖屏连续刷「视频流」体验全面成熟\n\n- **官方 Story 推荐流与普通推荐自由切换**：\n  - 接入 B 站官方 `/x/v2/feed/index/story` 推荐流，支持持续续加载、去重过滤与独立游标，不干扰首页推荐进度；修复官方 Story 请求 `-400` 校验问题并在「推荐诊断」中提供 Story 流状态与日志导出。\n  - **未登录** 时默认使用普通推荐内容；**已登录** 时可在设置中自由切换「视频流推荐来源」（官方 Story 流 / 普通推荐），首页视频播放模式默认调整为「自动」。\n- **双渲染层零黑闪切换与静音 Standby 预解码**：\n  - 彻底取消视频流进场与翻页封面占位闪跳，改用纯黑底直接起播首帧，并通过同层 Standby 预解码无缝接力、防裁剪停靠与非 Standby 旧帧/黑闪屏蔽，显著降低上下滑切条黑闪与卡顿。\n  - 切条即时清理上一条视频弹幕，杜绝切视频后旧弹幕短暂残留闪灭；上下滑切换底部视频信息与进度条增加顺滑淡入淡出动画；支持长标题点按展开、播完自动切下一条。\n- **视频流交互与界面精修**：\n  - 去除独立「+ 关注」按钮，UP 主头像改为复用视频详情页的关注角标与长按/点按菜单交互；左上角首页切换菜单图标改为中性主色；评论、播放设置与收藏等弹窗在视频流下强制统一使用官方暗色外观。\n  - 按 Apple HIG 优化视频流「显示互动数量」显示：采用全屏宽自适应舒展胶囊与轻量化数字层级，精准避开 iOS 27 大圆角底栏溢出折叠红线（解决部分机型底栏变成无响应 `...` 溢出按钮的问题），并修复翻页后底栏按钮回调失效问题。\n\n---\n\n### 二、全播放器纯清透液态玻璃（Liquid Glass）与转场视觉修复\n\n- **视频流顶栏与底部横栏全面升级纯清透液态玻璃**：\n  - 隐藏系统 `UIToolbar` / `UINavigationBar` 默认 `.regular` 共享磨砂底壳，统一改用官方 `.glassEffect(.clear.interactive())` 清透胶囊与圆钮，根治浅色模式下进入视频流时底栏玻璃先白后黑的闪烁问题。\n  - 同步锁定根 `UITabBar` 始终跟随应用内容外观，修复浅色模式下从视频流返回首页时底部 `TabBar` 先黑后白闪烁的问题。\n- **全播放器底部进度条统一官方清透玻璃**：\n  - 普通视频竖屏详情页、横屏全屏、视频流与纯音频播放器底部进度条统一去白漆底轨，采用官方 `.glassEffect(.clear)` 清透底轨搭配更通透克制的半透已播放段，并在开启系统「降低透明度 / 增强对比度」时自动增强对比度兜底。\n\n---\n\n### 三、弹幕区域与灵动岛播放状态优化\n\n- **视频流横屏视频支持完整弹幕区域分档**：\n  - 解除视频流横屏视频弹幕被硬截断在顶部黑边（约 4 行）的限制，扩展为顶栏下至底部信息栏上的完整安全可视区，并完整响应弹幕设置中的 **`1/4` / `半屏` / `3/4` / `全屏`** 比例（`1/4` 仍自然落在上方黑边，`全屏` 铺满安全区且不压顶部与底部控件）。\n  - 透传上移后横屏视频真实画框矩形，在视频流横屏下恢复并精准对齐智能人像防挡脸蒙版。\n- **灵动岛「正在播放」策略收口**：\n  - 修复前台观看普通视频或视频流时灵动岛常驻显示播放状态的问题：改为 **仅在退出到后台且处于「听视频模式」或开启「后台播放」时** 发布系统 Now Playing（显示灵动岛与锁屏控制）。\n  - 后台手动暂停保留暂停态便于锁屏/耳机续播，返回前台时立即清空 `MPNowPlayingInfoCenter` 并彻底注销全部 `MPRemoteCommandCenter` 远程控制目标，零残留。\n\n---\n\n### 四、iPhone Duo 折叠屏与全局界面优化\n\n- **iPhone Duo 全形态视频流与横屏修复**：\n  - 全面放开 iPhone Duo 折叠外屏、展开内屏竖屏与展开内屏横屏（`951×669`）的视频流入口；视频流点赞/评论/投币/收藏与返回/发弹幕操作栏方向严格对齐系统设置中的「TabBar 与工具栏方向」，并校准右侧竖栏互动计数尺寸（`40×34 pt`），修复开启互动数量后竖栏退回横栏的问题。\n  - 修复 iPhone Duo 横屏全屏播放时弹幕仍停留在未全屏画布位置，以及内屏横屏退出全屏瞬间简介区闪现返回按钮与简介/评论切换栏的问题。\n- **动态页卡片与设置项统一**：\n  - 动态页等高网格与瀑布流视频卡片统一参考首页自适应 16:9 比例收紧底部留白；「显示互动数量」统一收口到「我的 → 设置」中与普通播放页共用同一开关（视频流 0 计数同步展示）。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`6fa1fa44`（`main` 分支，标签 `v2.2`）\n- **应用版本**：`2.2`（Build `986`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.35 MiB` / `23,431,682` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2-source.zip`（`17.84 MiB` / `18,710,276` bytes；基于标签 `v2.2` / `6fa1fa44` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n57b94a9106525243a0a06396c7f72d0c7aab8d1ac3981a9c35832d4d026fb9be  bili-release-unsigned.ipa\ne41c7893cdddb643d20a63ac743a1708249831e9c6366b6b64f140e64fab2653  cilicili-v2.2-source.zip\n```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2/bili-release-unsigned.ipa",
+          "size": 23431682,
           "minOSVersion": "26.1"
         }
       ]
@@ -699,11 +699,11 @@
       "tintColor": "#3F8DF5",
       "versions": [
         {
-          "version": "1.0.77",
-          "date": "2026-12-14T04:53:17Z",
-          "localizedDescription": "### 新功能\n\n- AI 字幕：\n  - 没有字幕的视频，在字幕面板（半屏和全屏都有）里点「AI 字幕」，用本机语音识别生成字幕，不用 API Key。\n  - 生成后自动选上并保存在本机，下次打开这个视频时，它会和视频自带的字幕排在一起（「中文 · 本机生成（AI）」）。\n  - iOS 26 起用系统的 SpeechTranscriber，第一次识别某种语言时会先下载语音模型；iOS 17/18 用系统的语音识别。\n  - 「转写服务」里可以换成兼容 OpenAI 接口的在线服务，可以直接用 Agent 里配好的 Key。只能试看的充电视频不能生成。\n  - 这部分还没在真机上实测，遇到问题请反馈。\n- 多线程加速（默认关）：在 设置 › 网络连接 › 视频线路 里打开。\n  - 把视频切成小块，从多个节点同时下载，主要是给海外网络用的；线程数可选自动（4–16）、4、8、16。\n  - 直播、离线缓存、投屏和 AirPlay 不走加速，加速出错时自动回到直连。\n  - 海外网络下的实际提速效果还没实测。\n\n### 改进\n\n- 横竖屏切换：\n  - 进全屏不再先停在一张冻住的截图上，转屏前后画面一直在播。\n  - 控件在转屏动画结束时就出来，不再转完愣一下才跳出来。\n  - 退全屏时横屏控件立刻收起，不再跟着画面一起转；转完马上露出小窗，状态栏也随转屏一起回来。\n- 从作品详情、UP 主空间等页面返回视频页或番剧页时接着播，不再黑屏重新加载。\n- 番剧简介页照官方客户端重排：标题、统计行、追番按钮、选集卡片、花絮和相关推荐的尺寸、字号、间距都照官方。\n- 视频页照官方规格：\n  - 相关推荐换成官方卡片。\n  - 分 P 选集条重排。\n  - 「简介 评论」标签和下面的内容对齐。\n- 列表照官方客户端尺寸：稍后再看、历史、收藏、排行、搜索、追番、关注 / 粉丝、消息等页面，封面、字号和边距都按官方规格，每行下面加细线。\n- 信息流、搜索结果、番剧卡、直播卡、动态卡和评论跟随「字号」设置，换字体时也一起变。\n- 投币弹窗照 PiliPlus 重做：\n  - 全屏半透明浮层，左右切换投一枚或两枚。\n  - 点 22 娘或上滑投币。\n- UP 主投稿列表的「定位至上次观看」改成按观看记录找，没在「播放全部」里看过也能用。\n- 主题商店标出「适配 Duo」的主题；在 iPhone Duo 上，首页多一排专区，筛选里也多一个「适配 Duo」。\n- 作品详情和 UP 主资料页滚动更顺。\n- 离线缓存的全屏播放也有转屏键，手机竖过来时点一下就转成竖屏（这部分还没在真机上实测）。\n- 为防止被注入和篡改，App 在被越狱插件注入、在 LiveContainer 这类 App 里托管运行，或代码被改过时，会在启动时直接退出。自己重签安装不受影响。\n\n### 修复\n\n- iOS 27 上点开消息提醒或 Agent 通知时闪退。\n- 充电专属视频（试看）切到听视频时放不出声。\n- iOS 17 悬浮底栏：从竖屏视频返回后多出一条系统底栏。\n- 大力下拉 UP 主空间弹窗时一顿一顿。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.77/LiLite-1.0.77-unsigned.ipa",
-          "size": 39887499,
+          "version": "1.0.78",
+          "date": "2026-12-14T16:46:20Z",
+          "localizedDescription": "### 新功能\n\n- 补帧（Beta，默认关）：在 设置 › 画面与音轨 › 画质增强 里打开，iOS 26 起才有这个开关。\n  - 24、25、30 帧的视频补到 48–60 帧，App 内核和系统内核都能用。\n  - 直播、HDR、超过 1080P 或 30 帧的视频、倍速、画中画、隔空播放、低电量模式和手机过热时自动不补，原因写在「播放信息」的「补帧」一行。\n  - 更耗电、更容易发热；用 App 内核时，画面和声音会一起晚约 1.5 帧。隔空播放还没实测。\n- 竖屏模式照官方：\n  - 竖着的视频在视频页点全屏，会进入竖屏模式，可以上下滑看更多视频。设置 › 详情与播放控制 › 竖屏模式 里可以关掉「竖屏视频全屏用竖屏模式播放」。\n  - 竖屏模式有自己的「播放方式」，和视频页的「播放顺序」分开。默认自动循环，和官方一样；选「自动连播」时，播完会像上滑一样翻到下一条。\n\n### 改进\n\n- 「播放顺序」默认照官方改成自动连播：合集、分 P 接着播下一个，单个视频播完出结束页（原来默认播完暂停）。自己选过的不受影响。\n- 离线缓存：下载中进度条下面显示下载速度和「已下载 / 总大小」，暂停时也显示已下载多少。\n- 空降助手接上 BilibiliSponsorBlock 的服务器列表，打开就能用（GitHub #50）：\n  - 默认「自动」，官方服务器连不上时依次换镜像。\n  - 设置 › 空降助手 › 服务器 里可以手动选服务器，能看到各台的地区和实测延迟，也可以填自定义地址。\n- AI 字幕：\n  - 生成时显示进度；没生成成功时写明原因。\n  - 充电专属视频也能生成：充过电的识别完整音频，只能试看的识别能试看的那一段。\n  - 这部分还没在真机上实测。\n- 动态卡片：主题带页面壁纸或玻璃卡片时，卡片加左右边距和圆角，露出壁纸；没装这类主题时照官方铺满屏宽。\n- 竖屏视频在视频页播完时，拉高的播放器先收回 16:9，再出结束页；点重播再展开。\n\n### 修复\n\n- 在 LiveContainer 里打开就闪退。现在可以在容器里正常使用，第一次打开时提示运行在容器环境；由于第三方库注入存在未知性，这类安装不会向轻哩上报崩溃。没在容器里时，被注入的 App 仍会在启动时退出。（还没在真的 LiveContainer 里实测，遇到问题请反馈。）\n- 播放数、粉丝数等计数四舍五入到整数：现在照官方显示一位小数，10.7万 不再显示成 11万。\n- 关掉竖屏模式后，竖屏视频全屏播完的结束页按横屏排版，两头出屏，返回、收藏、分享都看不到。\n- 短信登录：填了验证码仍提示「请先获取验证码」。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.78/LiLite-1.0.78-unsigned.ipa",
+          "size": 39962599,
           "minOSVersion": "17.0"
         }
       ]
@@ -734,6 +734,39 @@
     }
   ],
   "news": [
+    {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.8 · 15 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.8",
+      "caption": "AirBeep 3.0.8 is available.",
+      "date": "2026-12-15T01:37:36Z",
+      "tintColor": "#0057D9",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/AirBeep/images/news.png",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "CiliCili 2.2 · 14 Dec 2026",
+      "identifier": "CiliCili-release-v2.2",
+      "caption": "CiliCili 2.2 is available.",
+      "date": "2026-12-14T22:20:41Z",
+      "tintColor": "#F5639D",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "轻哩 LiLite 1.0.78 · 14 Dec 2026",
+      "identifier": "轻哩 LiLite-release-v1.0.78",
+      "caption": "轻哩 LiLite 1.0.78 is available.",
+      "date": "2026-12-14T16:46:20Z",
+      "tintColor": "#3F8DF5",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.78"
+    },
     {
       "appID": "cz.kolbi.wqfiles",
       "title": "WQ Files 0.9.72 · 14 Dec 2026",
@@ -766,28 +799,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
       "notify": true,
       "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34672"
-    },
-    {
-      "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.7 · 14 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.7",
-      "caption": "AirBeep 3.0.7 is available.",
-      "date": "2026-12-14T07:24:35Z",
-      "tintColor": "#0057D9",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/AirBeep/images/news.png",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.7"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "轻哩 LiLite 1.0.77 · 14 Dec 2026",
-      "identifier": "轻哩 LiLite-release-v1.0.77",
-      "caption": "轻哩 LiLite 1.0.77 is available.",
-      "date": "2026-12-14T04:53:17Z",
-      "tintColor": "#3F8DF5",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.77"
     },
     {
       "appID": "com.ichitaso.regitela",
@@ -843,17 +854,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Kumone/images/news.png",
       "notify": true,
       "url": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "CiliCili 2.1.1 · 11 Dec 2026",
-      "identifier": "CiliCili-release-v2.1.1",
-      "caption": "CiliCili 2.1.1 is available.",
-      "date": "2026-12-11T18:24:12Z",
-      "tintColor": "#F5639D",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.1.1"
     },
     {
       "appID": "com.atebits.Tweetie2",
