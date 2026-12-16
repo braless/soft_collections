@@ -112,11 +112,11 @@
       "tintColor": "#F5639D",
       "versions": [
         {
-          "version": "2.2",
-          "date": "2026-12-14T22:20:41Z",
-          "localizedDescription": "## v2.2 更新说明（Build 986）\n\n本版本在 `v2.1.1`（Build `823`）基础上全面升级 **竖屏连续刷视频流**、**全播放器纯清透液态玻璃视觉体系**、**iPhone Duo 折叠屏横竖屏与竖栏深度适配**、**视频流横屏全可视区弹幕** 以及 **灵动岛后台播放策略收口**，带来更流畅、通透且克制的原生播放体验。\n\n---\n\n### 一、全新竖屏连续刷「视频流」体验全面成熟\n\n- **官方 Story 推荐流与普通推荐自由切换**：\n  - 接入 B 站官方 `/x/v2/feed/index/story` 推荐流，支持持续续加载、去重过滤与独立游标，不干扰首页推荐进度；修复官方 Story 请求 `-400` 校验问题并在「推荐诊断」中提供 Story 流状态与日志导出。\n  - **未登录** 时默认使用普通推荐内容；**已登录** 时可在设置中自由切换「视频流推荐来源」（官方 Story 流 / 普通推荐），首页视频播放模式默认调整为「自动」。\n- **双渲染层零黑闪切换与静音 Standby 预解码**：\n  - 彻底取消视频流进场与翻页封面占位闪跳，改用纯黑底直接起播首帧，并通过同层 Standby 预解码无缝接力、防裁剪停靠与非 Standby 旧帧/黑闪屏蔽，显著降低上下滑切条黑闪与卡顿。\n  - 切条即时清理上一条视频弹幕，杜绝切视频后旧弹幕短暂残留闪灭；上下滑切换底部视频信息与进度条增加顺滑淡入淡出动画；支持长标题点按展开、播完自动切下一条。\n- **视频流交互与界面精修**：\n  - 去除独立「+ 关注」按钮，UP 主头像改为复用视频详情页的关注角标与长按/点按菜单交互；左上角首页切换菜单图标改为中性主色；评论、播放设置与收藏等弹窗在视频流下强制统一使用官方暗色外观。\n  - 按 Apple HIG 优化视频流「显示互动数量」显示：采用全屏宽自适应舒展胶囊与轻量化数字层级，精准避开 iOS 27 大圆角底栏溢出折叠红线（解决部分机型底栏变成无响应 `...` 溢出按钮的问题），并修复翻页后底栏按钮回调失效问题。\n\n---\n\n### 二、全播放器纯清透液态玻璃（Liquid Glass）与转场视觉修复\n\n- **视频流顶栏与底部横栏全面升级纯清透液态玻璃**：\n  - 隐藏系统 `UIToolbar` / `UINavigationBar` 默认 `.regular` 共享磨砂底壳，统一改用官方 `.glassEffect(.clear.interactive())` 清透胶囊与圆钮，根治浅色模式下进入视频流时底栏玻璃先白后黑的闪烁问题。\n  - 同步锁定根 `UITabBar` 始终跟随应用内容外观，修复浅色模式下从视频流返回首页时底部 `TabBar` 先黑后白闪烁的问题。\n- **全播放器底部进度条统一官方清透玻璃**：\n  - 普通视频竖屏详情页、横屏全屏、视频流与纯音频播放器底部进度条统一去白漆底轨，采用官方 `.glassEffect(.clear)` 清透底轨搭配更通透克制的半透已播放段，并在开启系统「降低透明度 / 增强对比度」时自动增强对比度兜底。\n\n---\n\n### 三、弹幕区域与灵动岛播放状态优化\n\n- **视频流横屏视频支持完整弹幕区域分档**：\n  - 解除视频流横屏视频弹幕被硬截断在顶部黑边（约 4 行）的限制，扩展为顶栏下至底部信息栏上的完整安全可视区，并完整响应弹幕设置中的 **`1/4` / `半屏` / `3/4` / `全屏`** 比例（`1/4` 仍自然落在上方黑边，`全屏` 铺满安全区且不压顶部与底部控件）。\n  - 透传上移后横屏视频真实画框矩形，在视频流横屏下恢复并精准对齐智能人像防挡脸蒙版。\n- **灵动岛「正在播放」策略收口**：\n  - 修复前台观看普通视频或视频流时灵动岛常驻显示播放状态的问题：改为 **仅在退出到后台且处于「听视频模式」或开启「后台播放」时** 发布系统 Now Playing（显示灵动岛与锁屏控制）。\n  - 后台手动暂停保留暂停态便于锁屏/耳机续播，返回前台时立即清空 `MPNowPlayingInfoCenter` 并彻底注销全部 `MPRemoteCommandCenter` 远程控制目标，零残留。\n\n---\n\n### 四、iPhone Duo 折叠屏与全局界面优化\n\n- **iPhone Duo 全形态视频流与横屏修复**：\n  - 全面放开 iPhone Duo 折叠外屏、展开内屏竖屏与展开内屏横屏（`951×669`）的视频流入口；视频流点赞/评论/投币/收藏与返回/发弹幕操作栏方向严格对齐系统设置中的「TabBar 与工具栏方向」，并校准右侧竖栏互动计数尺寸（`40×34 pt`），修复开启互动数量后竖栏退回横栏的问题。\n  - 修复 iPhone Duo 横屏全屏播放时弹幕仍停留在未全屏画布位置，以及内屏横屏退出全屏瞬间简介区闪现返回按钮与简介/评论切换栏的问题。\n- **动态页卡片与设置项统一**：\n  - 动态页等高网格与瀑布流视频卡片统一参考首页自适应 16:9 比例收紧底部留白；「显示互动数量」统一收口到「我的 → 设置」中与普通播放页共用同一开关（视频流 0 计数同步展示）。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`6fa1fa44`（`main` 分支，标签 `v2.2`）\n- **应用版本**：`2.2`（Build `986`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.35 MiB` / `23,431,682` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2-source.zip`（`17.84 MiB` / `18,710,276` bytes；基于标签 `v2.2` / `6fa1fa44` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n57b94a9106525243a0a06396c7f72d0c7aab8d1ac3981a9c35832d4d026fb9be  bili-release-unsigned.ipa\ne41c7893cdddb643d20a63ac743a1708249831e9c6366b6b64f140e64fab2653  cilicili-v2.2-source.zip\n```",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.2/bili-release-unsigned.ipa",
-          "size": 23431682,
+          "version": "2.2.1",
+          "date": "2026-12-15T14:12:58Z",
+          "localizedDescription": "## v2.2.1 更新说明（Build 1008）\n\n本版本在 `v2.2`（Build `986`）基础上重点围绕 **直播详情页全面重构与起播全链路提速**、**全局视频封面比例自定义（同步占位组件）**、**底部 TabBar 空心/实心高对比质感升级** 以及 **检查更新防 GitHub API 限流** 进行体验打磨，带来更快、更顺手且细节更统一的原生浏览与观看体验。\n\n---\n\n### 一、直播详情页全面重构与起播全链路提速\n\n- **直播起播全链路提速**：\n  - 消除包含 fMP4 在内的直播首帧前强行 `seek` 与 `automaticallyWaitsToMinimizeStalling` 停顿等待，首帧出画后再恢复稳态缓冲。\n  - 新增同规格多 CDN 节点 `.m3u8` 并发极速测优与死节点健康度降权，缩短慢启动换线阈值（fMP4 `2.4s` / TS `2.0s`）并改为按真实媒体缓冲判定（支持最多 2 跳跨不同主机换线）。\n  - 首帧前延后房间辅助请求与关注查询，点击进房瞬间并发预拉流，并支持无渲染表面提前建流，显著缩短首帧等待时间。\n- **直播间视觉、交互与发弹幕闭环**：\n  - 按 Apple HIG 精修直播详情页：统一顶部安全区反馈胶囊、确认未开播时呈现柔和模糊封面离线舞台、精简去重底部工具栏与聊天流沉浸延展至液态玻璃底栏下方；支持 iPhone Duo 展开屏 / iPad 横屏左右双栏（左 66% 画面与主播卡 / 右 34% 实时弹幕）以及横屏单层内嵌设置抽屉。\n  - 正常开播时移除「直播中」状态徽标，仅在未开播时保留提示；移除独立「+ 关注」按钮，主播头像对齐视频详情页的角标样式与菜单交互。\n  - 底部工具栏新增「发弹幕」按钮，完整打通直播发弹幕接口、字号/位置/颜色样式选择、2 秒发送冷却、风控屏蔽词提示与离线本地回显。\n- **直播弹幕与竖屏窗口手势优化**：\n  - 直播弹幕列表改为「上面是新的、下面是旧的」，下翻查看旧弹幕时顶部弹出带未读条数的回新胶囊；修复直播画面弹幕被黑边裁切的问题，完整覆盖整个视频播放器区域。\n  - 新增「竖屏直播默认 16:9 窗口」开关（默认开启，位于「我的 → 详情与评论」，自动排除 iPhone Duo 内屏横屏与 iPad 横屏分栏）；缩放手势限制为仅拖动视频区域以外触发，避免误触播放器内手势，并彻底消除拖动弹幕区缩放窗口时的相对滚动。\n- **直播与视频默认画质分网络设置优化**：\n  - 在「我的 → 播放设置」中新增「直播默认画质」，支持分别配置 Wi-Fi（默认蓝光）与蜂窝网络（默认超清）画质。\n  - 将「视频默认画质」与「直播默认画质」统一精简为标题后内联单色 Wi-Fi / 蜂窝网络 SF 图标（`wifi` / `cellularbars`），释放横向空间并保留完整旁白朗读标签。\n\n---\n\n### 二、全局「视频封面比例」自定义（全应用与占位组件同步联动）\n\n- 在「我的 → 首页与搜索 → 首页」中新增「视频封面比例」选项，支持自由切换 **`16:9`（默认） / `16:10` / `4:3`**，并纳入设置搜索与备份恢复。\n- 调整比例后，首页四套布局、搜索视频结果、动态页（经典列表 / 瀑布流 / 等高网格）、UP 主空间与收藏夹预览、视频详情页相关推荐、历史/收藏/稍后再看列表，以及全应用对应的加载骨架屏与占位组件全部同步缩放，消除加载前后高度跳变。\n\n---\n\n### 三、底部 TabBar 空心/实心高对比质感升级\n\n- 根底栏图标全面改为「未选中空心 / 选中 `.fill` 实心」成对样式，取消底栏选中主题色染色、改用深色纯白/浅色纯黑的中性单色风格（页面内部按钮与控件仍完整保留应用主题色），彻底解决 iOS 27 自动填实空心符号的问题，滑动液态玻璃放大镜时可平滑实时切换空心↔实心。\n- 图标光学规格升级至 `22 pt .semibold` 粗线并紧贴底边基线对齐，未选中态改为高对比度炭黑（浅色）/ 亮白（深色），在半透液态玻璃底栏上更清晰扎实。\n\n---\n\n### 四、应用内「检查更新」防 GitHub API 限流\n\n- 当 `api.github.com` 因共享代理或 NAT 出口触发 `403 / 429` 频率限制时，自动无缝降级解析 GitHub 网页端 Releases、Assets 与 Atom Feed 获取最新版本号、中文更新说明及 `.ipa` 下载链接，显著提升检查更新可用性。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`a4b2df87`（`main` 分支，标签 `v2.2.1`）\n- **应用版本**：`2.2.1`（Build `1008`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.51 MiB` / `23,607,783` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2.1-source.zip`（`17.89 MiB` / `18,759,528` bytes；基于标签 `v2.2.1` / `a4b2df87` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n7f551c00f3f7fa5ac17bf11d489d9b94780ec35b4c922f37b9990ca7818d1122  bili-release-unsigned.ipa\n47a06beca19370ab1e42faab9dcda4fa993a6d891ad07d7a68462339b565c51a  cilicili-v2.2.1-source.zip\n```",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.2.1/bili-release-unsigned.ipa",
+          "size": 23607783,
           "minOSVersion": "26.1"
         }
       ]
@@ -131,11 +131,11 @@
       "tintColor": "#D07030",
       "versions": [
         {
-          "version": "1.0.9",
-          "date": "2026-12-12T13:21:44Z",
-          "localizedDescription": "## Erosion-CN v1.0.9 (Build 34)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Fixed Dialer Keypad Theme in Chinese System Language / 修复中文系统语言下「拨号键盘美化」不生效** *(Thanks to [@netcookies](https://github.com/netcookies) in [#98](https://github.com/Kianuni/Erosion-CN/issues/98))*\n   - Replaced single-token `split(separator: \"-\").first` detection (which skipped `other` and truncated hyphenated tags like `zh-Hans`) with exact `TelephonyUI-10` prefix parsing, writing and resetting across all detected prefixes on disk plus `other` and `en`.\n\n2. **Fixed \"Lift Regional Restrictions\" Toggle Bouncing Back on Pre-Modified Devices / 修复旧工具改机后「解除地区限制」开关卡绿无法关闭** *(Thanks to [@micalchan](https://github.com/micalchan) in [#93](https://github.com/Kianuni/Erosion-CN/issues/93))*\n   - Added live uncached `SysCfg` hardware detection (`RegionalBehaviorChinaBrick`) and dual-SIM board model checks, ensuring turning off the region toggle never writes a polluted `LL` / `LL/A` baseline value back into `CacheExtra`.\n\n3. **Legacy Hardware Guardrail for 80% Charge Limit / 旧机型「启用 80% 充电上限」硬件防呆锁定** *(Thanks to [@paisu](https://github.com/paisu) in [#97](https://github.com/Kianuni/Erosion-CN/issues/97) & [@xiongqi798](https://github.com/xiongqi798) in [#67](https://github.com/Kianuni/Erosion-CN/issues/67))*\n   - Auto-locks `80%` Charge Limit on pre-iPhone-15 PMUs where missing hardware registers cause `Settings → Battery → Battery Health` to spin infinitely (keeps the toggle unlocked if already enabled so users can turn it off in one tap).\n\n4. **Built-In Cainiao Splash Ad Rule, `AppleFlow v1.0.2` Siri AI Domain Sync & Copy Polish / 内置菜鸟开屏缓存规则、分流域名同步与文案精简**\n   - Added `Library/Caches/com.pinterest.PINDiskCache.CNLaunchSplashFileDiskCache` for Cainiao (`com.cainiao.cnwireless`) *(Thanks to [@zoumingjie1703-oss](https://github.com/zoumingjie1703-oss) in [#96](https://github.com/Kianuni/Erosion-CN/issues/96))*.\n   - Synced `DOMAIN,api-siri-prod.apple.com` and `fake-ip-filter` in built-in Surge `.sgmodule` & Stash `.stoverride` exports (`AppleFlow v1.0.2`).\n   - Streamlined verbose in-app alert and info descriptions ([#95](https://github.com/Kianuni/Erosion-CN/issues/95)).\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.9_Bilingual.ipa` (`7,088,180` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`0614285675c195d256c0c9b0a2f6390fb6a4571ceee4d6e2cb8f3afb6848e3fe`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.9/Erosion_v1.0.9_Bilingual.ipa",
-          "size": 7088180,
+          "version": "1.0.11",
+          "date": "2026-12-16T03:08:01Z",
+          "localizedDescription": "## Erosion-CN v1.0.11 (Build 36)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Streamlined Main UI Footers & Removed Technical Jargon Clutter / 全面精简主界面分组脚注与技术副标题** *(Thanks to [@undef1ned-dev0](https://github.com/undef1ned-dev0) in [#107](https://github.com/Kianuni/Erosion-CN/issues/107))*\n   - **Trimmed Verbose Section Footers & Internal Key Subtitles / 移除长段原理脚注与内部键名副标题**：Cleaned up multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views; detailed notes remain accessible on demand via each item's `(i)` info popup.\n   - **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows / 去除常驻测试标签与无异常占位行**：Stripped repetitive `[测试特性]` / `[测试]` prefixes across feature lists, and collapsed healthy dynamic-offset rows and permanently guarded high-risk experimental toggles from the main list by default (auto-surfacing on conflicts or when *Show Hidden Tweaks* is enabled; full offset calibration report moved to *Gestalt Settings → View Dynamic Cache Offsets*), while preserving 100% of hardware guardrails and bilingual EN/ZH support.\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.11_Bilingual.ipa` (`7,104,594` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`9cc5a40ef1ea7752cb54d08cc3ec2109b3c871985d997233ba9e406211e93a6c`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
+          "size": 7104594,
           "minOSVersion": "26.0"
         }
       ]
@@ -699,11 +699,11 @@
       "tintColor": "#3F8DF5",
       "versions": [
         {
-          "version": "1.0.78",
-          "date": "2026-12-14T16:46:20Z",
-          "localizedDescription": "### 新功能\n\n- 补帧（Beta，默认关）：在 设置 › 画面与音轨 › 画质增强 里打开，iOS 26 起才有这个开关。\n  - 24、25、30 帧的视频补到 48–60 帧，App 内核和系统内核都能用。\n  - 直播、HDR、超过 1080P 或 30 帧的视频、倍速、画中画、隔空播放、低电量模式和手机过热时自动不补，原因写在「播放信息」的「补帧」一行。\n  - 更耗电、更容易发热；用 App 内核时，画面和声音会一起晚约 1.5 帧。隔空播放还没实测。\n- 竖屏模式照官方：\n  - 竖着的视频在视频页点全屏，会进入竖屏模式，可以上下滑看更多视频。设置 › 详情与播放控制 › 竖屏模式 里可以关掉「竖屏视频全屏用竖屏模式播放」。\n  - 竖屏模式有自己的「播放方式」，和视频页的「播放顺序」分开。默认自动循环，和官方一样；选「自动连播」时，播完会像上滑一样翻到下一条。\n\n### 改进\n\n- 「播放顺序」默认照官方改成自动连播：合集、分 P 接着播下一个，单个视频播完出结束页（原来默认播完暂停）。自己选过的不受影响。\n- 离线缓存：下载中进度条下面显示下载速度和「已下载 / 总大小」，暂停时也显示已下载多少。\n- 空降助手接上 BilibiliSponsorBlock 的服务器列表，打开就能用（GitHub #50）：\n  - 默认「自动」，官方服务器连不上时依次换镜像。\n  - 设置 › 空降助手 › 服务器 里可以手动选服务器，能看到各台的地区和实测延迟，也可以填自定义地址。\n- AI 字幕：\n  - 生成时显示进度；没生成成功时写明原因。\n  - 充电专属视频也能生成：充过电的识别完整音频，只能试看的识别能试看的那一段。\n  - 这部分还没在真机上实测。\n- 动态卡片：主题带页面壁纸或玻璃卡片时，卡片加左右边距和圆角，露出壁纸；没装这类主题时照官方铺满屏宽。\n- 竖屏视频在视频页播完时，拉高的播放器先收回 16:9，再出结束页；点重播再展开。\n\n### 修复\n\n- 在 LiveContainer 里打开就闪退。现在可以在容器里正常使用，第一次打开时提示运行在容器环境；由于第三方库注入存在未知性，这类安装不会向轻哩上报崩溃。没在容器里时，被注入的 App 仍会在启动时退出。（还没在真的 LiveContainer 里实测，遇到问题请反馈。）\n- 播放数、粉丝数等计数四舍五入到整数：现在照官方显示一位小数，10.7万 不再显示成 11万。\n- 关掉竖屏模式后，竖屏视频全屏播完的结束页按横屏排版，两头出屏，返回、收藏、分享都看不到。\n- 短信登录：填了验证码仍提示「请先获取验证码」。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.78/LiLite-1.0.78-unsigned.ipa",
-          "size": 39962599,
+          "version": "1.0.79",
+          "date": "2026-12-15T19:03:14Z",
+          "localizedDescription": "### 新功能\n\n- 直播间弹幕点按照官方重做：\n  - 点弹幕正文，弹出面板：回复弹幕、举报弹幕、复制弹幕。\n  - 点昵称、粉丝牌或主播标签，弹出用户卡：头像、等级、粉丝牌、粉丝和关注数，下面是更多（举报、屏蔽此人的弹幕、复制、查看主页）、私信、@ 和关注；点头像或名字进主页。\n  - 点「回复 @某人」里的名字，打开被回复那个人的卡；点空白处不响应，也不再震动。\n  - iOS 26 起是液态玻璃样式。\n- 画质里加「转 HDR」一档：在 设置 › 画面与音轨 › 画质增强 打开「SDR 转 HDR」后，画质菜单里多一档「1080P60 转 HDR」这样的选项，并把它设为默认画质。播放时换成别的画质会像平常一样记住，之后按那个画质播，开关不会关；再选「转 HDR」又设回默认。只在 App 内核、屏幕支持 HDR 时出现。\n- 听视频页「最近收听」：没在播时列出听过的视频，点一下从上次的位置接着听。每个账号各一份，最多 100 条，可以左滑删除或清空；无痕模式和离线缓存不记。\n- 灵动岛和锁屏播放卡照官方：快进快退改成 15 秒，左边加星标，点一下给当前视频点赞（已经赞过不会取消）。\n\n### 改进\n\n- 视频在前台播放时也登记到控制中心和锁屏，照官方。这可能是杜比全景声的空间音频「固定」切不过去、控制中心只显示「多声道可用」的原因之一（GitHub #55）；还没在 AirPods 上实测，有问题请继续反馈。\n- 系统内核的画中画，回到 App 时自动收起，和 App 内核一样；以前小窗会一直浮在页面上。\n- 分享到微信改成「【标题】链接」，和 QQ 一样；以前只给链接，微信里的卡片没有标题。\n- 本机生成 AI 字幕时，下载音频中途断网会从断点接着下，最多重连 3 次。\n- 「卡片一镜到底」下面加了一句说明。\n\n### 修复\n\n- 竖屏视频在视频页播完、出结束页时卡死，之后被系统关掉（GitHub #54）。\n- 直播间偶尔进去没声音、要退出重进才有。\n- 直播间往上翻弹幕时，新弹幕一多，正在看的弹幕会消失、列表变空白。\n- 几个闪退：\n  - iOS 27 上首页推荐、热门列表偶发的闪退（多在刚打开 App 或从视频页返回后不久）。\n  - 用系统内核播放时偶发的闪退。\n  - App 内核播放时，音频回调偶发的闪退。\n  - 在 Mac 上运行 iPad 版时，打开视频偶发的闪退。\n  - 前两个没能在本机复现，是按崩溃报告做的修复，要看新版本上线后的数据才能确认。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.79/LiLite-1.0.79-unsigned.ipa",
+          "size": 40071096,
           "minOSVersion": "17.0"
         }
       ]
@@ -735,6 +735,39 @@
   ],
   "news": [
     {
+      "appID": "com.jbdotparty.Erosion",
+      "title": "Erosion-CN 1.0.11 · 16 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.11",
+      "caption": "Erosion-CN 1.0.11 is available.",
+      "date": "2026-12-16T03:08:01Z",
+      "tintColor": "#D07030",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Erosion-CN/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "轻哩 LiLite 1.0.79 · 15 Dec 2026",
+      "identifier": "轻哩 LiLite-release-v1.0.79",
+      "caption": "轻哩 LiLite 1.0.79 is available.",
+      "date": "2026-12-15T19:03:14Z",
+      "tintColor": "#3F8DF5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.79"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "CiliCili 2.2.1 · 15 Dec 2026",
+      "identifier": "CiliCili-release-v2.2.1",
+      "caption": "CiliCili 2.2.1 is available.",
+      "date": "2026-12-15T14:12:58Z",
+      "tintColor": "#F5639D",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.1"
+    },
+    {
       "appID": "com.linkpass888.airbeep",
       "title": "AirBeep 3.0.8 · 15 Dec 2026",
       "identifier": "AirBeep-release-v3.0.8",
@@ -744,28 +777,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/AirBeep/images/news.png",
       "notify": true,
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "CiliCili 2.2 · 14 Dec 2026",
-      "identifier": "CiliCili-release-v2.2",
-      "caption": "CiliCili 2.2 is available.",
-      "date": "2026-12-14T22:20:41Z",
-      "tintColor": "#F5639D",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "轻哩 LiLite 1.0.78 · 14 Dec 2026",
-      "identifier": "轻哩 LiLite-release-v1.0.78",
-      "caption": "轻哩 LiLite 1.0.78 is available.",
-      "date": "2026-12-14T16:46:20Z",
-      "tintColor": "#3F8DF5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/LiLite/images/news.png",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.78"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -821,17 +832,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Camlo/images/news.png",
       "notify": true,
       "url": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5"
-    },
-    {
-      "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.9 · 12 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.9",
-      "caption": "Erosion-CN 1.0.9 is available.",
-      "date": "2026-12-12T13:21:44Z",
-      "tintColor": "#D07030",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Erosion-CN/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.9"
     },
     {
       "appID": "app.asxw.s001.ios",
