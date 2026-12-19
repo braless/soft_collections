@@ -21,11 +21,11 @@
       "tintColor": "#5856D6",
       "versions": [
         {
-          "version": "1.1.0",
-          "date": "2026-12-13T21:39:13Z",
-          "localizedDescription": "## What's New in 1.1.0\r\n\r\n- **Call Recording Tone**: a new tweak that replaces the tones iOS plays when call recording starts and stops with silence of the same length. It works sideloaded on iOS 26 and 27 through the hotd0g sandbox escape, and on jailbroken devices (call recording itself needs iOS 18.1). iOS 27 sideloaded and jailbreak are tested; iOS 26 sideloaded is not tested yet. The silenced tones are locked so iOS can't rebuild them on a restart; the originals are backed up and can be restored. Some places require everyone on a call to be told it is recorded - use this only where that's allowed.\r\n- **Browse the mobile home**: sideloaded on iOS 26 and 27 you can open /var/mobile's Containers, Media and Library, reached read-write through the hotd0g sandbox escape, even when iCloud Drive is off. App containers are listed by name in the Containers section. iOS 27 is tested; iOS 26 sideloaded is not tested yet.\r\n- **File viewers**: files open in a viewer that fits them - text editor, hex, property list editor, read-only SQLite browser or Quick Look - and the overflow menu switches the viewer and shows a file's info.\r\n- Localized into 17 languages.\r\n\r\nInstall the IPA with iLoader or AltStore Classic.",
-          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.1.0/Regitela_1.1.0.ipa",
-          "size": 4098466,
+          "version": "1.1.1",
+          "date": "2026-12-19T14:19:51Z",
+          "localizedDescription": "- Mach-O viewer: CPU, platform and minimum OS, code signature, entitlements, linked libraries and segments for executables and dylibs\r\n- Extract tar, gz, bz2, xz, deb and other archives, not just zip\r\n- Minor fixes",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.1.1/Regitela_1.1.1.ipa",
+          "size": 4147230,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.ichitaso.regitela",
-      "title": "Regitela 1.1.0 · 13 Dec 2026",
-      "identifier": "Regitela-release-v1.1.0",
-      "caption": "Regitela 1.1.0 is available.",
-      "date": "2026-12-13T21:39:13Z",
+      "title": "Regitela 1.1.1 · 19 Dec 2026",
+      "identifier": "Regitela-release-v1.1.1",
+      "caption": "Regitela 1.1.1 is available.",
+      "date": "2026-12-19T14:19:51Z",
       "tintColor": "#5856D6",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Regitela/images/news.png",
       "notify": true,
-      "url": "https://github.com/ichitaso/Regitela/releases/tag/v1.1.0"
+      "url": "https://github.com/ichitaso/Regitela/releases/tag/v1.1.1"
     }
   ]
 }
