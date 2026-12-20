@@ -21,11 +21,11 @@
       "tintColor": "#FF5FA2",
       "versions": [
         {
-          "version": "2.6",
-          "date": "2026-12-20T11:53:36Z",
-          "localizedDescription": "# ✨ Samae 2.6\r\n\r\n## 🧩 New tool — UIKit\r\n- Private UIKit preference keys, writable per-app or globally, with an app picker that shows real app icons.\r\n- Liquid Glass / Solarium tuning: background fills, specular-highlight and unfocused-border opacity, override sliders and min/max transform thresholds.\r\n- Human-readable names for every key (no raw key strings), fully localized.\r\n\r\n## 🔄 New tool — Software Updates\r\n- softwareupdateservicesd keys grouped into Auto Update, Install & Delay, Version & MDM, Battery & Power, Space & Reserve, Splat & Rollback, SSO & Personalization and Advanced & Testing — with clear named options, fully localized.\r\n\r\n## 🧠 MobileGestalt — major expansion\r\n- New groups: Display, Device, Intelligence, Dynamic Island, Always-On Display (flipbook + vibrancy), Action Button, Camera Control, HDR Photo Display, Pulse Width Modulation, DisplayPort Output, Audio Mix, Apple Pencil, Advanced.\r\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Generative Model Systems.\r\n- Apple Internal Features, Internal Build, Security Research Device, Internal Settings Bundle, Store Demo Mode.\r\n- Large raw MobileGestalt key reference added; routed through MCMExploit's class-7 token; automatic backup & restore of your original CacheExtra.\r\n\r\n## 🌐 Region & model spoofing\r\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\r\n- ProductType and A-number pickers for iPhone 18 Pro / Pro Max / Air.\r\n\r\n## 📶 New tool — OTA Update blocker\r\n- Sets SUQueryCustomerBuilds in softwareupdateservicesd and MobileSoftwareUpdate, and marks the device internal so iOS finds no signed OTAs — with a one-tap restore.\r\n\r\n## 🫧 Liquid Glass\r\n- New live preview with an iOS 27 compatibility warning.\r\n- Keys: Disable Liquid Glass, Solarium Fallback, Outer Refraction, Solarium HDR, build-check — plus 4 new ones: disable all specular highlights, remove clear-glass / dock / search-field shadows.\r\n- Honest in-app notes: not every key works on iOS 27. All SpringBoard keys now target the global preferences domain for better iOS 27 compatibility.\r\n\r\n## ⚙️ System Tweaks — expansion\r\n- Many new hidden SpringBoard toggles, reorganized into Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer, Hidden Apps and Camera groups.\r\n- 18 new iPhone flags (flat icons, parallax/specular/shadow off, Home-button disables, system gestures, Lock Screen notifications/legal text, Camera Control via Action button + pose, video rotation, battery widget, Duet, internal apps, play sound on wake).\r\n- Demo Mode group; hide individual system apps via SBIconVisibility.\r\n\r\n## 🔢 Lock Screen & Camera\r\n- Passcode Theme live preview now matches the real Lock Screen: glass keypad, Dynamic Island, Emergency / Cancel.\r\n- Lock Screen zoom controls and hidden camera switches.\r\n\r\n## 📋 Configuration Profiles\r\n- Restriction & supervision switches with cleaner human-readable names, icons, and glass-styled buttons.\r\n\r\n## 🖼️ New tool — App Launch Images & 🔊 New tool — App Sound Files\r\n- Replace a per-app launch snapshot with any photo, or a per-app bundled sound with your own file — the original is always kept.\r\n- Glass-styled buttons and a cleaner, more transparent snapshot import button.\r\n- Fixed the search bar rendering unstyled on first open; App Sound Files search is now always visible.\r\n\r\n## 🎨 Theme & Tools\r\n- Custom card color / background now applies behind every row in the Tools list.\r\n- Added a search bar to the Tools home; the Welcome page was redesigned to the glass theme.\r\n\r\n## 🌍 Languages\r\n- Added Korean and Filipino — now 12 languages with full parity (English, Arabic, German, Spanish, French, Hindi, Japanese, Korean, Russian, Simplified & Traditional Chinese, Filipino).",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/2.6/Samae-v2.6.ipa",
-          "size": 8113947,
+          "version": "2.6.2",
+          "date": "2026-12-20T16:20:07Z",
+          "localizedDescription": "# 🩹 Samae 2.6.2\r\n\r\n## 🖼️ PosterBoard — stuck-on-apply fixed\r\n- Applying a wallpaper no longer freezes PosterBoard or stops it from opening. Collections wallpapers now install to a **single** provider — the active one (the extension that has `ProviderInfo.plist`) — instead of being written to both the legacy and the modern Posters extension. The duplicate UUID across both folders was making PosterBoard trap in `+[PFPosterCollection postersByUUID:]`.\r\n- Falls back to the modern `Posters.CollectionsPosterApp` provider when the legacy one isn't active, creating its `ProviderInfo.plist` if needed.\r\n\r\n## 🧠 MobileGestalt — Device artwork (Subtype)\r\n- New **Subtype** spoof: write `ArtworkDeviceSubType` into the `ArtworkTraits` dictionary to relocate the Dynamic Island or mimic another device's artwork — iPhone 14 Pro, 14 Pro Max, 15 Pro Max, 16 Pro / Pro Max, iPhone Air, 18 Pro Max. iPhone only, version-aware, with the usual automatic backup and Restore.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/2.6.2/Samae-v2.6.2.ipa",
+          "size": 8206274,
           "minOSVersion": "26.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hitori.samae",
-      "title": "Samae 2.6 · 20 Dec 2026",
-      "identifier": "Samae-release-2.6",
-      "caption": "Samae 2.6 is available.",
-      "date": "2026-12-20T11:53:36Z",
+      "title": "Samae 2.6.2 · 20 Dec 2026",
+      "identifier": "Samae-release-2.6.2",
+      "caption": "Samae 2.6.2 is available.",
+      "date": "2026-12-20T16:20:07Z",
       "tintColor": "#FF5FA2",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
       "notify": true,
-      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6"
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6.2"
     }
   ]
 }
