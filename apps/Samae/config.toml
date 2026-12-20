@@ -1,0 +1,57 @@
+# altgen config for the Samae AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/Samae.app/Info.plist (com.hitori.samae, 2.6 build 1,
+# MinimumOSVersion 26.0, iPhone + iPad, with a SamaeWidgets.appex for the
+# Control Center buttons).
+#
+# Tint: the app's AccentColor asset is still the template mint (#2DD4A8), which
+# says nothing about the app. Samae's identity is the Liquid Glass aurora in
+# its icon — pink and cyan on dark navy — so the source uses the pink as tint
+# and the cyan as the secondary glow.
+#
+# Releases are tagged 2.6 / 2.5 / 2.4 while the asset is Samae-v<version>.ipa,
+# and the 2.0 tag shipped Samae-v2.0.1.ipa — so the version is taken from the
+# tag (the release name repeats it) and the filename is only used to pick the
+# asset and the build number, which this project never puts in the name.
+
+[github]
+repo = "Mikasa-san/Samae"
+
+[source]
+name = "Samae"
+subtitle = "Samae AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for Samae, a no-jailbreak iOS 26-27 customization toolbox for icon themes, wallpapers, passcode themes and Liquid Glass tweaks"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/icon.png"
+website = "https://github.com/Mikasa-san/Samae"
+tint_color = "#FF5FA2"
+
+[app]
+name = "Samae"
+bundle_identifier = "com.hitori.samae"
+developer_name = "Mikasa-san"
+subtitle = "图标主题 / 壁纸 / 密码界面 自定义工具箱"
+description = "面向 iOS 26 及以上的系统自定义工具箱：自定义任意 App 图标并自动隐藏原版（可从在线主题仓库、已保存主题或按 bundle ID 命名的主题文件夹套用整套图标，保留时钟与日历的动态图标）、一键保存并切换桌面布局预设、浏览带 GIF 预览的动态壁纸并应用 PosterBoard .tendies 包、替换锁屏密码键盘主题、编辑设备限制与监管开关、改角标、覆盖状态栏（双卡运营商 / 信号格 / 时钟 / 电量 / Wi-Fi / 隐藏系统图标）、开启原生相机隐藏功能、静音通话录音提示音、替换钱包卡面，以及 Liquid Glass 玻璃底座 / 高光 / 动画 / Safari / AirDrop / 书写方向等隐藏开关，全部带自动备份与还原。免越狱：首次在「文件」的「我的 iPhone」里选一个文件夹授予访问，另需为 MobileGestalt 缓存铸造 MCM class-7 沙盒令牌。自签名时 Bundle ID 需与描述文件一致（或用通配描述文件），部分工具还要求签名含 group.com.hitori.samae App Group。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/tools.jpg",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/tweaks.jpg",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/statusbar.jpg",
+]
+tint_color = "#FF5FA2"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): each release ships Samae-v<version>.ipa
+asset_pattern = "^Samae-v.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png"
+
+[output]
+path = "apps.json"

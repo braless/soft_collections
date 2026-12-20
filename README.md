@@ -114,6 +114,9 @@ Custom PosterBoard animated wallpapers for iOS 17+ — browse and download commu
 ### <a href="https://github.com/RegramDev/Regram-ios"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Reza/icon.png" alt="Reza icon" width="24" align="top"> Reza</a>
 基于 Telegram iOS 13.5 源码维护的第三方客户端：ReSieve 端侧广告识别、隐私防撤回、多引擎 AI 翻译与语音识别、深度外观定制与应用内更新，支持 TrollStore / 自签安装（iOS 15+）。
 
+### <a href="https://github.com/Mikasa-san/Samae"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Samae/icon.png" alt="Samae icon" width="24" align="top"> Samae</a>
+免越狱的 iOS 26+ 主题工具箱：整套图标主题与桌面预设、动态壁纸、锁屏密码键盘主题、角标、状态栏、设备限制开关，以及带备份的 Liquid Glass / Safari / AirDrop 等隐藏开关。
+
 ### <a href="https://github.com/AsrielXuwu/swift-c001apk"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Swift-C001APK/icon.png" alt="Swift C001APK icon" width="24" align="top"> Swift C001APK</a>
 原生 Swift 6 + SwiftUI 打造的第三方酷安客户端：iOS 27 液态玻璃界面、无广告零追踪、分区与发现、数码品牌库、私信与双轨收藏同步、内容过滤（iOS 26+）。
 

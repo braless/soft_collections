@@ -1,0 +1,19 @@
+# render_news.py config: python3 templates/render_news.py --out apps/Samae
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "Samae"
+tagline = "图标 · 壁纸 · 玻璃质感"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# Matching the icon: a near-black navy ground with the aurora pink and cyan
+# from the glass mesh as the two glows, and the pink on the badge (~6.6:1).
+tint = "#FF5FA2"          # NEW UPDATE badge + top-left glow
+tint_alt = "#3DD6E8"      # bottom-right glow
+background = "#0A1120"    # gradient base
+bg_mid = "#16263F"        # gradient mid stop
+bg_dark = "#060B15"       # gradient end stop
+# text_color = "#FFFFFF"    # app name (auto white/black)
+tagline_color = "#9FD3E8" # tagline text
