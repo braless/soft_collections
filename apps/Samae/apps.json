@@ -1,0 +1,47 @@
+{
+  "name": "Samae",
+  "subtitle": "Samae AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for Samae, a no-jailbreak iOS 26-27 customization toolbox for icon themes, wallpapers, passcode themes and Liquid Glass tweaks",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/icon.png",
+  "website": "https://github.com/Mikasa-san/Samae",
+  "tintColor": "#FF5FA2",
+  "apps": [
+    {
+      "name": "Samae",
+      "bundleIdentifier": "com.hitori.samae",
+      "developerName": "Mikasa-san",
+      "subtitle": "图标主题 / 壁纸 / 密码界面 自定义工具箱",
+      "localizedDescription": "面向 iOS 26 及以上的系统自定义工具箱：自定义任意 App 图标并自动隐藏原版（可从在线主题仓库、已保存主题或按 bundle ID 命名的主题文件夹套用整套图标，保留时钟与日历的动态图标）、一键保存并切换桌面布局预设、浏览带 GIF 预览的动态壁纸并应用 PosterBoard .tendies 包、替换锁屏密码键盘主题、编辑设备限制与监管开关、改角标、覆盖状态栏（双卡运营商 / 信号格 / 时钟 / 电量 / Wi-Fi / 隐藏系统图标）、开启原生相机隐藏功能、静音通话录音提示音、替换钱包卡面，以及 Liquid Glass 玻璃底座 / 高光 / 动画 / Safari / AirDrop / 书写方向等隐藏开关，全部带自动备份与还原。免越狱：首次在「文件」的「我的 iPhone」里选一个文件夹授予访问，另需为 MobileGestalt 缓存铸造 MCM class-7 沙盒令牌。自签名时 Bundle ID 需与描述文件一致（或用通配描述文件），部分工具还要求签名含 group.com.hitori.samae App Group。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/tools.jpg",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/tweaks.jpg",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/statusbar.jpg"
+      ],
+      "tintColor": "#FF5FA2",
+      "versions": [
+        {
+          "version": "2.6",
+          "date": "2026-12-20T11:53:36Z",
+          "localizedDescription": "# ✨ Samae 2.6\r\n\r\n## 🧩 New tool — UIKit\r\n- Private UIKit preference keys, writable per-app or globally, with an app picker that shows real app icons.\r\n- Liquid Glass / Solarium tuning: background fills, specular-highlight and unfocused-border opacity, override sliders and min/max transform thresholds.\r\n- Human-readable names for every key (no raw key strings), fully localized.\r\n\r\n## 🔄 New tool — Software Updates\r\n- softwareupdateservicesd keys grouped into Auto Update, Install & Delay, Version & MDM, Battery & Power, Space & Reserve, Splat & Rollback, SSO & Personalization and Advanced & Testing — with clear named options, fully localized.\r\n\r\n## 🧠 MobileGestalt — major expansion\r\n- New groups: Display, Device, Intelligence, Dynamic Island, Always-On Display (flipbook + vibrancy), Action Button, Camera Control, HDR Photo Display, Pulse Width Modulation, DisplayPort Output, Audio Mix, Apple Pencil, Advanced.\r\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Generative Model Systems.\r\n- Apple Internal Features, Internal Build, Security Research Device, Internal Settings Bundle, Store Demo Mode.\r\n- Large raw MobileGestalt key reference added; routed through MCMExploit's class-7 token; automatic backup & restore of your original CacheExtra.\r\n\r\n## 🌐 Region & model spoofing\r\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\r\n- ProductType and A-number pickers for iPhone 18 Pro / Pro Max / Air.\r\n\r\n## 📶 New tool — OTA Update blocker\r\n- Sets SUQueryCustomerBuilds in softwareupdateservicesd and MobileSoftwareUpdate, and marks the device internal so iOS finds no signed OTAs — with a one-tap restore.\r\n\r\n## 🫧 Liquid Glass\r\n- New live preview with an iOS 27 compatibility warning.\r\n- Keys: Disable Liquid Glass, Solarium Fallback, Outer Refraction, Solarium HDR, build-check — plus 4 new ones: disable all specular highlights, remove clear-glass / dock / search-field shadows.\r\n- Honest in-app notes: not every key works on iOS 27. All SpringBoard keys now target the global preferences domain for better iOS 27 compatibility.\r\n\r\n## ⚙️ System Tweaks — expansion\r\n- Many new hidden SpringBoard toggles, reorganized into Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer, Hidden Apps and Camera groups.\r\n- 18 new iPhone flags (flat icons, parallax/specular/shadow off, Home-button disables, system gestures, Lock Screen notifications/legal text, Camera Control via Action button + pose, video rotation, battery widget, Duet, internal apps, play sound on wake).\r\n- Demo Mode group; hide individual system apps via SBIconVisibility.\r\n\r\n## 🔢 Lock Screen & Camera\r\n- Passcode Theme live preview now matches the real Lock Screen: glass keypad, Dynamic Island, Emergency / Cancel.\r\n- Lock Screen zoom controls and hidden camera switches.\r\n\r\n## 📋 Configuration Profiles\r\n- Restriction & supervision switches with cleaner human-readable names, icons, and glass-styled buttons.\r\n\r\n## 🖼️ New tool — App Launch Images & 🔊 New tool — App Sound Files\r\n- Replace a per-app launch snapshot with any photo, or a per-app bundled sound with your own file — the original is always kept.\r\n- Glass-styled buttons and a cleaner, more transparent snapshot import button.\r\n- Fixed the search bar rendering unstyled on first open; App Sound Files search is now always visible.\r\n\r\n## 🎨 Theme & Tools\r\n- Custom card color / background now applies behind every row in the Tools list.\r\n- Added a search bar to the Tools home; the Welcome page was redesigned to the glass theme.\r\n\r\n## 🌍 Languages\r\n- Added Korean and Filipino — now 12 languages with full parity (English, Arabic, German, Spanish, French, Hindi, Japanese, Korean, Russian, Simplified & Traditional Chinese, Filipino).",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6/Samae-v2.6.ipa",
+          "size": 8113947,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.hitori.samae",
+      "title": "Samae 2.6 · 20 Dec 2026",
+      "identifier": "Samae-release-2.6",
+      "caption": "Samae 2.6 is available.",
+      "date": "2026-12-20T11:53:36Z",
+      "tintColor": "#FF5FA2",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6"
+    }
+  ]
+}
