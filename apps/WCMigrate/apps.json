@@ -20,12 +20,11 @@
       "tintColor": "#86F4CF",
       "versions": [
         {
-          "version": "1.0.3",
-          "buildVersion": "27",
-          "date": "2026-11-14T09:07:19Z",
-          "localizedDescription": "本版本聚焦迁移稳定性与资源占用优化。\n\n- 优化大规模文件迁移时的内存与磁盘压力，降低大量文件场景下的闪退风险。\n- 增加磁盘写入问题分析记录，便于定位迁移过程中的资源压力。\n\nIPA 使用 adhoc 签名，不包含可用于普通真机安装的开发者 provisioning profile。",
-          "downloadURL": "https://github.com/yangokok886/WCMigrate/releases/download/v1.0.3/WCMigrate-1.0.3-build27.ipa",
-          "size": 1904481,
+          "version": "1.0.5",
+          "date": "2026-12-21T01:31:56Z",
+          "localizedDescription": "WCMigrate 1.0.5（Build 32）\n\n修复与变更：\n- 每次打开暂存应用选择器都会重新扫描，扫描完成前不展示缓存列表，避免微信重装后继续选到已删除的容器。\n- 暂存数据迁回前再次按已核验的应用身份刷新目标路径；无法唯一匹配当前应用时停止操作。\n- 替换/直接移动和大目录暂存不再被 50,000 项清单上限拦截；合并模式仍保留清单上限。\n- SDK27 构建脚本默认使用当前 Xcode 的 iOS SDK，支持 SDK_VERSION 覆盖。\n\n下载：\n- WCMigrate-1.0.5-sdk27.3-adhoc.ipa：测试用 IPA，需要重新签名安装。\n- WCMigrate-1.0.5-source.zip：完整源码与构建说明。\n- 同时提供 SHA-256 校验文件和 IPA 验包报告。\n\n验证：\n- Xcode 27.3（27C47）/ iOS SDK 27.3，Release、arm64，最低 iOS 17.0。\n- 新容器绑定与 50,001 文件暂存两个定向回归通过（2 项、0 失败）。\n- IPA ZIP 完整性、版本与构建号、Mach-O、ad-hoc 签名检查通过。\n- 本次未重跑完整测试套件；此前完整 DataStagingTests 曾有 4 项 invalidPath 失败，仍待排查。\n- 未包含 provisioning profile，尚未完成真机安装和微信迁回验证。",
+          "downloadURL": "https://github.com/yangokok886/WCMigrate/releases/download/v1.0.5/WCMigrate-1.0.5-sdk27.3-adhoc.ipa",
+          "size": 2001276,
           "minOSVersion": "26.0"
         }
       ]
@@ -34,14 +33,14 @@
   "news": [
     {
       "appID": "local.xchat.transfer",
-      "title": "WCMigrate 1.0.3 · 14 Nov 2026",
-      "identifier": "WCMigrate-release-v1.0.3",
-      "caption": "WCMigrate 1.0.3 is available.",
-      "date": "2026-11-14T09:07:19Z",
+      "title": "WCMigrate 1.0.5 · 21 Dec 2026",
+      "identifier": "WCMigrate-release-v1.0.5",
+      "caption": "WCMigrate 1.0.5 is available.",
+      "date": "2026-12-21T01:31:56Z",
       "tintColor": "#86F4CF",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WCMigrate/images/news.png",
       "notify": true,
-      "url": "https://github.com/yangokok886/WCMigrate/releases/tag/v1.0.3"
+      "url": "https://github.com/yangokok886/WCMigrate/releases/tag/v1.0.5"
     }
   ]
 }
