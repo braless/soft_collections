@@ -21,11 +21,11 @@
       "tintColor": "#FF5FA2",
       "versions": [
         {
-          "version": "2.7",
-          "date": "2026-12-22T03:37:58Z",
-          "localizedDescription": "面向 iOS 26 及以上的系统自定义工具箱：自定义任意 App 图标并自动隐藏原版（可从在线主题仓库、已保存主题或按 bundle ID 命名的主题文件夹套用整套图标，保留时钟与日历的动态图标）、一键保存并切换桌面布局预设、浏览带 GIF 预览的动态壁纸并应用 PosterBoard .tendies 包、替换锁屏密码键盘主题、编辑设备限制与监管开关、改角标、覆盖状态栏（双卡运营商 / 信号格 / 时钟 / 电量 / Wi-Fi / 隐藏系统图标）、开启原生相机隐藏功能、静音通话录音提示音、替换钱包卡面，以及 Liquid Glass 玻璃底座 / 高光 / 动画 / Safari / AirDrop / 书写方向等隐藏开关，全部带自动备份与还原。免越狱：首次在「文件」的「我的 iPhone」里选一个文件夹授予访问，另需为 MobileGestalt 缓存铸造 MCM class-7 沙盒令牌。自签名时 Bundle ID 需与描述文件一致（或用通配描述文件），部分工具还要求签名含 group.com.hitori.samae App Group。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/2.7/Samae-v2.7.ipa",
-          "size": 8624989,
+          "version": "2.7.1",
+          "date": "2026-12-22T15:27:07Z",
+          "localizedDescription": "Added Mobile Gestalt support for iOS 27.3-27.4 beta 1",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/2.7.1/Samae-v2.7.1.ipa",
+          "size": 8638961,
           "minOSVersion": "26.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hitori.samae",
-      "title": "Samae 2.7 · 22 Dec 2026",
-      "identifier": "Samae-release-2.7",
-      "caption": "Samae 2.7 is available.",
-      "date": "2026-12-22T03:37:58Z",
+      "title": "Samae 2.7.1 · 22 Dec 2026",
+      "identifier": "Samae-release-2.7.1",
+      "caption": "Samae 2.7.1 is available.",
+      "date": "2026-12-22T15:27:07Z",
       "tintColor": "#FF5FA2",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
       "notify": true,
-      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.7"
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.7.1"
     }
   ]
 }
