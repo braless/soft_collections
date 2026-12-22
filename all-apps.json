@@ -492,11 +492,11 @@
       "tintColor": "#FF5FA2",
       "versions": [
         {
-          "version": "2.6.2",
-          "date": "2026-12-20T16:20:07Z",
-          "localizedDescription": "# 🩹 Samae 2.6.2\r\n\r\n## 🖼️ PosterBoard — stuck-on-apply fixed\r\n- Applying a wallpaper no longer freezes PosterBoard or stops it from opening. Collections wallpapers now install to a **single** provider — the active one (the extension that has `ProviderInfo.plist`) — instead of being written to both the legacy and the modern Posters extension. The duplicate UUID across both folders was making PosterBoard trap in `+[PFPosterCollection postersByUUID:]`.\r\n- Falls back to the modern `Posters.CollectionsPosterApp` provider when the legacy one isn't active, creating its `ProviderInfo.plist` if needed.\r\n\r\n## 🧠 MobileGestalt — Device artwork (Subtype)\r\n- New **Subtype** spoof: write `ArtworkDeviceSubType` into the `ArtworkTraits` dictionary to relocate the Dynamic Island or mimic another device's artwork — iPhone 14 Pro, 14 Pro Max, 15 Pro Max, 16 Pro / Pro Max, iPhone Air, 18 Pro Max. iPhone only, version-aware, with the usual automatic backup and Restore.",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6.2/Samae-v2.6.2.ipa",
-          "size": 8206274,
+          "version": "2.7",
+          "date": "2026-12-22T03:37:58Z",
+          "localizedDescription": "面向 iOS 26 及以上的系统自定义工具箱：自定义任意 App 图标并自动隐藏原版（可从在线主题仓库、已保存主题或按 bundle ID 命名的主题文件夹套用整套图标，保留时钟与日历的动态图标）、一键保存并切换桌面布局预设、浏览带 GIF 预览的动态壁纸并应用 PosterBoard .tendies 包、替换锁屏密码键盘主题、编辑设备限制与监管开关、改角标、覆盖状态栏（双卡运营商 / 信号格 / 时钟 / 电量 / Wi-Fi / 隐藏系统图标）、开启原生相机隐藏功能、静音通话录音提示音、替换钱包卡面，以及 Liquid Glass 玻璃底座 / 高光 / 动画 / Safari / AirDrop / 书写方向等隐藏开关，全部带自动备份与还原。免越狱：首次在「文件」的「我的 iPhone」里选一个文件夹授予访问，另需为 MobileGestalt 缓存铸造 MCM class-7 沙盒令牌。自签名时 Bundle ID 需与描述文件一致（或用通配描述文件），部分工具还要求签名含 group.com.hitori.samae App Group。",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.7/Samae-v2.7.ipa",
+          "size": 8624989,
           "minOSVersion": "26.0"
         }
       ]
@@ -758,6 +758,17 @@
   ],
   "news": [
     {
+      "appID": "com.hitori.samae",
+      "title": "Samae 2.7 · 22 Dec 2026",
+      "identifier": "Samae-release-2.7",
+      "caption": "Samae 2.7 is available.",
+      "date": "2026-12-22T03:37:58Z",
+      "tintColor": "#FF5FA2",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.7"
+    },
+    {
       "appID": "app.asxw.s001.ios",
       "title": "Swift C001APK 3.0.0 · 22 Dec 2026",
       "identifier": "Swift C001APK-release-v3.0.0",
@@ -789,17 +800,6 @@
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/news.png",
       "notify": true,
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
-    },
-    {
-      "appID": "com.hitori.samae",
-      "title": "Samae 2.6.2 · 20 Dec 2026",
-      "identifier": "Samae-release-2.6.2",
-      "caption": "Samae 2.6.2 is available.",
-      "date": "2026-12-20T16:20:07Z",
-      "tintColor": "#FF5FA2",
-      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6.2"
     },
     {
       "appID": "cz.kolbi.wqfiles",
