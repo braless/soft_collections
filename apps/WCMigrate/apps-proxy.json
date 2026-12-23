@@ -20,11 +20,11 @@
       "tintColor": "#86F4CF",
       "versions": [
         {
-          "version": "1.0.5",
-          "date": "2026-12-21T01:31:56Z",
-          "localizedDescription": "WCMigrate 1.0.5（Build 32）\n\n修复与变更：\n- 每次打开暂存应用选择器都会重新扫描，扫描完成前不展示缓存列表，避免微信重装后继续选到已删除的容器。\n- 暂存数据迁回前再次按已核验的应用身份刷新目标路径；无法唯一匹配当前应用时停止操作。\n- 替换/直接移动和大目录暂存不再被 50,000 项清单上限拦截；合并模式仍保留清单上限。\n- SDK27 构建脚本默认使用当前 Xcode 的 iOS SDK，支持 SDK_VERSION 覆盖。\n\n下载：\n- WCMigrate-1.0.5-sdk27.3-adhoc.ipa：测试用 IPA，需要重新签名安装。\n- WCMigrate-1.0.5-source.zip：完整源码与构建说明。\n- 同时提供 SHA-256 校验文件和 IPA 验包报告。\n\n验证：\n- Xcode 27.3（27C47）/ iOS SDK 27.3，Release、arm64，最低 iOS 17.0。\n- 新容器绑定与 50,001 文件暂存两个定向回归通过（2 项、0 失败）。\n- IPA ZIP 完整性、版本与构建号、Mach-O、ad-hoc 签名检查通过。\n- 本次未重跑完整测试套件；此前完整 DataStagingTests 曾有 4 项 invalidPath 失败，仍待排查。\n- 未包含 provisioning profile，尚未完成真机安装和微信迁回验证。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/yangokok886/WCMigrate/releases/download/v1.0.5/WCMigrate-1.0.5-sdk27.3-adhoc.ipa",
-          "size": 2001276,
+          "version": "1.0.5-build35",
+          "date": "2026-12-23T14:22:09Z",
+          "localizedDescription": "WCMigrate 1.0.5（Build 35）源码与测试 IPA\n\n本次修复：\n- 替换迁移时，若系统拒绝重命名目标文件，仅在只读核验确认目标与来源是不同 inode 且 SHA-256 完全一致时，保留目标原件并继续。不同内容或不能核验时，保留双方原件、标记失败并保留任务供续传；不会把失败文件计为成功。\n- 修复 `/var` 与 `/private/var` 容器根路径别名导致替换 pending journal 保存绝对路径、续传时被拒绝的问题。兼容旧 journal，但严格限制在原目标容器和任务映射内。\n- 迁移记录展示上次失败的具体操作和文件路径；EPERM 不再笼统归因于 App Group。\n- 保留 Build 34 的弹窗二次确认和 Build 33 的大目录移动暂存优化。\n\n下载资产：\n- WCMigrate-1.0.5-build35-rename-recovery-sdk27.3-adhoc.ipa：测试用 IPA；无 provisioning profile，需重签安装。\n- WCMigrate-1.0.5-source.zip：对应源码和构建资料。\n- 提供 IPA / 源码 SHA-256 校验文件和 IPA 验包报告。\n\n验证：\n- Xcode 27.3（27C47）/ iOS SDK 27.3；arm64，最低 iOS 17.0。\n- 核心测试 143 项，142 项通过，1 项显式大文件基准测试跳过，0 失败。\n- IPA ZIP 和 ad-hoc 签名校验通过。未进行真机安装、运行或真实微信数据兼容性验证。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/yangokok886/WCMigrate/releases/download/v1.0.5-build35/WCMigrate-1.0.5-build35-rename-recovery-sdk27.3-adhoc.ipa",
+          "size": 2028469,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "local.xchat.transfer",
-      "title": "WCMigrate 1.0.5 · 21 Dec 2026",
-      "identifier": "WCMigrate-release-v1.0.5",
-      "caption": "WCMigrate 1.0.5 is available.",
-      "date": "2026-12-21T01:31:56Z",
+      "title": "WCMigrate 1.0.5-build35 · 23 Dec 2026",
+      "identifier": "WCMigrate-release-v1.0.5-build35",
+      "caption": "WCMigrate 1.0.5-build35 is available.",
+      "date": "2026-12-23T14:22:09Z",
       "tintColor": "#86F4CF",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WCMigrate/images/news.png",
       "notify": true,
-      "url": "https://github.com/yangokok886/WCMigrate/releases/tag/v1.0.5"
+      "url": "https://github.com/yangokok886/WCMigrate/releases/tag/v1.0.5-build35"
     }
   ]
 }
