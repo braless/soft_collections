@@ -1,0 +1,62 @@
+# altgen config for the MitmCat AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the
+# released IPA's Payload/MitmCat.app/Info.plist (sb.moe.mitmcat, 1.1.0 build
+# 1, MinimumOSVersion 16.0, iPhone + iPad, with the PacketTunnel.appex that
+# carries the Go MITM proxy).
+#
+# Asset choice: every release ships three packages —
+#   MitmCat-unsigned.ipa     raw, no _CodeSignature (this one)
+#   MitmCat-sideload.ipa     ad-hoc signed with Network Extension entitlements
+#   MitmCat-trollstore.tipa  ad-hoc signed with NE + App/Team ID entitlements
+# AltStore re-signs on install, so the raw unsigned package is the right one and
+# the other two must not be offered (a .tipa is not an .ipa).
+#
+# Tint: the icon is a vivid blue gradient (#2A5AFB) with a white cat, and the
+# sampler agrees (#2050F0), so no hand-picked tint is needed.
+#
+# Note for users: the tunnel and the whole product need the Network Extension
+# entitlement to survive signing — Signers that drop NE entitlements leave the
+# app useless, so the description says so.
+
+[github]
+repo = "missuo/MitmCat"
+
+[source]
+name = "MitmCat"
+subtitle = "MitmCat AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for MitmCat, an iOS Network Extension app with an embedded Go HTTP/HTTPS MITM proxy that needs no CA certificate"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/icon.png"
+website = "https://github.com/missuo/MitmCat"
+tint_color = "#2050F0"
+
+[app]
+name = "MitmCat"
+bundle_identifier = "sb.moe.mitmcat"
+developer_name = "missuo"
+subtitle = "免证书的 HTTPS 抓包与流量查看"
+description = "把 Go 写的 HTTP/HTTPS MITM 代理塞进 Network Extension：内置回环隧道把系统代理指到扩展内的 127.0.0.1:11451，抓到的请求以方法 / URL / 状态码 / Header 与 Body 预览的形式回到 App，可筛选、收藏、回看会话历史。HTTPS 解密走 CVE-2026-114015 的畸形叶证书路径，所以不需要安装或信任任何自建根证书，也不需要 WireGuard 或外部 mitmproxy 进程。仅能解密走系统代理且使用 Apple TLS 栈的流量（NSURLSession / WKWebView / Safari 等）：自带 TLS 栈的 App（如微信小程序 wx.request、WeType）、QUIC/HTTP3、证书固定与裸 TCP/UDP 无法解密，拒绝被劫持的主机会自动转为直通隧道保持联网。Apple 已在 iOS 18.7.13 / 27.3.1 修复该漏洞，这些版本上 HTTPS 解密会失败，只有明文 HTTP 可看。签名时必须保留 Network Extension 权限，否则隧道无法启动。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/icon.png"
+screenshots = [
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/main.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/detail.png",
+  "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/history.png",
+]
+tint_color = "#2050F0"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): only the raw unsigned package, never the
+# ad-hoc sideload .ipa or the TrollStore .tipa.
+asset_pattern = "^MitmCat-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/news.png"
+
+[output]
+path = "apps.json"

@@ -84,6 +84,9 @@ SwiftUI 原生哔哩哔哩第三方客户端：mpv / AVPlayer 双内核播放、
 ### <a href="https://github.com/ResistanceTo/MiniWatts"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/MiniWatts/icon.png" alt="MiniWatts icon" width="24" align="top"> MiniWatts</a>
 An iPhone battery, charging and thermal instrument built on Apple's private iOS APIs — real charger watts, what reaches the cell, 30 temperature sensors and the USB-PD handshake.
 
+### <a href="https://github.com/missuo/MitmCat"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/MitmCat/icon.png" alt="MitmCat icon" width="24" align="top"> MitmCat</a>
+把 Go 版 HTTP/HTTPS MITM 代理装进 Network Extension：靠畸形叶证书免装根证书解密 HTTPS，请求与响应可在应用内筛选、收藏与回看（iOS 16+）。
+
 ### <a href="https://github.com/verback2308/Opaline"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/Opaline/icon.png" alt="Opaline icon" width="24" align="top"> Opaline</a>
 A lightweight, native YouTube client for iOS 12+ — no ads, no tracking, no dependencies.
 

@@ -1,0 +1,21 @@
+# render_news.py config: python3 templates/render_news.py --out apps/MitmCat
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "MitmCat"
+tagline = "免证书 HTTPS 抓包"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is a vivid blue gradient with a white cat, so the auto-derived pale
+# blue background suits it and the icon's own #2050F0 already clears ~5:1 on
+# that background. The second glow uses a lighter blue: the icon's deep navy
+# end turned the lower right corner muddy instead of adding depth.
+tint = "#2050F0"          # NEW UPDATE badge + top-left glow
+tint_alt = "#6E93FF"      # bottom-right glow
+# background = "#E8EFFF"    # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3F7FF"        # gradient mid stop (derived from background)
+# bg_dark = "#D3E0FC"       # gradient end stop (derived from background)
+# text_color = "#111111"    # app name (auto white/black)
+# tagline_color = "#3F6FD6" # tagline text (derived from background)
