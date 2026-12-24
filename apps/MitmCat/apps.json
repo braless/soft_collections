@@ -1,0 +1,47 @@
+{
+  "name": "MitmCat",
+  "subtitle": "MitmCat AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for MitmCat, an iOS Network Extension app with an embedded Go HTTP/HTTPS MITM proxy that needs no CA certificate",
+  "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/icon.png",
+  "website": "https://github.com/missuo/MitmCat",
+  "tintColor": "#2050F0",
+  "apps": [
+    {
+      "name": "MitmCat",
+      "bundleIdentifier": "sb.moe.mitmcat",
+      "developerName": "missuo",
+      "subtitle": "免证书的 HTTPS 抓包与流量查看",
+      "localizedDescription": "把 Go 写的 HTTP/HTTPS MITM 代理塞进 Network Extension：内置回环隧道把系统代理指到扩展内的 127.0.0.1:11451，抓到的请求以方法 / URL / 状态码 / Header 与 Body 预览的形式回到 App，可筛选、收藏、回看会话历史。HTTPS 解密走 CVE-2026-114015 的畸形叶证书路径，所以不需要安装或信任任何自建根证书，也不需要 WireGuard 或外部 mitmproxy 进程。仅能解密走系统代理且使用 Apple TLS 栈的流量（NSURLSession / WKWebView / Safari 等）：自带 TLS 栈的 App（如微信小程序 wx.request、WeType）、QUIC/HTTP3、证书固定与裸 TCP/UDP 无法解密，拒绝被劫持的主机会自动转为直通隧道保持联网。Apple 已在 iOS 18.7.13 / 27.3.1 修复该漏洞，这些版本上 HTTPS 解密会失败，只有明文 HTTP 可看。签名时必须保留 Network Extension 权限，否则隧道无法启动。",
+      "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/main.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/detail.png",
+        "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/history.png"
+      ],
+      "tintColor": "#2050F0",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23T15:59:52Z",
+          "localizedDescription": "**Full Changelog**: https://github.com/missuo/MitmCat/compare/v1.0.0...v1.1.0",
+          "downloadURL": "https://github.com/missuo/MitmCat/releases/download/v1.1.0/MitmCat-unsigned.ipa",
+          "size": 4431093,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "sb.moe.mitmcat",
+      "title": "MitmCat 1.1.0 · 23 Dec 2026",
+      "identifier": "MitmCat-release-v1.1.0",
+      "caption": "MitmCat 1.1.0 is available.",
+      "date": "2026-12-23T15:59:52Z",
+      "tintColor": "#2050F0",
+      "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/MitmCat/images/news.png",
+      "notify": true,
+      "url": "https://github.com/missuo/MitmCat/releases/tag/v1.1.0"
+    }
+  ]
+}
