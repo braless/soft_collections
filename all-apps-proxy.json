@@ -131,11 +131,11 @@
       "tintColor": "#D07030",
       "versions": [
         {
-          "version": "1.0.13",
-          "date": "2026-12-23T14:54:03Z",
-          "localizedDescription": "> [!IMPORTANT]\n> **签名与兼容性提示 / Signing & Compatibility Notes**\n> - 支持系统范围：`iOS / iPadOS 26.0 - 27.4 beta`（含 `27.3 / 27.3.1`）。\n> - 使用全能签、轻松签等付费证书工具在 `iOS 27.3+` 重签时，请勾选 **「使用证书 Bundle ID」**（确保 Bundle ID 与证书描述文件内的 `App Group` 匹配），安装后卸载旧图标；免费个人自签请使用 `SideStore` / `AltStore` / `Feather`。\n> - Certificate signers on `iOS 27.3+` (such as ESign / GBox / 全能签) must enable **Use Certificate Bundle ID** so the Bundle ID matches the certificate profile's `App Group`.\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了在 `iOS 27.3 / 27.3.1 / 27.4 beta` 下未勾选「使用证书 Bundle ID」（缺少可用 `App Group` 容器）时点击 `MobileGestalt` 触发 `-[__NSArray0 addObject:]` 导致的闪退，改为前置拦截并弹出重签指引。\n- 调整 `MobileGestalt` 页面首次沙盒授权为后台异步执行并显示加载进度提示，避免阻塞主线程界面（#121）；顶部「原厂安全备份」栏新增显示已备份的系统构建号（如 `24C101`）。\n- 新增菜鸟（`com.cainiao.cnwireless`）视频开屏广告缓存目录锁死规则（#120）。\n- 同步内置 `AppleFlow v1.0.5` 分流规则，兼容 `< 27.3` 与 `27.3+`。\n\n#### English\n- Fixed a `-[__NSArray0 addObject:]` crash when opening `MobileGestalt` on `iOS 27.3 / 27.3.1 / 27.4 beta` without a usable `App Group` container, replacing the crash with a pre-flight check and clear resigning instructions.\n- Moved initial `MobileGestalt` sandbox authorization off the main thread with an inline progress indicator (#121), and displayed the backed-up OS build number (e.g. `24C101`) in the Factory Backup row.\n- Added Cainiao (`com.cainiao.cnwireless`) video splash-ad cache blocking rule (#120).\n- Synced built-in `AppleFlow v1.0.5` routing rules across `< 27.3` and `27.3+`.\n\n### 构建校验 / Checksum\n- File: `Erosion_v1.0.13_Bilingual.ipa` (`7195573` bytes)\n- SHA-256: `015f6af2783d0b82c895d01058bff4332be1438d890722b4dce3f3871cf3d477`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.13/Erosion_v1.0.13_Bilingual.ipa",
-          "size": 7195573,
+          "version": "1.0.15",
+          "date": "2026-12-24T00:21:18Z",
+          "localizedDescription": "> [!IMPORTANT]\n> **签名与兼容性提示 / Signing & Compatibility Notes**\n> - 支持系统范围：`iOS / iPadOS 26.0 - 27.4 beta`（含 `27.3 / 27.3.1`）。\n> - 使用全能签、轻松签等付费证书工具在 `iOS 27.3+` 重签时，请勾选 **「使用证书 Bundle ID」**（使 Bundle ID 与证书描述文件内的 `App Group` 匹配）；免费个人自签请使用 `SideStore` / `AltStore` / `Feather`。\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 新增「液态玻璃与帧率浮窗」（位于外观与桌面定制）：支持免电脑开启全局原生 Metal 实时帧率与 GPU 显存监控浮窗（`MetalForceHudEnabled`），支持细粒度调节液态玻璃高光随动、外缘折射、玻璃 HDR 高亮、底部玻璃 Dock、锁屏时钟/按钮玻璃材质，以及关闭解锁飞入动画、桌面时钟秒针、状态栏返回角标与低电量打断弹窗（保留二进制 Plist 格式、首次 `SHA-256` 备份与原位刷盘校验）。\n- 调整容器标识符读取逻辑，支持解析 `iOS 27.2+` 的 `com.apple.containermanager.identity` 扩展属性，加速共享组与扩展容器扫描。\n\n#### English\n- Added Liquid Glass & Metal HUD Preferences Editor: enables Apple's native live Metal FPS & GPU memory overlay (`MetalForceHudEnabled`) on device, alongside curated toggles for Liquid Glass specular motion, outer refraction, HDR highlights, glass Dock, Lock-Screen glass clock/buttons, unlock fly-in animation, Clock icon second hand, status-bar back breadcrumbs, and low-battery popup suppression (backed by binary plist preservation, `SHA-256` initial backup, and in-place atomic writes).\n- Added fast-path parsing for `com.apple.containermanager.identity` extended attributes on `iOS 27.2+` containers.\n\n### 构建校验 / Checksum\n- File: `Erosion_v1.0.15_Bilingual.ipa` (`7478267` bytes)\n- SHA-256: `f8588beef329f611ee94106ad4dc0e128336be0b98c549429e0a38882c5f8630`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.15/Erosion_v1.0.15_Bilingual.ipa",
+          "size": 7478267,
           "minOSVersion": "26.0"
         }
       ]
@@ -758,6 +758,17 @@
   ],
   "news": [
     {
+      "appID": "com.jbdotparty.Erosion",
+      "title": "Erosion-CN 1.0.15 · 24 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.15",
+      "caption": "Erosion-CN 1.0.15 is available.",
+      "date": "2026-12-24T00:21:18Z",
+      "tintColor": "#D07030",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Erosion-CN/images/news.png",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.15"
+    },
+    {
       "appID": "cz.kolbi.wqfiles",
       "title": "WQ Files 0.9.91 · 23 Dec 2026",
       "identifier": "WQ Files-release-v0.9.91",
@@ -767,17 +778,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/WQFiles/images/news.png",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.91"
-    },
-    {
-      "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.13 · 23 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.13",
-      "caption": "Erosion-CN 1.0.13 is available.",
-      "date": "2026-12-23T14:54:03Z",
-      "tintColor": "#D07030",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Erosion-CN/images/news.png",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.13"
     },
     {
       "appID": "local.xchat.transfer",
