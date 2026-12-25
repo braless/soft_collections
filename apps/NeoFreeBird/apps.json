@@ -11,7 +11,7 @@
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "actuallyaridan, orionblur, nyaathea",
       "subtitle": "NeoFreeBird 改版：小鸟品牌还原 + BHTwitter 增强",
-      "localizedDescription": "在官方 Twitter 客户端基础上做的改版：还原旧版小鸟品牌，并集成 BHTwitter 等增强——去除广告与 Blue 推广、时间线净化、锁屏与密码保护、自定义主题与图标、视频下载等，其余功能与原客户端一致。发布包为未签名 IPA，源里的版本号沿用项目自己的 7.x 编号，应用内显示的 12.46.1 是底层 Twitter 客户端版本。",
+      "localizedDescription": "在官方 Twitter/X 客户端基础上做的改版：还原旧版小鸟品牌，并集成 BHTwitter 等增强——去除广告与 Blue 推广、时间线净化、锁屏与密码保护、自定义主题与图标、视频下载等，其余功能与原客户端一致。发布包为未签名 IPA，取项目当前维护的 7.x 线（6.x 是并行的旧线，缺少登录与发推修复）；为能与设备上已安装的 App 正确比较版本，源里的版本号沿用底层 X 客户端版本（例如 12.53 对应 NeoFreeBird 7.5.0），而不是 7.x 这个插件编号。",
       "iconURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/timeline.png",
@@ -21,12 +21,12 @@
       "tintColor": "#1DA1F2",
       "versions": [
         {
-          "version": "6.12.0",
-          "date": "2026-12-17T18:54:31Z",
-          "localizedDescription": "# Version 6.12.0\r\n\r\n## New Features\r\n- Updated X to 12.53\r\n- Updated the “Copy Profile Details” menu to use the newer menu design\r\n- Added an option to download only audio from a video\r\n- Added an option to change the format of the date and time a user joined by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/409\r\n- Added an option to open the app to the “Following” tab by default\r\n\r\n## Fixes\r\n- Fixed an Apple Account sign-in prompt showing up during some launches by @imkrin in https://github.com/NeoFreeBird/app/pull/384\r\n- Fixed share sheets showing up in the wrong places on iPads\r\n- Fixed the Tenor module not replacing GIPHY results\r\n- Fixed tracking params not being stripped from share sheet shares to other apps\r\n- Fixed the Twitter logo changing size when the startup zoom animation plays\r\n- Fixed Liquid Glass tab labels not hiding when the bar minimizes by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/403\r\n\r\n## Localizations\r\n* Update French translations [2026-12-12] by @jleroy in https://github.com/NeoFreeBird/app/pull/381\r\n* i18n(ar): translate custom refresh sound strings by @ipapplus in https://github.com/NeoFreeBird/app/pull/382\r\n* Update login title and add retry message in Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/391\r\n* l10n(de): add missing German translations by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/407\r\n* Update Brazilian and European Portuguese localizations by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/410\r\n* L10n/ja cda435b v2 by @so-5699 in https://github.com/NeoFreeBird/app/pull/413\r\n* zh-Hant by @mumuisdog in https://github.com/NeoFreeBird/app/pull/415\r\n\r\n## New Contributors\r\n* @imkrin made their first contribution in https://github.com/NeoFreeBird/app/pull/384\r\n* @nonenoobgamer-lab made their first contribution in https://github.com/NeoFreeBird/app/pull/386\r\n* @ph1leas-f0gg made their first contribution in https://github.com/NeoFreeBird/app/pull/387\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v6.11.1...v6.12.0",
-          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v6.12.0/NeoFreeBird-sideloaded-Twitter_6.12.0_12.53.ipa",
-          "size": 307178053,
-          "minOSVersion": "15.0"
+          "version": "12.53",
+          "date": "2026-12-17T18:53:24Z",
+          "localizedDescription": "# Version 7.5.0\r\n\r\n## New Features\r\n- Updated X to 12.53\r\n- Updated the “Copy Profile Details” menu to use the newer menu design\r\n- Added an option to download only audio from a video\r\n- Added an option to change the format of the date and time a user joined by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/409\r\n- Added an option to open the app to the “Following” tab by default\r\n\r\n## Fixes\r\n- Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues (fixed by #383 and #387)\r\n- Fixed an Apple Account sign-in prompt showing up during some launches by @imkrin in https://github.com/NeoFreeBird/app/pull/384\r\n- Fixed share sheets showing up in the wrong places on iPads\r\n- Fixed the Tenor module not replacing GIPHY results\r\n- Fixed tracking params not being stripped from share sheet shares to other apps\r\n- Fixed the Twitter logo changing size when the startup zoom animation plays\r\n- Fixed Liquid Glass tab labels not hiding when the bar minimizes by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/403\r\n- docs: add BeamIPA (macOS & Windows) to sideloaded table by @nonenoobgamer-lab in https://github.com/NeoFreeBird/app/pull/386\r\n\r\n## Localizations\r\n* Update French translations [2026-12-12] by @jleroy in https://github.com/NeoFreeBird/app/pull/381\r\n* i18n(ar): translate custom refresh sound strings by @ipapplus in https://github.com/NeoFreeBird/app/pull/382\r\n* Update login title and add retry message in Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/391\r\n* l10n(de): add missing German translations by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/407\r\n* Update Brazilian and European Portuguese localizations by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/410\r\n* L10n/ja cda435b v2 by @so-5699 in https://github.com/NeoFreeBird/app/pull/413\r\n* zh-Hant by @mumuisdog in https://github.com/NeoFreeBird/app/pull/415\r\n\r\n## New Contributors\r\n* @imkrin made their first contribution in https://github.com/NeoFreeBird/app/pull/384\r\n* @nonenoobgamer-lab made their first contribution in https://github.com/NeoFreeBird/app/pull/386\r\n* @ph1leas-f0gg made their first contribution in https://github.com/NeoFreeBird/app/pull/387\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.4.2...v7.5.0",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa",
+          "size": 307207635,
+          "minOSVersion": "15.4"
         }
       ]
     }
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.atebits.Tweetie2",
-      "title": "Twitter 6.12.0 · 17 Dec 2026",
-      "identifier": "Twitter-release-v6.12.0",
-      "caption": "Twitter 6.12.0 is available.",
-      "date": "2026-12-17T18:54:31Z",
+      "title": "Twitter 12.53 · 17 Dec 2026",
+      "identifier": "Twitter-release-v7.5.0",
+      "caption": "Twitter 12.53 is available.",
+      "date": "2026-12-17T18:53:24Z",
       "tintColor": "#1DA1F2",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/news.png",
       "notify": true,
-      "url": "https://github.com/NeoFreeBird/app/releases/tag/v6.12.0"
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.5.0"
     }
   ]
 }
