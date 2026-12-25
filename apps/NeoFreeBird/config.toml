@@ -6,13 +6,21 @@
 # fields below come from AltSource.json and were re-checked against the
 # sideloaded IPA's Payload/Twitter.app/Info.plist.
 #
-# Both brandings are the same app: bundle identifier com.atebits.Tweetie2,
-# MinimumOSVersion 15.0, and the IPA reports the underlying Twitter client
-# version 12.46.1. Only one of them can live in a single source, so this entry
-# is the Twitter-branded build, whose display name is "Twitter".
+# Both brandings are the same app: bundle identifier com.atebits.Tweetie2, and
+# the IPA reports the underlying Twitter/X client version as its own
+# CFBundleShortVersionString (7.5.0 -> 12.53, build 29, MinimumOSVersion 15.4).
+# Only one of them can live in a single source, so this entry is the
+# Twitter-branded build, whose display name is "Twitter".
 #
-# Every release also ships an X-branded IPA, a TrollStore .tipa and two .deb
-# tweaks (arm / arm64), so the pattern is pinned to the Twitter-branded IPA.
+# Two release lines run in parallel (branches v7 and v6): every 7.x release is
+# followed roughly a minute later by its 6.x twin built from the v6 branch.
+# The 6.x line lags behind — 6.12.0 is the same X 12.53 base without the
+# "fixed basically all the login and tweeting issues" fixes (#383/#387) — and
+# because altgen ranks versions by publish date first, the later-published 6.x
+# twin won every time. The asset_pattern therefore skips the 6.x line.
+#
+# Every release also ships an X-branded IPA, two TrollStore .tipa files and two
+# .deb tweaks, so the pattern is pinned to the Twitter-branded sideloaded IPA.
 
 [github]
 repo = "NeoFreeBird/app"
@@ -30,7 +38,7 @@ name = "Twitter"
 bundle_identifier = "com.atebits.Tweetie2"
 developer_name = "actuallyaridan, orionblur, nyaathea"
 subtitle = "NeoFreeBird 改版：小鸟品牌还原 + BHTwitter 增强"
-description = "在官方 Twitter 客户端基础上做的改版：还原旧版小鸟品牌，并集成 BHTwitter 等增强——去除广告与 Blue 推广、时间线净化、锁屏与密码保护、自定义主题与图标、视频下载等，其余功能与原客户端一致。发布包为未签名 IPA，源里的版本号沿用项目自己的 7.x 编号，应用内显示的 12.46.1 是底层 Twitter 客户端版本。"
+description = "在官方 Twitter/X 客户端基础上做的改版：还原旧版小鸟品牌，并集成 BHTwitter 等增强——去除广告与 Blue 推广、时间线净化、锁屏与密码保护、自定义主题与图标、视频下载等，其余功能与原客户端一致。发布包为未签名 IPA，取项目当前维护的 7.x 线（6.x 是并行的旧线，缺少登录与发推修复）；为能与设备上已安装的 App 正确比较版本，源里的版本号沿用底层 X 客户端版本（例如 12.53 对应 NeoFreeBird 7.5.0），而不是 7.x 这个插件编号。"
 icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/icon.png"
 screenshots = [
   "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/timeline.png",
@@ -38,14 +46,20 @@ screenshots = [
   "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/NeoFreeBird/images/general.png",
 ]
 tint_color = "#1DA1F2"
-min_os_version = "15.0"
+min_os_version = "15.4"
 
 [versions]
 strip_v_prefix = true
 include_prereleases = false
-# asset_pattern is a regex (not glob): match the Twitter-branded sideloaded
-# IPA only, not the X-branded IPA, the .tipa or the .deb tweaks.
-asset_pattern = "^NeoFreeBird-sideloaded-Twitter_.*\\.ipa$"
+# asset_pattern is a regex (not glob): the Twitter-branded sideloaded IPA of the
+# current 7.x line only — not the 6.x twin, the X-branded IPA, the .tipa or the
+# .deb tweaks.
+asset_pattern = "^NeoFreeBird-sideloaded-Twitter_(?!6\\.).*\\.ipa$"
+# The tag carries the tweak version (v7.5.0) while the installed app reports the
+# underlying X version (12.53), so take the last version-ish part of the asset
+# name: NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa -> 12.53.
+version_source = "filename"
+version_pattern = "_(\\d+\\.\\d+(?:\\.\\d+)?)\\.ipa$"
 
 [news]
 title_template = "{name} {version} · {date}"
