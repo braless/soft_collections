@@ -21,11 +21,11 @@
       "tintColor": "#FF5FA2",
       "versions": [
         {
-          "version": "2.7.1",
-          "date": "2026-12-22T15:27:07Z",
-          "localizedDescription": "Added Mobile Gestalt support for iOS 27.3-27.4 beta 1",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/2.7.1/Samae-v2.7.1.ipa",
-          "size": 8638961,
+          "version": "3.0.1",
+          "date": "2026-12-27T12:05:00Z",
+          "localizedDescription": "## What’s changed in 3.0.1\r\n\r\n- **Installed Wallpapers** now resolves the newest versioned PosterBoard snapshot and can save or share the original HEIC files.\r\n- **App Caches** shows real app names and icons from the LaunchServices records instead of UUIDs.\r\n- **hotd0g** no longer requires the Siri entitlement; the iOS 27.3 App Group limits are documented.\r\n- The **Cloud** gallery’s Camlo Official channel loads from the public Camlo wallpaper repository again, alongside CAPlayground, Nugget, and the built-in landscapes.\r\n- The new **Wallpapers, Studio, Cloud, and Settings** screens are fully translated across all 13 languages.\r\n\r\n## Highlights from Samae 3.0\r\n\r\n- **Automatic access** — Terminus runs automatically on iOS 27.0–27.2.1 (24A/24B), including full file access and the MobileGestalt cache with no carrier folder. iOS 27.3–27.4 beta 1 uses hotd0g with an automatic carrier, while iOS 26 keeps hotd0g/blobswap and Splork.\r\n- **A rebuilt wallpaper suite** — Samae Studio’s new layout brings together Morph & Depth, Video Wallpaper, and Landscape Presets. Cloud adds Camlo Official, CAPlayground, Nugget, and Apple collections; Import supports packs, videos, and custom feeds; Vault previews and shares packs.\r\n- **Installed Wallpapers** — a device gallery for Lock Screen and Home Screen snapshots, plus the newest `versions/<N>` copies of `Original.heic` and `portrait-layer_background.HEIC`. Images can be saved to Photos, downloaded, or shared.\r\n- **Native search** — the iOS navigation-bar search field is available in Tools, MobileGestalt, System Tweaks, UIKit, resolution presets, profile switches, and the wallpaper catalogue, as well as app pickers and per-app tools.\r\n- **Smarter app tools** — App Caches groups results by app data, shared App Groups, and extensions, with inline progress and real LaunchServices names and icons. App Launch Images and App Sound Files scan readable folders first.\r\n- **More editing tools** — UIKit now shows readable option names and descriptions with per-app, global, and custom bundle ID editing. The Wallet artwork editor crops photos, adds multiline text, and exports PNGs. Passcode and Dialer themes share a new glass keypad editor.\r\n- **Personalization and maintenance** — Appearance & Themes adds custom card and banner colors, opacity, a background photo, button styles, and glass tool icons. Settings has a new layout, What’s New, manual updates, clearer backups, diagnostics, transfer tools, session logs, and reset options.\r\n- **13 languages** — English, العربية, 简体中文, 繁體中文, 日本語, Русский, Français, Deutsch, Español, हिन्दी, 한국어, Filipino, and Հայերեն.\r\n\r\n## Install\r\n\r\nDownload **`Samae_3.0.1.ipa`** from the assets below. It is an unsigned IPA for iOS 26.0–27.4 beta 1 and can be sideloaded with SideStore, AltStore, LiveContainer, or your own signing service. No pairing file is needed.\r\n\r\nSee the [README](https://github.com/Mikasa-san/Samae#readme) for access modes, signing requirements, and troubleshooting, and the [full changelog](https://github.com/Mikasa-san/Samae/blob/main/CHANGELOG.md) for every release note.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Mikasa-san/Samae/releases/download/3.0.1/Samae-v3.0.1.ipa",
+          "size": 17784926,
           "minOSVersion": "26.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hitori.samae",
-      "title": "Samae 2.7.1 · 22 Dec 2026",
-      "identifier": "Samae-release-2.7.1",
-      "caption": "Samae 2.7.1 is available.",
-      "date": "2026-12-22T15:27:07Z",
+      "title": "Samae 3.0.1 · 27 Dec 2026",
+      "identifier": "Samae-release-3.0.1",
+      "caption": "Samae 3.0.1 is available.",
+      "date": "2026-12-27T12:05:00Z",
       "tintColor": "#FF5FA2",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Samae/images/news.png",
       "notify": true,
-      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.7.1"
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/3.0.1"
     }
   ]
 }
