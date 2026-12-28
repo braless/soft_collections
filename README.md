@@ -39,6 +39,9 @@ Don't see an app you want? [Create an issue](https://github.com/braless/soft_col
 
 ## Available Apps
 
+### <a href="https://github.com/soci-art/3uFPSync-iOS"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/3uFPSync-iOS/icon.png" alt="3uFPSync-iOS icon" width="24" align="top"> 3uFPSync-iOS</a>
+把 3uTools 的装机流程搬到手机上：解开 c1f2 凭证、写 3u 授权并装 3uTools 下载的加密 IPA，内置回环无需电脑与 LocalDevVPN（iOS 15+）。
+
 ### <a href="https://github.com/LinkPass888/AirBeep"><img src="https://raw.githubusercontent.com/braless/soft_collections/main/apps/AirBeep/icon.png" alt="AirBeep icon" width="24" align="top"> AirBeep</a>
 把 iOS 通话录音的开始与结束提示音替换成等长静音，可一键还原；自动备份原文件并回读校验（iOS 27+）。
 

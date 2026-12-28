@@ -1,0 +1,59 @@
+# altgen config for the 3uFPSync-iOS AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream: the app-level fields were read from the released
+# IPA's Payload/FPSync.app/Info.plist (com.sociart.fpsync, display name
+# "3uFPSync-iOS", 1.0.8 build 5, MinimumOSVersion 15.0, iPhone + iPad, no URL
+# schemes) and from the README. The bundle carries two extensions:
+# FPSyncTunnel.appex (the built-in loopback VPN) and FPSyncWidgets.appex (the
+# pairing PIN on the Dynamic Island), which is why re-signing has to keep the
+# Network Extension entitlements — see the description.
+#
+# Version numbering is plain: the tag (v1.0.8) equals the IPA's
+# CFBundleShortVersionString, so strip_v_prefix alone is enough.
+#
+# Asset choice: the releases carry several files — the unsigned IPA (this one),
+# the two .entitlements files that must be injected when re-signing, and, in
+# v1.0.7 only, a plain .zip with no IPA at all. The pattern takes the
+# "-unsigned.ipa" asset only, so the entitlements/zip are skipped and the
+# newest release that actually has an IPA wins.
+#
+# Tint: the icon is an orange/teal arrow ring with a black key on off-white;
+# the sampler agrees with the orange (#F0A020), which is also the 3uTools side
+# of the product.
+
+[github]
+repo = "soci-art/3uFPSync-iOS"
+
+[source]
+name = "3uFPSync-iOS"
+subtitle = "3uFPSync-iOS AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for 3uFPSync-iOS, an on-device installer for 3uTools-encrypted IPAs with wireless pairing and a built-in loopback VPN"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/icon.png"
+website = "https://github.com/soci-art/3uFPSync-iOS"
+tint_color = "#F0A020"
+
+[app]
+name = "3uFPSync-iOS"
+bundle_identifier = "com.sociart.fpsync"
+developer_name = "soci-art"
+subtitle = "装 3uTools 加密 IPA、写 3u 授权，自带回环"
+description = "把 Windows 上 3uTools 的装机流程搬到手机上：选一个从 3uTools 下载的加密 IPA（含 SC_Info/*.sinf），App 自己解开 priv 的 c1f2 凭证、把 SINF 改成与手机里 3u FairPlay 授权匹配的格式，再通过内置回环把包装上来——不装 LocalDevVPN、不连电脑。首次安装会自动完成设备授权（写 keybag 条目，普通重启、系统更新、卸载重装都不丢，只有抹机/恢复备份会清掉，之后点「重新授权」即可）；本机已授权时再装别的 3u 加密包会自动跳过在线授权。可选路线：在设置里填原账号的 32 位 hex 源凭证，就能装其它 Apple ID 加密的原包；导入带 classic lockdown 记录的配对文件可走免 VPN 直连，失败再回退回环。iOS 27 上支持手机内自发配对，配对码同时显示在 App 与灵动岛。注意两个扩展：FPSyncTunnel 负责回环、需要 Network Extension（packet-tunnel-provider / allow-vpn）权限，重签名必须注入仓库 release 里的 FPSync.entitlements 与 FPSyncTunnel.entitlements 并使用同一 Team ID 的描述文件，权限被丢掉时关掉内置回环、改用外部回环即可；本安装包为未签名构建（v1.0.7 只有 zip 没有 IPA，源里会跳过该版本）。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/icon.png"
+tint_color = "#F0A020"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): only the unsigned IPA of each release —
+# never the .entitlements files or the occasional .zip that has no IPA.
+asset_pattern = "^.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/images/news.png"
+
+[output]
+path = "apps.json"

@@ -1,0 +1,20 @@
+# render_news.py config: python3 templates/render_news.py --out apps/3uFPSync-iOS
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "3uFPSync"
+tagline = "手机上装 3u 加密 IPA"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is an orange + teal arrow ring with a black key on off-white, so the
+# sampler's orange carries the badge and the teal end of the ring adds depth in
+# the opposite corner instead of repeating the same hue twice.
+tint = "#F0A020"          # NEW UPDATE badge + top-left glow
+tint_alt = "#7FC9BE"      # bottom-right glow
+# background = "#FDF6EC"    # gradient base (derived from the icon's dominant color)
+# bg_mid = "#FEFAF4"        # gradient mid stop (derived from background)
+# bg_dark = "#F6E7CE"       # gradient end stop (derived from background)
+# text_color = "#111111"    # app name (auto white/black)
+tagline_color = "#8A5506" # tagline text
