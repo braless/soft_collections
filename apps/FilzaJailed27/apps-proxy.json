@@ -1,0 +1,42 @@
+{
+  "name": "FilzaJailed27",
+  "subtitle": "FilzaJailed27 AltStore source by soft_collections & altgen",
+  "description": "Auto-updated AltStore source for FilzaJailed27, a sandbox-escaped Filza file manager for iOS 17-27 without a jailbreak",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/icon.png",
+  "website": "https://github.com/34306/FilzaJailed27",
+  "tintColor": "#0BADD5",
+  "apps": [
+    {
+      "name": "Filza",
+      "bundleIdentifier": "com.34306.filza5",
+      "developerName": "34306",
+      "subtitle": "免越狱的 Filza 文件管理器：iOS 27 沙盒逃逸",
+      "localizedDescription": "把 Filza 5.0.1 与一个沙盒逃逸插件打包成可侧载的 IPA：靠内核读写拿到沙盒令牌、把进程的沙盒容器提升到 mobile 级，于是不做越狱、不装 Filza 官方越狱版，也能像正版一样浏览整个 /private/var、改文件、装 deb 里的东西。基于 XPF / ChOma 的内核漏洞利用，iOS 27 上走 Terminus 的 ANE 内核读写，MTE 设备也支持。适用范围：iOS 17.0-26.0.1（A12-A18 Pro 的 18.7.2-18.7.7 除外）与 iOS 27.0-27.2.1（iPhone 11 至 iPhone Duo，A13-A20 Pro）；不在范围内的系统上插件拿不到令牌，只剩普通 Filza 的沙盒内权限。安装包内部版本号固定为 Filza 的 5.0.1，源里显示的 3.x 是注入插件版本；若 AltStore 提示已安装版本较新，在 App 详情里选该版本重新安装即可覆盖。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/icon.png",
+      "tintColor": "#0BADD5",
+      "versions": [
+        {
+          "version": "3.8",
+          "date": "2026-12-28T12:06:57Z",
+          "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
+          "size": 21285184,
+          "minOSVersion": "17.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.34306.filza5",
+      "title": "Filza 3.8 · 28 Dec 2026",
+      "identifier": "Filza-release-3.8",
+      "caption": "Filza 3.8 is available.",
+      "date": "2026-12-28T12:06:57Z",
+      "tintColor": "#0BADD5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/images/news.png",
+      "notify": true,
+      "url": "https://github.com/34306/FilzaJailed27/releases/tag/3.8"
+    }
+  ]
+}
