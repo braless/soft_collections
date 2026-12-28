@@ -1,0 +1,61 @@
+# altgen config for the FilzaJailed27 AltStore source.
+# Run: uvx altgen -c config.toml
+#
+# No AltStore source upstream and no icon/screenshot files in the repo, so the
+# app-level fields were read from the released IPA:
+#   Payload/Filza.app/Info.plist -> com.34306.filza5, display name "Filza",
+#   CFBundleShortVersionString 5.0.1, CFBundleVersion 8, MinimumOSVersion 15.0,
+#   iPhone + iPad, URL scheme filza, no app extensions.
+# The icon was extracted from the same IPA (its Assets.car only carries up to
+# 152 px, so the committed icon.png is a Lanczos upscale of that asset).
+#
+# Version numbering: the repo injects its tweak into the stock Filza 5.0.1 app
+# and re-signs it, so every release reports the very same 5.0.1 / build 8 —
+# the per-release number only exists in the release tag (3.8, 3.7.3, ...).
+# The version therefore has to come from the tag; an "ipa"-sourced version
+# would be frozen at 5.0.1 and never change. Consequence: AltStore compares the
+# installed 5.0.1 against the tag-derived 3.8 and may say the installed copy is
+# newer, so updating means re-installing the listed version from the source.
+#
+# Minimum OS: the stock app claims 15.0, but the injected tweak's exploit only
+# works on the versions the README lists — iOS 17.0-26.0.1 (except
+# 18.7.2-18.7.7 on A12-A18 Pro) and iOS 27.0-27.2.1 — so 17.0 is the honest
+# floor; the upper bounds live in the description.
+#
+# Every release ships exactly one asset, FilzaJailed27.ipa, so the pattern is
+# pinned to that name.
+
+[github]
+repo = "34306/FilzaJailed27"
+
+[source]
+name = "FilzaJailed27"
+subtitle = "FilzaJailed27 AltStore source by soft_collections & altgen"
+description = "Auto-updated AltStore source for FilzaJailed27, a sandbox-escaped Filza file manager for iOS 17-27 without a jailbreak"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/icon.png"
+website = "https://github.com/34306/FilzaJailed27"
+tint_color = "#0BADD5"
+
+[app]
+name = "Filza"
+bundle_identifier = "com.34306.filza5"
+developer_name = "34306"
+subtitle = "免越狱的 Filza 文件管理器：iOS 27 沙盒逃逸"
+description = "把 Filza 5.0.1 与一个沙盒逃逸插件打包成可侧载的 IPA：靠内核读写拿到沙盒令牌、把进程的沙盒容器提升到 mobile 级，于是不做越狱、不装 Filza 官方越狱版，也能像正版一样浏览整个 /private/var、改文件、装 deb 里的东西。基于 XPF / ChOma 的内核漏洞利用，iOS 27 上走 Terminus 的 ANE 内核读写，MTE 设备也支持。适用范围：iOS 17.0-26.0.1（A12-A18 Pro 的 18.7.2-18.7.7 除外）与 iOS 27.0-27.2.1（iPhone 11 至 iPhone Duo，A13-A20 Pro）；不在范围内的系统上插件拿不到令牌，只剩普通 Filza 的沙盒内权限。安装包内部版本号固定为 Filza 的 5.0.1，源里显示的 3.x 是注入插件版本；若 AltStore 提示已安装版本较新，在 App 详情里选该版本重新安装即可覆盖。"
+icon_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/icon.png"
+tint_color = "#0BADD5"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): the single asset every release ships.
+asset_pattern = "^FilzaJailed27\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by templates/render_news.py
+image_url = "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/images/news.png"
+
+[output]
+path = "apps.json"

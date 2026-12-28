@@ -1,0 +1,20 @@
+# render_news.py config: python3 templates/render_news.py --out apps/FilzaJailed27
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "Filza"
+tagline = "免越狱浏览整个 /private/var"
+
+# Color notes — each key below controls one element of the image. All are
+# optional: unset keys are auto-derived. Shown values are the current result.
+[colors]
+# The icon is a cyan-to-teal gradient with a white folder and magnifier; the
+# sampler returned a washed #50C0E0, so the badge and glow use the darker,
+# saturated cyan the icon actually starts from.
+tint = "#0BADD5"          # NEW UPDATE badge + top-left glow
+tint_alt = "#7BD9EC"      # bottom-right glow
+# background = "#E6F7FB"    # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F2FBFD"        # gradient mid stop (derived from background)
+# bg_dark = "#CDEFF6"       # gradient end stop (derived from background)
+# text_color = "#111111"    # app name (auto white/black)
+# tagline_color = "#0A7E9B" # tagline text (derived from background)
