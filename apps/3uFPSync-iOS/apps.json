@@ -16,11 +16,11 @@
       "tintColor": "#F0A020",
       "versions": [
         {
-          "version": "1.0.8",
-          "date": "2026-12-28T06:36:44Z",
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.8.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.8\n\n## 更新内容\n\n- 支持 **3uTools（c1f2）与 i4（a775）** 双授权路线\n- 内置 LocalDevVPN 同时提供 c1f2 与 a775 版本\n- 手动导入的 IPA 会根据当前授权服务自动处理，支持 c1f2/a775 互转\n- 新增 iOS 15/16 支持：\n  - 通过任意回环（内置回环、LocalDevVPN 或其他反射方案）连接 `10.7.0.1:62078`\n  - 使用 classic pairing file 完成首次授权\n  - classic ATC 支持明文与 TLS\n  - classic AFC 上传 + installation_proxy 安装\n  - 支持安装进度、取消和失败分类\n- iOS 17/18/26/27 保持原有 RSD/RemotePairing 路径，不受 classic 分支影响\n- 授权记录按 3u/i4 分开保存在 Keychain，卸载重装/更换配对文件不丢\n- 支持分别显示 3uTools 与 i4 的首次授权时间\n- 日志与进度：\n  - 3u/i4 动态日志\n  - 6 语言翻译\n  - 上传前清理旧 staging\n  - 128 KB 上传、60 秒超时、取消立即断链\n- 拒绝 c1f2/a775 混合 selector 包\n- 源凭证仅保存在本机 Keychain，日志 UDID 掩码\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除",
-          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.8/3uFPSync-iOS-1.0.8-unsigned.ipa",
-          "size": 10494332,
+          "version": "1.0.9",
+          "date": "2026-12-28T17:03:14Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
+          "size": 9883592,
           "minOSVersion": "15.0"
         }
       ]
@@ -29,14 +29,14 @@
   "news": [
     {
       "appID": "com.sociart.fpsync",
-      "title": "3uFPSync-iOS 1.0.8 · 28 Dec 2026",
-      "identifier": "3uFPSync-iOS-release-v1.0.8",
-      "caption": "3uFPSync-iOS 1.0.8 is available.",
-      "date": "2026-12-28T06:36:44Z",
+      "title": "3uFPSync-iOS 1.0.9 · 28 Dec 2026",
+      "identifier": "3uFPSync-iOS-release-v1.0.9",
+      "caption": "3uFPSync-iOS 1.0.9 is available.",
+      "date": "2026-12-28T17:03:14Z",
       "tintColor": "#F0A020",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/images/news.png",
       "notify": true,
-      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.8"
+      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.9"
     }
   ]
 }
