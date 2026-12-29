@@ -16,11 +16,11 @@
       "tintColor": "#F0A020",
       "versions": [
         {
-          "version": "1.0.9",
-          "date": "2026-12-28T17:03:14Z",
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
-          "downloadURL": "https://gh-proxy.com/https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
-          "size": 9883592,
+          "version": "1.1.0",
+          "date": "2026-12-29T09:43:28Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0（build 2）\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n- 构建号升至 2（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`，build 2）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+          "size": 9889565,
           "minOSVersion": "15.0"
         }
       ]
@@ -29,14 +29,14 @@
   "news": [
     {
       "appID": "com.sociart.fpsync",
-      "title": "3uFPSync-iOS 1.0.9 · 28 Dec 2026",
-      "identifier": "3uFPSync-iOS-release-v1.0.9",
-      "caption": "3uFPSync-iOS 1.0.9 is available.",
-      "date": "2026-12-28T17:03:14Z",
+      "title": "3uFPSync-iOS 1.1.0 · 29 Dec 2026",
+      "identifier": "3uFPSync-iOS-release-v1.1.0",
+      "caption": "3uFPSync-iOS 1.1.0 is available.",
+      "date": "2026-12-29T09:43:28Z",
       "tintColor": "#F0A020",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/images/news.png",
       "notify": true,
-      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.9"
+      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0"
     }
   ]
 }
