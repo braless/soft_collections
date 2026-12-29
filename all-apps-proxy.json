@@ -16,11 +16,11 @@
       "tintColor": "#F0A020",
       "versions": [
         {
-          "version": "1.1.0",
-          "date": "2026-12-29T09:43:28Z",
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0（build 2）\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n- 构建号升至 2（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`，build 2）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
-          "size": 9889565,
+          "version": "1.1.0-build3",
+          "date": "2026-12-29T13:49:49Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build3.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n\n### 其它\n- 构建号升至 3（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build3-unsigned.ipa`，build 3）：\n`dfb0ac6ac1752df544b9e95bea100d634113d05e4c23e8c289aad5958c112cba`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build3/3uFPSync-iOS-1.1.0-build3-unsigned.ipa",
+          "size": 9889751,
           "minOSVersion": "15.0"
         }
       ]
@@ -174,11 +174,11 @@
       "tintColor": "#2DD4A8",
       "versions": [
         {
-          "version": "0.4.3",
-          "date": "2026-12-29T10:08:10Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.3/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Custom path replacement (advanced)**: in System Font, replace the font at any system path you specify with a font you pick.\n- **Auto target on import**: importing a Chinese font now auto-selects the Chinese target, so a Chinese font no longer looks \"too large\" on the English slot.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization, file access, and \"Apply\" failing/crashing on more device models, so applying changes now works on those devices.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.4.3/Facet_0.4.3.ipa",
-          "size": 4102909,
+          "version": "0.4.5",
+          "date": "2026-12-29T18:09:42Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+          "size": 4176267,
           "minOSVersion": "16.0"
         }
       ]
@@ -530,11 +530,11 @@
       "tintColor": "#F59E0B",
       "versions": [
         {
-          "version": "13.5-b34674",
-          "date": "2026-12-27T16:08:44Z",
-          "localizedDescription": "## 更新内容\n\n### 问题修复与体验改进\n\n- **共享 App Group 与钥匙串安全清理（PR #56，感谢 @Ron-1337）**：\n  - 停止 `performAppGroupUpgrades` 在启动时删除共享 App Group 容器根目录下的同证书其他应用（如 Surge 等）数据目录，并将 `telegram-data` 创建改为同步执行避免首次启动竞态。\n  - 基于代码签名 `application-identifier`、`keychain-access-groups` 与 `application-groups` 精确判断数据容器与钥匙串独占所有权；在共享容器或通配钥匙串组环境下，本地重置（`rgEraseAllLocalData`）仅定向清理 `telegram-data`、35 项 Reza 共享 `UserDefaults` 键与 Telegram / Reza 已知钥匙串条目（含 TON Wallet、TMASecureStorage、BuildConfig / LocalAuth 硬件 EC 密钥），Debug 存储统计同步限定至 `telegram-data`。\n- **本地会员「全部对话」分组顺序持久化（#65）**：\n  - 为本地会员按账号持久化「全部对话」分组位置，修复重启应用或远端同步后「全部对话」跳回首位的问题；真实会员同步合并（含多端调整与远端删除）保持以服务端顺序为准，关闭本地会员后在聊天列表与「设置 → 聊天文件夹」中自动复位到首位并保持自定义分组拖动排序可用。\n- **受保护机器人消息多选底栏强制转发（#66）**：\n  - 修复开启「允许保存受保护内容」后，多选带 `protect_content` 标记的机器人消息（或普通 / 受保护混选）时底栏转发、隐藏发送者与保存到收藏夹未走强制转发的问题；在 `chatAvailableMessageActionsImpl` 保留原始 `MessageFlags.CopyProtected` 判定并通过 Postbox 校验路由避免异步状态过期，同时保持分享按钮可用并继续排除私密聊天、阅后即焚与系统服务消息。\n- **聊天输入框输入 Emoji 出现多余边框（#68）**：\n  - 移除 `textInputContextPanel()` 中上游 13.5 遗留的重复 `hasBannedInlineContent` 分支，修复在禁用内联 / 贴纸权限的群聊中输入单个 Emoji 时输入框上方冒出旧版白色方框与截断提示文字的问题；将禁止内联面板限定在已解析的 `@bot` 内联查询，并升级为贴合 `bottomInset` 的 Liquid Glass 浮层卡片（同步兼容普通群权限）。\n- **服务端下发举报菜单中文化（#69）**：\n  - 为 `ContentReportScreen` 与 `AdsReportScreen` 的服务端动态英文举报标题、选项与子菜单接入中文本地化映射（覆盖简体中文、繁体中文及常用社区中文语言包别名，完整透传原始 `option` 数据载荷且不影响非中文语言）。\n- **资料页 v2 吸顶面板圆角灰边修复（#71）**：\n  - 修复浅色模式下群组 / 用户资料页标签栏吸顶后，`PeerInfoPaneWrapper` 因缓存布局参数短路跳过更新导致列表圆角遮罩停留在分组灰色（`blocksBackgroundColor`）的问题；覆盖全部 4 个 `PeerInfoIslandPane` 面板并同步处理待挂载面板与侧滑壁纸切换，同时保留彩色背景取消吸顶时的原生过渡约束。\n\n## 从旧版升级\n\n- `b34673` / `b34672` / `b34671` / `b34670` / `b34669` / `b34668` / `b34667` / `b34666` 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，或添加 AltStore / SideStore 源 `https://reza.vki.im/source.json` 自动追踪更新；也可下载下方 `Reza-13.5-b34674.ipa`，沿用原安装方式覆盖安装。\n- `b34665` 及更早版本请下载下方 `Reza-13.5-b34674.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.3（`27C47`）+ Bazel 9.2.0 已完成 `//Telegram:Reza` 的 `arm64` Release 构建（含 13 份匹配 dSYM）；`RGAdFilterTests`（93/93）、`check-reza-features.py`（89/89）、`run-storage-checks.py`、`run-force-forward-checks.py`（42/42）、`run-profile-island-mask-checks.py`、`run-localization-checks.py`、`run-folder-tags-checks.py`（90/90）、`check-reza-branding.py`、`check-reza-retention.py`、`check-reza-story-flags.py`、`build-system/ci/test_*.py`（25/25）及 `package.py` 全量校验通过，并已完成真机实测验收。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes、全部 entitlements、28 套明暗图标（`Assets.car`）与三语词条与 `b34673` 逐项一致。\n- 源码提交：`4db45d021a`（含 PR #56 by @Ron-1337 及 PR #72，Closes #65, #66, #68, #69, #71）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34674.ipa` | 133481554 | `91f0fd1dd2f5403708a786814dc89b9906099674abceef7597ffad6d6b3cd6e7` |",
-          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34674/Reza-13.5-b34674.ipa",
-          "size": 133481554,
+          "version": "13.5-b34675",
+          "date": "2026-12-29T15:14:47Z",
+          "localizedDescription": "## 更新内容\n\n### 问题修复与体验改进\n\n- **「全部对话」重排后点击跳回首个自定义分组（#74）**：\n  - 修复将「全部对话」分组拖动到非首位后，从其他分组点击「全部」标签被误判回退到首个自定义分组（而非切换至「全部对话」）的问题；抽取共享的 `rgResolvedSelectedChatListFilterId` 统一解析 ChatList v2（`ChatListV2ScreenFolders`）与传统聊天列表（`ChatListController`）的标签选择，在「全部对话」可见时始终保留显式 `.all` 切换，仅在隐藏「全部对话」或目标分组已被删除时回退至首个可见分组。\n- **从聊天列表搜索进入会话返回后自动退出搜索（#73）**：\n  - 修复在聊天列表搜索结果中点进任意会话、消息、话题、频道 / 小程序标签或搜索链接后，返回聊天列表仍停留在搜索界面且底栏保持隐藏的问题；统一在 ChatList v2 与传统聊天列表的 `viewDidDisappear` 中执行无动画即时退出（跳过并清空 0.6 秒切换防抖、同步移除无占位节点时的 `SearchBarNode` 并即时恢复底栏），同时保持搜索内切换标签、筛选条件、预览弹窗与相册 / 动态浮层不误关搜索。\n\n## 从旧版升级\n\n- `b34674` / `b34673` / `b34672` / `b34671` / `b34670` / `b34669` / `b34668` / `b34667` / `b34666` 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，或添加 AltStore / SideStore 源 `https://reza.vki.im/source.json` 自动追踪更新；也可下载下方 `Reza-13.5-b34675.ipa`，沿用原安装方式覆盖安装。\n- `b34665` 及更早版本请下载下方 `Reza-13.5-b34675.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.3（`27C47`）+ Bazel 9.2.0 已完成 `//Telegram:Reza` 的 `arm64` Release 构建（含 13 份匹配 dSYM，构建源码 `0e0485d8d9`）；`RGAdFilterTests`（93/93）、`check-reza-features.py`（90/90）、`run-folder-tags-checks.py`（114/114）、`run-search-return-dismiss-checks.py`（39/39）、`check-reza-branding.py`、`ICUImportCheck.py`、`build-system/ci/test_*.py`（25/25）及 `package.py` 全量校验通过，并已完成真机实测验收。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes、全部 entitlements、28 套明暗图标（`Assets.car`）与三语词条与 `b34674` 逐项一致。\n- 源码提交：`4ce35ba31d`（PR #75，Closes #73, #74）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34675.ipa` | 133482049 | `563a6403351fea8ae9aeb77f2d775e84f85475659b1abd32fb2e857dfbb149e2` |",
+          "downloadURL": "https://gh-proxy.com/https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34675/Reza-13.5-b34675.ipa",
+          "size": 133482049,
           "minOSVersion": "15.0"
         }
       ]
@@ -821,25 +821,36 @@
   "news": [
     {
       "appID": "com.huami.facet",
-      "title": "Facet 0.4.3 · 29 Dec 2026",
-      "identifier": "Facet-release-v0.4.3",
-      "caption": "Facet 0.4.3 is available.",
-      "date": "2026-12-29T10:08:10Z",
+      "title": "Facet 0.4.5 · 29 Dec 2026",
+      "identifier": "Facet-release-v0.4.5",
+      "caption": "Facet 0.4.5 is available.",
+      "date": "2026-12-29T18:09:42Z",
       "tintColor": "#2DD4A8",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Facet/images/news.png",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.3"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.5"
+    },
+    {
+      "appID": "app.swiftgram.ios",
+      "title": "Reza 13.5-b34675 · 29 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34675",
+      "caption": "Reza 13.5-b34675 is available.",
+      "date": "2026-12-29T15:14:47Z",
+      "tintColor": "#F59E0B",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
+      "notify": true,
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34675"
     },
     {
       "appID": "com.sociart.fpsync",
-      "title": "3uFPSync-iOS 1.1.0 · 29 Dec 2026",
-      "identifier": "3uFPSync-iOS-release-v1.1.0",
-      "caption": "3uFPSync-iOS 1.1.0 is available.",
-      "date": "2026-12-29T09:43:28Z",
+      "title": "3uFPSync-iOS 1.1.0-build3 · 29 Dec 2026",
+      "identifier": "3uFPSync-iOS-release-v1.1.0-build3",
+      "caption": "3uFPSync-iOS 1.1.0-build3 is available.",
+      "date": "2026-12-29T13:49:49Z",
       "tintColor": "#F0A020",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/3uFPSync-iOS/images/news.png",
       "notify": true,
-      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0"
+      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build3"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -884,17 +895,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/cilicili/images/news.png",
       "notify": true,
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3.1"
-    },
-    {
-      "appID": "app.swiftgram.ios",
-      "title": "Reza 13.5-b34674 · 27 Dec 2026",
-      "identifier": "Reza-release-v13.5-b34674",
-      "caption": "Reza 13.5-b34674 is available.",
-      "date": "2026-12-27T16:08:44Z",
-      "tintColor": "#F59E0B",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
-      "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34674"
     },
     {
       "appID": "com.example.piliplus",
