@@ -16,11 +16,11 @@
       "tintColor": "#F59E0B",
       "versions": [
         {
-          "version": "13.5-b34675",
-          "date": "2026-12-29T15:14:47Z",
-          "localizedDescription": "## 更新内容\n\n### 问题修复与体验改进\n\n- **「全部对话」重排后点击跳回首个自定义分组（#74）**：\n  - 修复将「全部对话」分组拖动到非首位后，从其他分组点击「全部」标签被误判回退到首个自定义分组（而非切换至「全部对话」）的问题；抽取共享的 `rgResolvedSelectedChatListFilterId` 统一解析 ChatList v2（`ChatListV2ScreenFolders`）与传统聊天列表（`ChatListController`）的标签选择，在「全部对话」可见时始终保留显式 `.all` 切换，仅在隐藏「全部对话」或目标分组已被删除时回退至首个可见分组。\n- **从聊天列表搜索进入会话返回后自动退出搜索（#73）**：\n  - 修复在聊天列表搜索结果中点进任意会话、消息、话题、频道 / 小程序标签或搜索链接后，返回聊天列表仍停留在搜索界面且底栏保持隐藏的问题；统一在 ChatList v2 与传统聊天列表的 `viewDidDisappear` 中执行无动画即时退出（跳过并清空 0.6 秒切换防抖、同步移除无占位节点时的 `SearchBarNode` 并即时恢复底栏），同时保持搜索内切换标签、筛选条件、预览弹窗与相册 / 动态浮层不误关搜索。\n\n## 从旧版升级\n\n- `b34674` / `b34673` / `b34672` / `b34671` / `b34670` / `b34669` / `b34668` / `b34667` / `b34666` 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，或添加 AltStore / SideStore 源 `https://reza.vki.im/source.json` 自动追踪更新；也可下载下方 `Reza-13.5-b34675.ipa`，沿用原安装方式覆盖安装。\n- `b34665` 及更早版本请下载下方 `Reza-13.5-b34675.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.3（`27C47`）+ Bazel 9.2.0 已完成 `//Telegram:Reza` 的 `arm64` Release 构建（含 13 份匹配 dSYM，构建源码 `0e0485d8d9`）；`RGAdFilterTests`（93/93）、`check-reza-features.py`（90/90）、`run-folder-tags-checks.py`（114/114）、`run-search-return-dismiss-checks.py`（39/39）、`check-reza-branding.py`、`ICUImportCheck.py`、`build-system/ci/test_*.py`（25/25）及 `package.py` 全量校验通过，并已完成真机实测验收。\n- 主应用和 6 个扩展已重新解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，0 个描述文件；Bundle ID、App Group、URL Schemes、全部 entitlements、28 套明暗图标（`Assets.car`）与三语词条与 `b34674` 逐项一致。\n- 源码提交：`4ce35ba31d`（PR #75，Closes #73, #74）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34675.ipa` | 133482049 | `563a6403351fea8ae9aeb77f2d775e84f85475659b1abd32fb2e857dfbb149e2` |",
-          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34675/Reza-13.5-b34675.ipa",
-          "size": 133482049,
+          "version": "13.5-b34676",
+          "date": "2026-12-30T10:00:49Z",
+          "localizedDescription": "## 更新内容\n\n### 问题修复与变更说明\n\n- **回退 #73 聊天列表搜索返回自动退出改动（#76）**：\n  - 完整回退 b34675 中针对 #73 引入的提交 `0e0485d8d9`（将 `ChatListV2Screen`、`ChatListV2ScreenSearch`、`ChatListController`、`ChatListControllerNode`、`SearchDisplayController` 与 `SearchBarNode` 恢复至 `fe8847963f` 状态，并移除对应的离线回归脚本 `Reza/RGSimpleSettings/Tests/run-search-return-dismiss-checks.py` 及其在 `build-system/check-reza-features.py` 中的挂载项）。\n  - 完整保留 #74「全部对话」重排后点击跳回首个自定义分组修复（`rgResolvedSelectedChatListFilterId`）与 b34675 其余全部功能。\n\n## 从旧版升级\n\n- `b34675` / `b34674` / `b34673` / `b34672` / `b34671` / `b34670` / `b34669` / `b34668` / `b34667` / `b34666` 可通过「设置 → Reza Pro → 管理与工具 → Reza 更新」直接检查并升级，或添加 AltStore / SideStore 源 `https://reza.vki.im/source.json` 自动追踪更新；也可下载下方 `Reza-13.5-b34676.ipa`，沿用原安装方式覆盖安装。\n- `b34665` 及更早版本请下载下方 `Reza-13.5-b34676.ipa`，沿用原安装身份（证书签名或 TrollStore）直接覆盖安装。\n\n## 构建与验证\n\n- Xcode 27.3（`27C47`）+ Bazel 9.2.0 已完成 `//Telegram:Reza` 的 `arm64` Release 构建（15,157 actions，含 13 份匹配 dSYM，构建源码 `1a5da62717` / 代码回退 `ff7c21f9fa`）；`RGAdFilterTests`（93/93）、`check-reza-features.py`（89/89）、`run-folder-tags-checks.py`（114/114）、`check-reza-branding.py`、`ICUImportCheck.py`、`JSCImportCheck.py release_arm64`、`build-system/ci/test_*.py`（25/25）、`build-system/Make/tests`（83/83）及 `package.py` 全量校验通过。\n- 主应用和 6 个扩展已独立解包校验：`codesign --verify --deep --strict` 通过，`Signature=adhoc`，`TeamIdentifier=not set`，0 个描述文件；Bundle ID、App Group、URL Schemes、全部 entitlements、28 套明暗图标（`Assets.car`）与三语词条与 `b34675` 逐项一致。\n- **未验证范围**：本版本**尚未在真实 iOS 设备上执行真机实测验收**（侧载安装、实际启动运行、回退 #73 后的聊天列表搜索行为及交互 UI 流程均未经真机验证）。\n- 源码提交：`e56f01693d`（PR #77，Closes #76）。\n\n| 文件 | 大小（字节） | SHA-256 |\n| --- | --- | --- |\n| `Reza-13.5-b34676.ipa` | 133481943 | `89881109d2e087431a6f3172321cd5c656585e496f9078ad77fb5530bc397786` |",
+          "downloadURL": "https://github.com/RegramDev/Regram-ios/releases/download/v13.5-b34676/Reza-13.5-b34676.ipa",
+          "size": 133481943,
           "minOSVersion": "15.0"
         }
       ]
@@ -29,14 +29,14 @@
   "news": [
     {
       "appID": "app.swiftgram.ios",
-      "title": "Reza 13.5-b34675 · 29 Dec 2026",
-      "identifier": "Reza-release-v13.5-b34675",
-      "caption": "Reza 13.5-b34675 is available.",
-      "date": "2026-12-29T15:14:47Z",
+      "title": "Reza 13.5-b34676 · 30 Dec 2026",
+      "identifier": "Reza-release-v13.5-b34676",
+      "caption": "Reza 13.5-b34676 is available.",
+      "date": "2026-12-30T10:00:49Z",
       "tintColor": "#F59E0B",
       "imageURL": "https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/Reza/images/news.png",
       "notify": true,
-      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34675"
+      "url": "https://github.com/RegramDev/Regram-ios/releases/tag/v13.5-b34676"
     }
   ]
 }
