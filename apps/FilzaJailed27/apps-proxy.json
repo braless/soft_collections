@@ -16,11 +16,11 @@
       "tintColor": "#0BADD5",
       "versions": [
         {
-          "version": "3.8",
-          "date": "2026-12-28T12:06:57Z",
-          "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-          "size": 21285184,
+          "version": "3.9.1",
+          "date": "2026-12-30T03:04:22Z",
+          "localizedDescription": "**Safety fix** (cf81911)\n- If Filza was closed or removed from memory while it was working on the kernel, opening it again could restart the device (#146). Filza now notices that the last kernel session was cut off and asks for a restart of the device instead of starting a new one. After the restart everything works as before.\n\nEverything else is 3.9. If you run Filza inside LiveContainer, please install it on its own instead: the container can end Filza in the middle of its work.\n\n**Tested:** iPhone Duo, iOS 27.1 — the sandbox escape runs and finishes cleanly. The refusal after a cut-off session was not provoked on a device. The devices fixed in 3.9 (A13 and A16 on 27.0.x, A14/M1 on 27.1+) are still unconfirmed; reports are welcome.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/34306/FilzaJailed27/releases/download/3.9.1/FilzaJailed27.ipa",
+          "size": 21291580,
           "minOSVersion": "17.0"
         }
       ]
@@ -29,14 +29,14 @@
   "news": [
     {
       "appID": "com.34306.filza5",
-      "title": "Filza 3.8 · 28 Dec 2026",
-      "identifier": "Filza-release-3.8",
-      "caption": "Filza 3.8 is available.",
-      "date": "2026-12-28T12:06:57Z",
+      "title": "Filza 3.9.1 · 30 Dec 2026",
+      "identifier": "Filza-release-3.9.1",
+      "caption": "Filza 3.9.1 is available.",
+      "date": "2026-12-30T03:04:22Z",
       "tintColor": "#0BADD5",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/braless/soft_collections/refs/heads/main/apps/FilzaJailed27/images/news.png",
       "notify": true,
-      "url": "https://github.com/34306/FilzaJailed27/releases/tag/3.8"
+      "url": "https://github.com/34306/FilzaJailed27/releases/tag/3.9.1"
     }
   ]
 }
